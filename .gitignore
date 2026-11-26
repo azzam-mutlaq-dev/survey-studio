@@ -1,0 +1,49 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pytype/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# Packaging and generated build files
+build/
+dist/
+*.egg-info/
+SurveyStudio_*.zip
+.pyinstaller/
+.matplotlib/
+.matplotlib-cache/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# User-generated output (retain sample assets shipped in the repository)
+charts/*.png
+reports/*.txt
+
+# Logs, local configuration, and private keys
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local copies and audit output
+SurveyStudio-original-backup.zip

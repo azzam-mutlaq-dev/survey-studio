@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use Survey Studio, please cite it using this metadata."
+title: "Survey Studio"
+type: software
+authors:
+  - family-names: "Saeed"
+    given-names: "Azzam Mutlaq Nasser"
+license: MIT
+repository-code: "https://github.com/azzam-mutlaq-dev/survey-studio"
+# The user-supplied year 2026 is recorded as the copyright year in LICENSE; CFF 1.2.0 has no `year` field.

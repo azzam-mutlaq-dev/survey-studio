@@ -1,0 +1,50 @@
+name: Quality
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    env:
+      QT_QPA_PLATFORM: offscreen
+      MPLCONFIGDIR: ${{ runner.temp }}/survey-studio-matplotlib
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check --select E4,E9,F .
+      - name: Audit dependencies
+        run: pip-audit -r requirements-build.txt
+      - name: Test
+        run: coverage run --branch -m unittest discover -s tests -v
+      - name: Coverage report
+        if: always()
+        run: coverage report --show-missing
+
+  linux-build:
+    name: Linux packaging smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements-build.txt
+      - run: python -m PyInstaller --noconfirm --clean --name SurveyStudio --exclude-module tkinter --exclude-module _tkinter --add-data "data:data" --add-data "assets:assets" main.py

@@ -1,0 +1,27 @@
+# Security Review — Survey Studio follow-up
+
+**Review date:** 2026-11-26
+**Scope:** Isolated work copy at `source/survey-studio/`, local QA environment, and final QA logs. This is a limited tool-assisted review, not a professional security audit.
+
+| Area | Status | Evidence and limitation |
+|---|---|---|
+| Dedicated secrets scan | **PASS, limited** | detect-secrets 1.5.0 loaded 27 plugins and reported zero findings in project files and, separately, in final QA logs. Text scanners can miss credentials, binary-embedded data, and false-negative cases. |
+| Git history and remotes | **NO PRIOR HISTORY AT AUDIT CUTOFF** | The reviewed work copy had no commits or remote at the 2026-11-26 audit cutoff. The public repository at https://github.com/azzam-mutlaq-dev/survey-studio was created on 2026-11-27 for the user-authorized source-only publication. There was no prior Git history to scan; no tag or binary release is part of this action. |
+| Python source SAST | **PASS, limited** | `bandit -r src -f txt` reported zero findings. Tests, dependency internals, native Qt code, runtime behavior, and OS integration are outside this scan. |
+| Runtime/development/build requirements | **PASS, point-in-time** | `pip-audit` reported no known vulnerabilities for `requirements.txt`, `requirements-dev.txt`, and `requirements-build.txt` on 2026-11-26. The manifests specify ranges, not immutable release versions. |
+| Resolved QA environment | **PASS, point-in-time** | The exact isolated QA environment audit reported no known vulnerabilities after bootstrap pip was upgraded from 24.0 to 26.3. This does not audit the final native libraries bundled by PyInstaller or a future target-platform build. |
+| SBOM consistency | **PASS for the QA environment** | CycloneDX 1.6 includes 52 distributions and a Python 3.12.3 platform component; package names and versions match the 52 distributions in the QA environment. The SBOM is not an inventory of a final frozen installer. |
+| CSV formula injection | **PASS for tested cases** | CSV export prefixes formula-like text/header values; tests cover `=`, `+`, `-`, `@`, leading whitespace, and preservation of numeric negatives. Spreadsheet products differ; this is defense-in-depth, not a universal guarantee. |
+| CSV parsing and local file handling | **PASS for tested cases** | Tests cover malformed/empty input, encodings, duplicate headers, and export-selection safety. No fuzzing or exhaustive filesystem/path audit was performed. |
+| Survey data and runtime logging | **LIMITED REVIEW** | No intentional survey-row logging was identified in the reviewed paths. The review did not instrument all runtime paths or inspect user machines. Do not submit real survey data, credentials, or personal data in public issues or logs. |
+| Demo data | **PASS, synthetic fixture only** | The shipped 60-row sample is generated deterministically by the included script; its SHA-256 is documented in `THIRD_PARTY_NOTICES.md`. The three supplied sample/report files with unknown provenance are excluded. |
+| Original artwork and screenshots | **EXCLUDED; rights unverified** | The 49 supplied visual files have unknown source/creator/license/permission and are preserved outside the package with a checksum manifest. They are excluded from the follow-up package. Lucide replacement icons have their ISC/MIT notices included. |
+| Copyright and citation metadata | **USER-SUPPLIED; APPLIED, not independently verified** | The user supplied the copyright name and citation details; `LICENSE` and `CITATION.cff` reflect them. This is not an independent identity or chain-of-title check. The CFF repository URL is https://github.com/azzam-mutlaq-dev/survey-studio. |
+| CFF validation | **PASS** | `cffconvert --validate` reports valid CFF 1.2.0 metadata after the user-provided values were structurally corrected. The supplied `year` was not kept as a CFF field because it is unsupported there; the copyright year remains in `LICENSE`. |
+| Qt/PySide6 and frozen distribution obligations | **OPEN** | SBOM metadata for PySide6/Shiboken 6.12.0 lists `LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only`. The applicable licensing route, required notices/source/relinking arrangements, and the native libraries/plugins in a frozen app have not been legally or technically cleared. No legal conclusion is implied. |
+| Penetration testing, fuzzing, threat model, professional audit | **NOT PERFORMED** | Zero tool findings do not establish the absence of security defects. |
+| Hosted CI and target operating systems | **NO RESULT CLAIMED IN THIS REVIEW** | This local audit contains no hosted GitHub Actions result, real macOS test, or Windows runner result. The public repository workflow runs on pushes and pull requests; check its actual Actions results. Linux local checks are not a substitute. |
+
+## Release precautions
+
+The user explicitly authorized the source-only public repository on 2026-11-27; that publication does not independently establish the user's identity or authority to license the project. Keep the original unverified assets and data excluded unless written redistribution rights are supplied. Before any tagged or binary release, review the Qt/PySide6 redistribution path for the intended package, re-run dependency and secret scans against the exact release-resolved files and complete Git history, and test packaged Linux/macOS/Windows artifacts on clean target machines. These recommendations do not constitute legal advice or a security certification.
