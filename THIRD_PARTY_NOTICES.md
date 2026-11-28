@@ -84,7 +84,9 @@ The replacement [`data/sample_survey.csv`](data/sample_survey.csv) contains 60 f
 
 ## Fonts and generated PDF review artifacts
 
-No `.ttf`, `.otf`, `.woff`, or `.woff2` font file is bundled in the follow-up source tree. The application refers to host/system font families and fallbacks; actual fonts depend on the user's platform. Synthetic PDF QA outputs and page renders are held outside the project archive and are not part of the distributable source package. Those review-only PDFs may embed system font subsets; they should not be redistributed without checking the applicable font notices.
+The source tree does not include a font binary. PDF export registers and uses Matplotlib's bundled `DejaVuSans.ttf` instead of platform-selected fonts so Qt can embed a Unicode font subset rather than outlining text. The Matplotlib QA distribution includes the font at `matplotlib/mpl-data/fonts/ttf/DejaVuSans.ttf`; the associated notice is copied to [`licenses/DEJAVU-FONT-LICENSE.txt`](licenses/DEJAVU-FONT-LICENSE.txt). Matplotlib's font data and license notice must be included in any frozen application build that relies on this runtime lookup. Generated PDFs can contain embedded font subsets; the applicable notice and distribution obligations must be checked for the intended redistribution context. This change is not a legal conclusion and does not resolve Qt/PySide6 obligations.
+
+Synthetic PDF QA outputs and page renders are held outside the project archive and are not part of the distributable source package. The reviewed files were opened and rendered with Qt/Poppler and their text was extracted with pypdf; they are review evidence, not printer or native-reader certification.
 
 ## Software dependency inventory
 

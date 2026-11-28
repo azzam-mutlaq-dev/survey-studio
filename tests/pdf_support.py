@@ -30,7 +30,11 @@ def pdf_contains(text, marker):
     if marker in normalized:
         return True
     if any("\u0600" <= char <= "\u06ff" for char in marker):
-        return marker[::-1] in normalized
+        # Some Poppler builds insert spaces between glyph clusters in Arabic runs.
+        # Compare the same anchor with extractor-added whitespace removed.
+        compact_text = re.sub(r"\s+", "", normalized)
+        compact_marker = re.sub(r"\s+", "", marker)
+        return compact_marker in compact_text or compact_marker[::-1] in compact_text
     return False
 
 

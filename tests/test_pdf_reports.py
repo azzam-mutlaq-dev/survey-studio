@@ -23,6 +23,11 @@ class PdfReportTests(unittest.TestCase):
     def setUpClass(cls):
         cls.app = QApplication.instance() or QApplication([])
 
+    def test_pdf_text_match_tolerates_poppler_arabic_glyph_spacing(self):
+        extracted = "\u202bت ق ر ي ر تح ل يل االستبيان\u202c"
+        self.assertTrue(pdf_contains(extracted, "تقرير"))
+        self.assertTrue(pdf_contains(extracted, "تحليل"))
+
     def load_pdf_text(self, path):
         return load_rendered_pdf_text(self, self.app, path)
 
