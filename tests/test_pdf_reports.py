@@ -86,7 +86,10 @@ class PdfReportTests(unittest.TestCase):
                 check=True, capture_output=True, text=True,
             ).stdout
             for marker in ("تقرير", "ملخص", "القيم الناقصة", "Survey", "2026"):
-                self.assertTrue(pdf_contains(extracted, marker), marker)
+                self.assertTrue(
+                    pdf_contains(extracted, marker),
+                    f"Poppler could not find {marker!r}; extracted text: {extracted[:1200]!r}",
+                )
             self.assertIn("9999999", compact_number_text(extracted))
 
     def test_pdf_accepts_a_pure_arabic_output_filename(self):
