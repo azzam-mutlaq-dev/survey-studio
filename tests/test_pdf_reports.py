@@ -77,13 +77,13 @@ class PdfReportTests(unittest.TestCase):
         for marker in ("تقرير", "ملخص", "القيم الناقصة", "Survey", "2026"):
             self.assertTrue(pdf_contains(text, marker), marker)
         self.assertIn("9999999", compact_number_text(text))
-        # Poppler is a second independent reader where installed; PDF text streams
-        # may expose RTL runs in visual order, so Arabic anchors accept either order.
+        # Poppler is a second independent reader where installed. Raw extraction
+        # preserves text runs; layout extraction can omit Arabic on Windows builds.
         pdftotext = shutil.which("pdftotext")
         if pdftotext:
             extracted = subprocess.run(
-                [pdftotext, "-layout", str(path), "-"],
-                check=True, capture_output=True, text=True,
+                [pdftotext, "-raw", "-enc", "UTF-8", str(path), "-"],
+                check=True, capture_output=True, text=True, encoding="utf-8",
             ).stdout
             for marker in ("تقرير", "ملخص", "القيم الناقصة", "Survey", "2026"):
                 self.assertTrue(
