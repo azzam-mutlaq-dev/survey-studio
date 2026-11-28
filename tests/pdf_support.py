@@ -5,7 +5,7 @@ import shutil
 import unicodedata
 from pathlib import Path
 
-from PySide6.QtCore import QSize
+from PySide6.QtCore import QCoreApplication, QEvent, QSize
 from PySide6.QtPdf import QPdfDocument
 from pypdf import PdfReader
 
@@ -69,6 +69,7 @@ def load_pdf_text(test_case, app, path):
     finally:
         pdf.close()
         pdf.deleteLater()
+        QCoreApplication.sendPostedEvents(pdf, QEvent.Type.DeferredDelete)
         app.processEvents()
 
     with path.open("rb") as source:

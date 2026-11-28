@@ -69,12 +69,11 @@ def generate_report(df, dataset_name, output_path):
 
 
 def export_pdf(df, dataset_name, figure, output_path, *, language="en", theme="light", operation=None, x=None, y=None, kind=None):
-    """Export a searchable PDF report with Qt's native Arabic shaping and fonts."""
+    """Export a searchable PDF report with Qt's direct PDF writer and text layout."""
     if df is None: return False, "No dataset is loaded, nothing to report."
     try:
-        from PySide6.QtGui import QTextDocument, QPageLayout, QPageSize, QImage
+        from PySide6.QtGui import QTextDocument, QPageLayout, QPageSize, QImage, QPdfWriter
         from PySide6.QtCore import QMarginsF, QUrl
-        from PySide6.QtPrintSupport import QPrinter
         Path(output_path).parent.mkdir(parents=True, exist_ok=True)
         ar = language == "ar"
         direction = "rtl" if ar else "ltr"
@@ -127,8 +126,8 @@ def export_pdf(df, dataset_name, figure, output_path, *, language="en", theme="l
         {labels['mean']}: &#x2066;{summary['mean'] if summary['mean'] is not None else '—'}&#x2069; &nbsp; · &nbsp; {labels['range']}: &#x2066;{summary['min'] if summary['min'] is not None else '—'} — {summary['max'] if summary['max'] is not None else '—'}&#x2069;
         </div><h2>{'الإحصاءات الوصفية' if ar else 'Descriptive statistics'}</h2>{stats_html}{chart_html}{analysis_html}</body></html>"""
         doc = QTextDocument(); doc.addResource(QTextDocument.ResourceType.ImageResource, QUrl("survey-chart.png"), chart_image); doc.setHtml(html); doc.setDocumentMargin(32)
-        printer = QPrinter(QPrinter.PrinterMode.HighResolution); printer.setOutputFormat(QPrinter.OutputFormat.PdfFormat); printer.setOutputFileName(str(output_path)); printer.setPageSize(QPageSize(QPageSize.PageSizeId.A4)); printer.setPageMargins(QMarginsF(10, 10, 10, 10), QPageLayout.Unit.Millimeter)
-        doc.print_(printer)
+        writer = QPdfWriter(str(output_path)); writer.setResolution(300); writer.setPageSize(QPageSize(QPageSize.PageSizeId.A4)); writer.setPageMargins(QMarginsF(10, 10, 10, 10), QPageLayout.Unit.Millimeter)
+        doc.print_(writer)
         if not Path(output_path).is_file() or Path(output_path).stat().st_size < 1000:
             raise OSError("Qt did not produce a valid PDF file.")
         return True, f"Report exported to {output_path}"
