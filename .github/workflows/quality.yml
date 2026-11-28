@@ -51,7 +51,7 @@ jobs:
         run: coverage report --show-missing
       - name: Upload synthetic PDF review artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: survey-studio-pdf-review-${{ matrix.os }}
           path: ${{ github.workspace }}/.ci-artifacts/pdf-${{ matrix.os }}/*.pdf
@@ -98,7 +98,7 @@ jobs:
       - name: Archive package preserving executable metadata
         run: python tools/archive_built_app.py
       - name: Upload temporary QA package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: survey-studio-package-qa-${{ matrix.os }}
           path: survey-studio-package.tar.gz
