@@ -46,7 +46,7 @@ class DashboardApp(QMainWindow):
         self.metric_cards = []
         self.setMinimumSize(940, 640)
         self.resize(1380, 880)
-        self.setWindowIcon(_icon("chart-no-axes-combined"))
+        self.setWindowIcon(QIcon(str(_asset_path("branding/survey-studio-mark.png"))))
         self._build_ui()
         self._apply_theme()
         self.retranslate()
@@ -65,7 +65,7 @@ class DashboardApp(QMainWindow):
         self.sidebar = GlassPanel(); self.sidebar.setObjectName("sidebar"); self.sidebar.setFixedWidth(238)
         side = QVBoxLayout(self.sidebar); side.setContentsMargins(15, 18, 15, 16); side.setSpacing(8)
         brand_row = QHBoxLayout(); brand_row.setSpacing(9)
-        self.brand_icon = QLabel(); self.brand_icon.setObjectName("brandIcon"); self.brand_icon.setPixmap(_icon("chart-no-axes-combined").pixmap(29, 29)); brand_row.addWidget(self.brand_icon)
+        self.brand_icon = QLabel(); self.brand_icon.setObjectName("brandIcon"); self.brand_icon.setPixmap(QPixmap(str(_asset_path("branding/survey-studio-mark.png"))).scaled(29, 29, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)); brand_row.addWidget(self.brand_icon)
         self.brand = QLabel("Survey Studio"); self.brand.setObjectName("brand"); brand_row.addWidget(self.brand, 1); side.addLayout(brand_row)
         self.nav_dash = self._nav_button("dashboard", "page_dashboard"); side.addWidget(self.nav_dash)
         self.nav_data = self._nav_button("table", "page_data"); side.addWidget(self.nav_data)

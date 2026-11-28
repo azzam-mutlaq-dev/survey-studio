@@ -40,11 +40,23 @@ def load_survey_csv(path):
                 raw_headers = next((row for row in reader if row), None)
             if raw_headers is None:
                 raise ValueError("The CSV file does not contain a header row.")
+            with path.open("r", encoding=encoding, newline="") as source:
+                reader = csv.reader(source, strict=True)
+                next((row for row in reader if row), None)
+                for row in reader:
+                    if not row:
+                        continue
+                    if len(row) != len(raw_headers):
+                        raise ValueError(
+                            f"Malformed CSV record ending at line {reader.line_num}: "
+                            f"expected {len(raw_headers)} fields, got {len(row)}."
+                        )
             normalized_headers = [str(name).strip() or f"Column {i + 1}"
                                   for i, name in enumerate(raw_headers)]
             if len(set(normalized_headers)) != len(normalized_headers):
                 raise ValueError("The CSV file contains duplicate column names after trimming whitespace.")
-            frame = pd.read_csv(path, encoding=encoding, on_bad_lines="error")
+            frame = pd.read_csv(path, encoding=encoding, keep_default_na=False,
+                                na_values=[""], on_bad_lines="error")
             if len(frame.columns) == 0:
                 raise ValueError("The CSV file does not contain a header row.")
             if frame.columns.duplicated().any():
@@ -58,7 +70,7 @@ def load_survey_csv(path):
         except pd.errors.ParserError as exc:
             raise ValueError(f"Malformed CSV: {exc}") from exc
         except csv.Error as exc:
-            raise ValueError(f"Malformed CSV header: {exc}") from exc
+            raise ValueError(f"Malformed CSV: {exc}") from exc
     raise ValueError("Could not decode CSV with supported encodings. " + " | ".join(errors))
 
 

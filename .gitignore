@@ -21,6 +21,8 @@ ENV/
 # Packaging and generated build files
 build/
 dist/
+.ci-build/
+survey-studio-package.tar.gz
 *.egg-info/
 SurveyStudio_*.zip
 .pyinstaller/

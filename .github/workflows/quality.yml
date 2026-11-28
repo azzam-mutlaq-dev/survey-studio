@@ -1,13 +1,10 @@
 name: Quality
-
 on:
   push:
   pull_request:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   tests:
     name: Tests (${{ matrix.os }})
@@ -15,12 +12,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]
     env:
       QT_QPA_PLATFORM: offscreen
       MPLCONFIGDIR: ${{ github.workspace }}/.mplconfig
+      SURVEY_STUDIO_PDF_DEBUG_DIR: ${{ github.workspace }}/.ci-artifacts/pdf-${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      - name: Install Qt system libraries (Ubuntu)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libegl1
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -29,22 +32,100 @@ jobs:
       - run: python -m pip install -r requirements-dev.txt
       - name: Lint
         run: ruff check --select E4,E9,F .
-      - name: Audit dependencies
+      - name: Bandit security scan
+        run: bandit -r src -f txt
+      - name: Scan project files for secrets
+        run: python tools/check_secrets.py
+      - name: Validate citation metadata
+        run: cffconvert --validate
+      - name: Audit runtime dependencies
+        run: pip-audit -r requirements.txt
+      - name: Audit development dependencies
+        run: pip-audit -r requirements-dev.txt
+      - name: Audit build dependencies
         run: pip-audit -r requirements-build.txt
       - name: Test
-        run: coverage run --branch -m unittest discover -s tests -v
+        run: coverage run --branch -m pytest -v
       - name: Coverage report
         if: always()
         run: coverage report --show-missing
+      - name: Upload synthetic PDF review artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: survey-studio-pdf-review-${{ matrix.os }}
+          path: ${{ github.workspace }}/.ci-artifacts/pdf-${{ matrix.os }}/*.pdf
+          if-no-files-found: ignore
+          retention-days: 7
 
-  linux-build:
-    name: Linux packaging smoke test
-    runs-on: ubuntu-latest
+  package:
+    name: PyInstaller package (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]
+    env:
+      MPLCONFIGDIR: ${{ github.workspace }}/.mplconfig
     steps:
       - uses: actions/checkout@v4
+      - name: Install Qt system libraries (Ubuntu)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libegl1 libxcb-cursor0 libxcb-image0 libxcb-keysyms1 libxcb-icccm4 libxcb-render-util0 libxcb-xinerama0 libxcb-xkb1 libxkbcommon-x11-0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
+      - run: python -m pip install --upgrade pip
       - run: python -m pip install -r requirements-build.txt
-      - run: python -m PyInstaller --noconfirm --clean --name SurveyStudio --exclude-module tkinter --exclude-module _tkinter --add-data "data:data" --add-data "assets:assets" main.py
+      - name: Build one-folder app (Linux and macOS)
+        if: runner.os != 'Windows'
+        run: >-
+          python -m PyInstaller --noconfirm --clean --windowed --onedir
+          --specpath .ci-build/spec --distpath .ci-build/dist --workpath .ci-build/work
+          --name SurveyStudio --exclude-module tkinter --exclude-module _tkinter
+          --add-data "${{ github.workspace }}/data:data" --add-data "${{ github.workspace }}/assets:assets" main.py
+      - name: Build one-folder app (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: >-
+          python -m PyInstaller --noconfirm --clean --windowed --onedir
+          --specpath .ci-build/spec --distpath .ci-build/dist --workpath .ci-build/work
+          --name SurveyStudio --exclude-module tkinter --exclude-module _tkinter
+          --add-data "${{ github.workspace }}\data;data" --add-data "${{ github.workspace }}\assets;assets" main.py
+      - name: Archive package preserving executable metadata
+        run: python tools/archive_built_app.py
+      - name: Upload temporary QA package
+        uses: actions/upload-artifact@v4
+        with:
+          name: survey-studio-package-qa-${{ matrix.os }}
+          path: survey-studio-package.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  verify-package:
+    name: Fresh-runner process-survival check (${{ matrix.os }})
+    needs: package
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt runtime libraries for headless verification (Ubuntu)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libegl1 libxcb-cursor0 libxcb-image0 libxcb-keysyms1 libxcb-icccm4 libxcb-render-util0 libxcb-xinerama0 libxcb-xkb1 libxkbcommon-x11-0
+      - uses: actions/download-artifact@v4
+        with:
+          name: survey-studio-package-qa-${{ matrix.os }}
+          path: .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check packaged process stays alive in fresh runner
+        run: python tools/smoke_built_app.py

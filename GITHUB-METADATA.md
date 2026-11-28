@@ -1,12 +1,25 @@
 # GitHub repository record — Survey Studio
 
-- **Repository:** [https://github.com/azzam-mutlaq-dev/survey-studio](https://github.com/azzam-mutlaq-dev/survey-studio)
-- **Visibility:** Public (explicitly confirmed by the user on 2026-11-27).
+- **Repository:** [azzam-mutlaq-dev/survey-studio](https://github.com/azzam-mutlaq-dev/survey-studio)
+- **Visibility:** Public, by explicit user direction on 2026-11-27.
 - **Default branch:** `main`.
-**Description:** A bilingual Arabic/English desktop app for survey CSV analysis, descriptive statistics, and charts.
+- **Description:** A bilingual Arabic/English desktop app for survey CSV analysis, descriptive statistics, and charts.
+- **Topics:** `arabic`, `csv`, `data-visualization`, `desktop-application`, `matplotlib`, `pyside6`, `python`, `qt`, and `survey-analysis`.
 
-The repository was created on 2026-11-27 for the user-authorized source-only publication. No tag, versioned release, or binary installer is part of this action. `CITATION.cff` now points to the actual repository URL returned by GitHub.
+The source-only repository is the user's existing repository. No tag, stable release, or binary distribution is being created in this task unless every release gate is met. `CITATION.cff` points to the repository URL returned by GitHub.
 
-The included `.github/workflows/quality.yml` runs on pushes and pull requests, with an Ubuntu/Windows/macOS test matrix plus a Linux packaging smoke test. Check the repository's Actions page for the actual run state; this record does not claim a hosted result.
+## Actions and platform coverage
 
-The applied MIT notice and citation author fields were supplied by the user; identity and authority have not been independently verified. The 49 original visual assets and three original sample/report files remain excluded because source and redistribution permission are unverified. No binary release is authorized by this metadata; resolve Qt/PySide6 redistribution obligations and test packaged artifacts on the target operating systems before publishing installers. Private vulnerability reporting should be enabled only after a maintainer contact and response owner are verified.
+The Quality workflow runs tests, one-folder PyInstaller builds, and a fresh-runner 10-second process-survival check across Linux, Windows, Apple Silicon macOS (`macos-latest`), and Intel macOS (`macos-15-intel`). GitHub's current official runner reference lists the first macOS label on Apple Silicon arm64 and the Intel-specific label on x64 [1]. YAML parsing and the four-target matrix were checked locally. A configured matrix does not establish test or package success; use the [Actions page](https://github.com/azzam-mutlaq-dev/survey-studio/actions) for the actual commit results.
+
+The CodeQL workflow and weekly Dependabot configurations for pip and GitHub Actions are in the source tree. In the latest read-only repository settings check, Dependabot security updates, secret scanning, and secret-scanning push protection were enabled. Current CodeQL analysis must be confirmed from Actions after the updated revision runs.
+
+Previous Quality runs on the original base commit include failure [45903764780](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/45903764780), failure [45903599369](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/45903599369), and cancelled run [45903790548](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/45903790548). They are historical results, not evidence about this repair.
+
+At the latest settings check, branch protection was not enabled for `main`. Revisit this after the new required workflow check names are available; avoid adding rules that unintentionally strand the sole repository owner or block necessary maintenance.
+
+## Rights and release boundaries
+
+The applied MIT notice and citation fields were supplied by the user; identity and authority to license have not been independently verified. The 49 original visual assets and three sample/report files remain excluded because source and redistribution permission are unverified. No binary release is authorized by this record. Resolve Qt/PySide6 redistribution obligations and test all intended package targets on clean systems before publishing installers.
+
+[1]: https://docs.github.com/en/actions/reference/runners/github-hosted-runners "GitHub-hosted runners reference"

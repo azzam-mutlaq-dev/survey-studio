@@ -1,4 +1,5 @@
 """Matplotlib chart factory used by the Qt UI and export services."""
+import re
 import matplotlib
 matplotlib.use("Agg")
 from matplotlib.figure import Figure
@@ -6,6 +7,35 @@ import pandas as pd
 from src.processing import aggregate
 
 COLORS = ["#8B5CF6", "#38BDF8", "#34D399", "#FBBF24", "#F87171", "#A78BFA", "#22D3EE", "#FB7185", "#4ADE80", "#60A5FA", "#C084FC", "#FDBA74"]
+
+
+_ISO_TEMPORAL = re.compile(r"^\d{4}-\d{2}(?:-\d{2})?(?:[ T].*)?$")
+
+
+def _line_category_order(frame, column, grouped):
+    """Keep category order for lines, sorting unambiguous ISO dates chronologically."""
+    keys = frame[column].astype("string")
+    missing_label = None
+    if keys.isna().any():
+        observed = set(keys.dropna().tolist())
+        missing_label = "(Missing)"
+        suffix = 2
+        while missing_label in observed:
+            missing_label = f"(Missing) #{suffix}"
+            suffix += 1
+        keys = keys.fillna(missing_label)
+
+    order = [value for value in pd.unique(keys) if value in grouped.index]
+    date_values = [value for value in order if value != missing_label]
+    is_iso_temporal = bool(date_values) and all(
+        _ISO_TEMPORAL.fullmatch(str(value)) for value in date_values
+    )
+    if is_iso_temporal:
+        parsed = pd.to_datetime(pd.Series(date_values), format="mixed", errors="coerce", utc=True)
+        if parsed.notna().all():
+            date_values = [value for _, value in sorted(zip(parsed.tolist(), date_values))]
+            order = date_values + ([missing_label] if missing_label in grouped.index else [])
+    return order
 
 
 def _visual_text(value):
@@ -23,7 +53,12 @@ def chart_figure(frame, x, y, operation="Count", kind="bar", accent=COLORS[0], t
     """Build a labeled bar, pie, or donut figure from grouped survey data."""
     if kind not in {"bar", "pie", "donut", "line", "histogram", "scatter"}:
         raise ValueError(f"Unsupported chart type: {kind}")
-    data = aggregate(frame, x, y, operation).head(12) if kind not in {"histogram", "scatter"} else None
+    if kind in {"histogram", "scatter"}:
+        data = None
+    else:
+        grouped = aggregate(frame, x, y, operation)
+        data = (grouped.reindex(_line_category_order(frame, x, grouped))
+                if kind == "line" else grouped.head(12))
     if data is not None and data.empty: raise ValueError("No usable data for the selected chart.")
     dark = theme == "dark"
     # Match the chart well to the Flutter-inspired layered card surfaces, so
@@ -50,7 +85,10 @@ def chart_figure(frame, x, y, operation="Count", kind="bar", accent=COLORS[0], t
     elif kind == "line":
         ax.plot(range(len(data)), data.values, color=accent, marker="o", linewidth=2.4, markersize=6)
         ax.fill_between(range(len(data)), data.values, color=accent, alpha=.12)
-        ax.set_xticks(range(len(data)), labels, rotation=25, ha="right")
+        tick_positions = list(range(0, len(data), max(1, (len(data) + 11) // 12)))
+        if tick_positions and tick_positions[-1] != len(data) - 1:
+            tick_positions.append(len(data) - 1)
+        ax.set_xticks(tick_positions, [labels[i] for i in tick_positions], rotation=25, ha="right")
         ax.set_xlabel(x_label)
         ax.set_ylabel(_visual_text(op_label) if language != "ar" else ""); ax.grid(axis="y", color=grid, alpha=.42, linewidth=.7)
     elif kind == "histogram":

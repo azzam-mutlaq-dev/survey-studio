@@ -1,8 +1,9 @@
 # Survey Studio
 
+
 [العربية](README.ar.md) · **English**
 
-
+<img src="assets/branding/survey-studio-mark.png" alt="Survey Studio logo mark" width="112">
 
 A bilingual Python desktop application for exploring survey data from CSV files, viewing descriptive summaries, creating charts, and exporting analysis. The interface supports English (left-to-right) and Arabic (right-to-left), with light and dark themes.
 
@@ -28,10 +29,23 @@ A bilingual Python desktop application for exploring survey data from CSV files,
 
 ## Screenshots
 
-No screenshots are embedded here. The supplied screenshot files and original logo artwork were excluded because authorship and redistribution rights could not be verified. Any fresh screenshots captured for local QA are review-only and are not included in this project package. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The mark above was created for this project without reusing the excluded input artwork. The screenshots are captures of the actual application from this source tree, using the fictional [`data/sample_survey.csv`](data/sample_survey.csv) fixture. They were captured on Linux with Qt's offscreen platform on 2026-11-28; they illustrate the checked-in UI but are not native macOS/Windows acceptance evidence.
+
+**English dashboard**
+
+![Survey Studio English dashboard](screenshots/dashboard-en.png)
+
+**Arabic dashboard (right-to-left)**
+
+![Survey Studio Arabic dashboard](screenshots/dashboard-ar.png)
+
+**English response table**
+
+![Survey Studio response table](screenshots/responses-en.png)
+
+The generated mark's provenance and the exclusion of the original unverified artwork are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Features
-
 - Import CSV files using UTF-8, UTF-8 with BOM, Windows-1256, or Windows-1252 decoding.
 - Inspect a preview limited to the first 1,000 rows, inferred column types, missing-value counts, unique-value counts, and numeric summaries.
 - Group data and calculate **Count**, **Sum**, or **Mean**.
@@ -109,13 +123,16 @@ Install the development dependencies with:
 python -m pip install -r requirements-dev.txt
 ```
 
-`requirements-dev.txt` includes `requirements.txt` plus developer tools such as Ruff, coverage, and pip-audit. In contrast, `requirements-build.txt` includes runtime requirements plus PyInstaller; it does **not** install the development tools. Run the local checks as follows:
+`requirements-dev.txt` includes `requirements.txt` plus developer tools such as Ruff, Bandit, coverage, pip-audit, detect-secrets, and cffconvert. In contrast, `requirements-build.txt` includes runtime requirements plus PyInstaller; it does **not** install the development tools. Run the local checks as follows:
 
 ```bash
 # Linux/macOS
-QT_QPA_PLATFORM=offscreen MPLCONFIGDIR=/tmp/survey-studio-matplotlib coverage run --branch -m unittest discover -s tests -v
+QT_QPA_PLATFORM=offscreen MPLCONFIGDIR=/tmp/survey-studio-matplotlib coverage run --branch -m pytest -v
 coverage report --show-missing
 ruff check --select E4,E9,F .
+bandit -r src -f txt
+python tools/check_secrets.py
+cffconvert --validate
 pip-audit -r requirements.txt
 pip-audit -r requirements-dev.txt
 pip-audit -r requirements-build.txt
@@ -126,15 +143,18 @@ For Windows PowerShell, set the environment variables before running tests:
 ```powershell
 $env:QT_QPA_PLATFORM = "offscreen"
 $env:MPLCONFIGDIR = "$env:TEMP\survey-studio-matplotlib"
-coverage run --branch -m unittest discover -s tests -v
+coverage run --branch -m pytest -v
 coverage report --show-missing
 ruff check --select E4,E9,F .
+bandit -r src -f txt
+python tools/check_secrets.py
+cffconvert --validate
 pip-audit -r requirements.txt
 pip-audit -r requirements-dev.txt
 pip-audit -r requirements-build.txt
 ```
 
-The isolated Linux/Python 3.12.3 audit run passed 45 tests with 91% branch-aware total coverage; `src/statistics.py` measured 100% statements and branches. A Python `ResourceWarning` reporting three uncollectable objects remains at process shutdown. These are local results only. No hosted or native macOS/Windows results are claimed in this audit summary; check the repository's Actions page for live workflow results. The workflow defines an Ubuntu/Windows/macOS test matrix and a Linux packaging smoke test, but its existence alone is not evidence of success. Offscreen tests do not replace native desktop, accessibility, or clean-machine acceptance testing. See [DEVELOPMENT.md](DEVELOPMENT.md) and [MACOS-TESTING.ar.md](MACOS-TESTING.ar.md).
+The clean Linux/Python 3.12.3 run on 2026-11-28 passed 52 pytest tests plus 9 subtests and measured 90% branch-aware total coverage; `src/statistics.py` measured 100% statement and branch coverage. The final rerun took 16.83 seconds and emitted 88 `DeprecationWarning`s from Matplotlib's Qt backend when it queried Qt's deprecated `AA_UseHighDpiPixmaps` attribute; the warning was not suppressed. An earlier `unittest` run reported three uncollectable objects at shutdown, but pytest did not reproduce that `ResourceWarning`, so its cause remains unresolved. These are local Linux results, not cross-platform acceptance results. The repository workflow now defines tests, PyInstaller builds, and a fresh-runner process-survival check on Linux, Windows, Apple Silicon macOS (`macos-latest`), and Intel macOS (`macos-15-intel`); current-revision outcomes must be checked on the [Actions page](https://github.com/azzam-mutlaq-dev/survey-studio/actions). The package check only verifies that the expected executable remains alive for 10 seconds after extraction; it does not test UI readiness, interaction, exports, installation, or missing system libraries. Offscreen tests and this check do not replace native desktop, accessibility, printing, or broad clean-machine acceptance. See [DEVELOPMENT.md](DEVELOPMENT.md), [MACOS-TESTING.ar.md](MACOS-TESTING.ar.md), and [QUALITY-REPORT.md](QUALITY-REPORT.md).
 
 For a macOS packaging attempt, the repository provides `build_macos.sh`; install the build requirements and run it on the target Mac:
 

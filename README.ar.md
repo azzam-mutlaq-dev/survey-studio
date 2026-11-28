@@ -2,6 +2,7 @@
 
 **العربية** · [English](README.md)
 
+<img src="assets/branding/survey-studio-mark.png" alt="شعار استوديو الاستبيانات" width="112">
 
 تطبيق مكتبي ثنائي اللغة بلغة Python لاستكشاف بيانات الاستبيانات من ملفات CSV، وعرض الملخصات الوصفية، وإنشاء المخططات، وتصدير التحليلات. تدعم الواجهة العربية من اليمين إلى اليسار والإنجليزية من اليسار إلى اليمين، مع مظهر فاتح وآخر داكن.
 
@@ -27,10 +28,23 @@
 
 ## لقطات الشاشة
 
-لا نضمّن لقطات شاشة هنا. استُبعدت الصور والشعارات المقدّمة مع الأرشيف لأن هوية منشئيها وأذونات إعادة توزيعها لم تثبت. وأي لقطات حديثة التُقطت لمراجعة الواجهة محلياً مخصصة للفحص ولا تدخل في حزمة المشروع. راجع [إشعارات الأطراف الثالثة](THIRD_PARTY_NOTICES.md).
+أُنشئ الشعار الوارد أعلاه لهذا المشروع دون إعادة استخدام الصور الأصلية المستبعدة. أما لقطات الشاشة أدناه فهي من التطبيق الفعلي في شجرة المصدر هذه، بعد استيراد ملف العينة الخيالي [`data/sample_survey.csv`](data/sample_survey.csv). التُقطت على Linux عبر منصة Qt غير المرئية في 28 نوفمبر 2026؛ وهي تعرض الواجهة الحالية ولا تثبت اختبار قبول أصلياً على macOS أو Windows.
+
+**لوحة التحكم بالإنجليزية**
+
+![لوحة استوديو الاستبيانات بالإنجليزية](screenshots/dashboard-en.png)
+
+**لوحة التحكم بالعربية واتجاه RTL**
+
+![لوحة استوديو الاستبيانات بالعربية](screenshots/dashboard-ar.png)
+
+**جدول الاستجابات بالإنجليزية**
+
+![جدول استجابات استوديو الاستبيانات](screenshots/responses-en.png)
+
+يوثّق [ملف إشعارات الأطراف الثالثة](THIRD_PARTY_NOTICES.md) مصدر الشعار الجديد واستبعاد الرسومات الأصلية مجهولة الحقوق.
 
 ## المزايا
-
 - استيراد CSV مع محاولة قراءة ترميزات UTF-8 وUTF-8 مع BOM وWindows-1256 وWindows-1252.
 - استعراض أول 1,000 صف كحد أقصى، والأنواع المستنتجة للأعمدة، وعدد القيم الناقصة والفريدة، وملخصات رقمية.
 - تجميع البيانات باستخدام **Count** أو **Sum** أو **Mean**.
@@ -108,13 +122,16 @@ python main.py
 python -m pip install -r requirements-dev.txt
 ```
 
-يتضمن `requirements-dev.txt` متطلبات التشغيل وأدوات مثل Ruff وcoverage وpip-audit. أما `requirements-build.txt` فيتضمن متطلبات التشغيل وPyInstaller، ولا يثبت أدوات التطوير. شغّل الفحوصات محلياً كما يلي:
+يتضمن `requirements-dev.txt` متطلبات التشغيل وأدوات مثل Ruff وBandit وcoverage وpip-audit وdetect-secrets وcffconvert. أما `requirements-build.txt` فيتضمن متطلبات التشغيل وPyInstaller، ولا يثبت أدوات التطوير. شغّل الفحوصات محلياً كما يلي:
 
 ```bash
 # Linux/macOS
-QT_QPA_PLATFORM=offscreen MPLCONFIGDIR=/tmp/survey-studio-matplotlib coverage run --branch -m unittest discover -s tests -v
+QT_QPA_PLATFORM=offscreen MPLCONFIGDIR=/tmp/survey-studio-matplotlib coverage run --branch -m pytest -v
 coverage report --show-missing
 ruff check --select E4,E9,F .
+bandit -r src -f txt
+python tools/check_secrets.py
+cffconvert --validate
 pip-audit -r requirements.txt
 pip-audit -r requirements-dev.txt
 pip-audit -r requirements-build.txt
@@ -125,15 +142,18 @@ pip-audit -r requirements-build.txt
 ```powershell
 $env:QT_QPA_PLATFORM = "offscreen"
 $env:MPLCONFIGDIR = "$env:TEMP\survey-studio-matplotlib"
-coverage run --branch -m unittest discover -s tests -v
+coverage run --branch -m pytest -v
 coverage report --show-missing
 ruff check --select E4,E9,F .
+bandit -r src -f txt
+python tools/check_secrets.py
+cffconvert --validate
 pip-audit -r requirements.txt
 pip-audit -r requirements-dev.txt
 pip-audit -r requirements-build.txt
 ```
 
-اجتاز التشغيل في بيئة Linux معزولة وPython 3.12.3 عدد 45 اختباراً، وبلغت التغطية الكلية مع الفروع 91%، بينما سجل `src/statistics.py` نسبة 100% في العبارات والفروع. بقي تحذير `ResourceWarning` عند إغلاق العملية يفيد بوجود ثلاثة كائنات غير قابلة للتحرير. هذه نتائج محلية فقط. لا يدّعي هذا التقرير نتيجة مستضافة لـGitHub Actions ولا اختبار قبول أصلياً على macOS أو Windows؛ يعرض مستودع GitHub حالة التشغيل الفعلية عند توفرها. يعرّف مسار العمل مصفوفة اختبار Ubuntu/Windows/macOS واختبار تعبئة Linux، لكن وجوده لا يثبت نجاحه. لا تغني الاختبارات دون شاشة عن اختبار الواجهة الأصلية أو إمكانية الوصول أو القبول على جهاز نظيف. راجع [DEVELOPMENT.md](DEVELOPMENT.md) و[قائمة اختبار macOS](MACOS-TESTING.ar.md).
+اجتاز تشغيل Linux نظيف مع Python 3.12.3 في 28 نوفمبر 2026 عدد 52 اختبار pytest إضافة إلى 9 اختبارات فرعية، وبلغت التغطية الكلية مع الفروع 90%؛ وسجلت `src/statistics.py` نسبة 100% للعبارات والفروع. استغرق التشغيل النهائي 16.83 ثانية، وظهرت 88 ملاحظة `DeprecationWarning` من واجهة Matplotlib الخاصة بـQt عند استعلامها عن الخاصية المتقادمة `AA_UseHighDpiPixmaps`؛ لم تُخفَ هذه الملاحظات. أبلغ تشغيل أقدم بـ`unittest` عن ثلاثة كائنات غير قابلة للتحرير عند الإغلاق، لكن pytest لم يُعِد إنتاج التحذير، وما زال السبب غير محسوم. هذه نتائج Linux محلية فقط. يعرّف مسار GitHub Actions الآن الاختبارات وبناء PyInstaller وفحص بقاء العملية 10 ثوانٍ بعد فك الحزمة على Linux وWindows وmacOS بمعماريتي Apple Silicon (`macos-latest`) وIntel (`macos-15-intel`)؛ تحقّق من [صفحة Actions](https://github.com/azzam-mutlaq-dev/survey-studio/actions) لنتائج النسخة الحالية. لا يثبت فحص البقاء جاهزية الواجهة أو التفاعل أو التصدير أو التثبيت أو غياب اعتماديات النظام. ولا تغني الاختبارات دون شاشة وفحص البدء عن قبول الواجهة الأصلية وإمكانية الوصول والطباعة واختبار نظيف شامل. راجع [DEVELOPMENT.md](DEVELOPMENT.md) و[قائمة اختبار macOS](MACOS-TESTING.ar.md) و[تقرير الجودة](QUALITY-REPORT.md).
 
 لبناء محاولة حزمة macOS، يوفر المستودع `build_macos.sh`؛ ثبّت متطلبات البناء ونفّذ الأمر على جهاز Mac المستهدف:
 

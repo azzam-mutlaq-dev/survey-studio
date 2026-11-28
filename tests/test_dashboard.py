@@ -11,10 +11,10 @@ import pandas as pd
 from PySide6.QtCore import QCoreApplication, QEvent, Qt
 from PySide6.QtGui import QPalette
 from PySide6.QtWidgets import QApplication, QSizePolicy, QToolButton
-from PySide6.QtPdf import QPdfDocument
 from PySide6.QtTest import QTest
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 
+from pdf_support import load_pdf_text, pdf_contains, preserve_test_pdfs
 from src.charts import chart_figure, _visual_text
 from src.file_handler import export_analysis_csv, export_pdf, load_csv, save_chart
 from src.gui import DashboardApp
@@ -24,11 +24,17 @@ from src.ui.components import (AmbientBackground, GlassButton, GlassColorPicker,
 
 
 class SurveyProcessingTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.app = QApplication.instance() or QApplication([])
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
 
-    def tearDown(self): self.temp.cleanup()
+    def tearDown(self):
+        preserve_test_pdfs(self, self.temp.name)
+        self.temp.cleanup()
 
     def csv(self, name, content, encoding="utf-8"):
         path = self.root / name; path.write_bytes(content.encode(encoding)); return path
@@ -47,6 +53,20 @@ class SurveyProcessingTests(unittest.TestCase):
         path = self.csv("western.csv", "name,comment\nJosé,café\n", encoding="cp1252")
         loaded = load_survey_csv(path)
         self.assertEqual(loaded.iloc[0].to_dict(), {"name": "José", "comment": "café"})
+
+    def test_na_like_answers_remain_text_and_empty_cells_remain_missing(self):
+        path = self.csv("na-tokens.csv", "answer,score\nNA,1\nN/A,2\nNULL,3\n,4\n")
+        loaded = load_survey_csv(path)
+        self.assertEqual(loaded["answer"].iloc[:3].tolist(), ["NA", "N/A", "NULL"])
+        self.assertTrue(pd.isna(loaded.loc[3, "answer"]))
+
+    def test_short_csv_records_are_rejected_and_multiline_fields_remain_valid(self):
+        short = self.csv("short-record.csv", "answer,score\nonly-one-field\n")
+        with self.assertRaisesRegex(ValueError, "expected 2 fields, got 1"):
+            load_survey_csv(short)
+        multiline = self.csv("multiline.csv", 'answer,score\n"first line\nsecond line",7\n')
+        loaded = load_survey_csv(multiline)
+        self.assertEqual(loaded.loc[0, "answer"], "first line\nsecond line")
 
     def test_documented_synthetic_sample_data_is_importable(self):
         sample = Path(__file__).resolve().parents[1] / "data" / "sample_survey.csv"
@@ -115,6 +135,27 @@ class SurveyProcessingTests(unittest.TestCase):
             fig = chart_figure(frame, "x", "y", "Mean", kind)
             self.assertGreater(len(fig.axes), 0)
 
+    def test_line_chart_keeps_numeric_non_date_categories_in_input_order(self):
+        frame = pd.DataFrame({"period": [2024, 2022, 2023], "score": [4, 2, 3]})
+        fig = chart_figure(frame, "period", "score", "Mean", "line")
+        self.assertEqual(list(fig.axes[0].lines[0].get_ydata()), [4, 2, 3])
+        self.assertEqual(
+            [tick.get_text() for tick in fig.axes[0].get_xticklabels()],
+            ["2024", "2022", "2023"],
+        )
+
+    def test_line_chart_sorts_iso_dates_and_keeps_all_points(self):
+        dates = pd.date_range("2026-01-01", periods=15).strftime("%Y-%m-%d").tolist()
+        input_order = [7, 0, 14, 4, 2, 11, 5, 9, 1, 13, 3, 12, 8, 10, 6]
+        frame = pd.DataFrame({
+            "date": [dates[index] for index in input_order],
+            "score": input_order,
+        })
+        fig = chart_figure(frame, "date", "score", "Mean", "line")
+        line = fig.axes[0].lines[0]
+        self.assertEqual(list(line.get_ydata()), list(range(15)))
+        self.assertLessEqual(len(fig.axes[0].get_xticklabels()), 12)
+
     def test_scatter_supports_category_x_and_clearly_rejects_non_numeric_y(self):
         frame = pd.DataFrame({"الفئة": ["نعم", "لا", "ربما", "نعم"], "الدرجة": [4, 2, 3, 5]})
         fig = chart_figure(frame, "الفئة", "الدرجة", "Count", "scatter", language="ar")
@@ -156,19 +197,14 @@ class SurveyProcessingTests(unittest.TestCase):
             target = path if lang == "ar" else self.root / "report-en.pdf"
             ok, msg = export_pdf(frame, "survey.csv", fig, str(target), language=lang, x="الفئة", y="القيمة", operation="Count")
             self.assertTrue(ok, msg)
-            pdf = QPdfDocument(QApplication.instance()); pdf.load(str(target))
-            self.assertEqual(pdf.status(), QPdfDocument.Status.Ready)
-            extracted = "\n".join(pdf.getAllText(i).text() for i in range(pdf.pageCount()))
-            # Qt's embedded Arabic font maps Yeh/Kaf to presentation-equivalent code points.
-            normalized = extracted.translate(str.maketrans({"ی":"ي", "ک":"ك"}))
+            extracted, _ = load_pdf_text(self, self.app, target)
             if lang == "en":
-                self.assertIn(report_title, normalized); self.assertIn(summary_title, normalized)
-                self.assertIn("Responses", normalized)
+                self.assertTrue(pdf_contains(extracted, report_title))
+                self.assertTrue(pdf_contains(extracted, summary_title))
+                self.assertTrue(pdf_contains(extracted, "Responses"))
             else:
-                # Qt 6.12's text extraction splits joining/bidi controls inside Arabic words.
-                # Validate visible Arabic text anchors without claiming exact extraction fidelity.
-                self.assertIn("تقرير", normalized); self.assertIn("ملخص", normalized)
-                self.assertIn("القيم الناقصة", normalized); self.assertIn("نعم", normalized)
+                for marker in ("تقرير", "ملخص", "القيم الناقصة", "نعم"):
+                    self.assertTrue(pdf_contains(extracted, marker), marker)
 
 
 class QtDashboardTests(unittest.TestCase):

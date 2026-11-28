@@ -14,16 +14,20 @@ The isolated QA environment resolved the current ranges in `requirements.txt`, `
 
 ```bash
 python -m pip install -r requirements-dev.txt
-QT_QPA_PLATFORM=offscreen MPLCONFIGDIR=/tmp/survey-studio-matplotlib coverage run --branch -m unittest discover -s tests -v
+QT_QPA_PLATFORM=offscreen MPLCONFIGDIR=/tmp/survey-studio-matplotlib coverage run --branch -m pytest -v
 coverage report --show-missing
 ruff check --select E4,E9,F .
-bandit -r src
+bandit -r src -f txt
+python tools/check_secrets.py
+cffconvert --validate
 pip-audit -r requirements.txt
 pip-audit -r requirements-dev.txt
 pip-audit -r requirements-build.txt
 ```
 
-**2026-11-26 local result:** 45 tests passed in 5.956 seconds. Branch-aware total coverage was 91% (1,374 statements, 90 missed; 322 branches, 62 partial); `src/statistics.py` had 100% statement/branch coverage. At interpreter shutdown, Python emitted `ResourceWarning: gc: 3 uncollectable objects at shutdown`; this warning remains unresolved and is not suppressed. Ruff reported all selected checks passed. Bandit reported zero findings in `src/`. `pip-audit` reported no known vulnerabilities for all three declared requirement manifests and the exact resolved QA environment. The QA environment's bootstrap pip 24.0 had findings earlier in the review; pip was upgraded to 26.3 before the final clean environment audit. See `SBOM.cdx.json` for the environment inventory; manifests remain ranges rather than a lockfile.
+`tools/check_secrets.py` fails closed if detect-secrets reports any finding; the project currently has no baseline or allowlist. Review findings securely before changing scanner behavior, remove and rotate any confirmed credential, and never commit a secret to make the check pass.
+
+**2026-11-28 clean Linux result:** the final rerun passed 52 pytest tests and 9 subtests in 16.83 seconds. Branch-aware total coverage was 90% (1,410 statements, 99 missed; 340 branches, 66 partial); `src/statistics.py` had 100% statement/branch coverage. The run emitted 88 `DeprecationWarning`s from Matplotlib's Qt backend querying Qt's deprecated `AA_UseHighDpiPixmaps` attribute; these were not suppressed. A prior `unittest` run reported three uncollectable objects at interpreter shutdown; pytest did not reproduce that `ResourceWarning`, so its cause remains unresolved. Ruff reported all selected checks passed. Bandit reported zero findings across 1,681 lines in `src/`; detect-secrets loaded 27 plugins and reported zero findings across 88 tracked/non-ignored project files; `cffconvert --validate` accepted CFF 1.2.0. `pip-audit` reported no known vulnerabilities for runtime, development, and build manifests. See `SBOM.cdx.json` for the point-in-time Linux QA environment inventory (69 components); manifests remain ranges rather than a lockfile. These are local results and do not establish hosted CI or native Windows/macOS success. GitHub Actions is configured to test, package, and run a 10-second process-survival check on Linux, Windows, Apple Silicon macOS (`macos-latest`), and Intel macOS (`macos-15-intel`).
 
 ## PDF and localization limits
 
@@ -31,7 +35,7 @@ PDF regression tests exercise Arabic, English, mixed text, dates, negative and l
 
 ## Packaging and platform boundaries
 
-The final Linux PyInstaller one-folder build completed locally using absolute input paths and QA-only output directories. The frozen GUI remained active during a 15-second offscreen smoke launch, which ended at the expected timeout (124). PyInstaller warned that several XCB host libraries were unavailable, including `libxcb-icccm`, `libxcb-render-util`, `libxcb-cursor`, `libxcb-keysyms`, and `libxcb-image`. This was not a clean-machine install or interactive native-desktop test. `sh -n build_macos.sh` passed, but the Mac build script was not run on macOS; `.app`, signing, and notarization remain untested. No Windows or hosted Actions result is included in this local review; check the public repository's Actions page for current results. Do not infer platform success from the Linux result.
+The first PyInstaller attempt with an isolated spec directory failed because relative `--add-data` paths were resolved beneath the temporary spec directory. The workflow now passes absolute workspace paths. A subsequent Linux one-folder build completed, was archived, re-extracted, and its executable stayed alive for 10 seconds under Qt's offscreen platform. The QA-only archive SHA-256 is `7b98db5b191455c83b95fc1aa482cdcb41dec5e9e208049bc992e7c55ff6ad58`; it is stored outside the repository at `/home/ubuntu/surveystudio-followup/qa/artifacts/packages/SurveyStudio-linux-x86_64-py312-qa.tar.gz`. PyInstaller warned that several XCB host libraries were unavailable, including `libxcb-icccm`, `libxcb-render-util`, `libxcb-cursor`, `libxcb-keysyms`, and `libxcb-image`. The process-survival check only checks that the packaged executable remains alive for 10 seconds after extraction; it does not prove UI readiness, interaction, export behavior, or clean installation. `sh -n build_macos.sh` passed, but the Mac build script was not run on macOS; `.app`, signing, and notarization remain untested. GitHub-hosted jobs are configured for both macOS architectures: GitHub's runner reference currently maps `macos-latest` to Apple Silicon arm64 and `macos-15-intel` to Intel x64. No success should be claimed until the current revision's Actions results finish. Do not infer platform acceptance from the Linux result.
 
 ## Security and licensing
 

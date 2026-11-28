@@ -245,6 +245,59 @@
       "version": "6.12.0.140"
     },
     {
+      "bom-ref": "PyYAML==6.0.4",
+      "description": "YAML parser and emitter for Python",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata: Download-URL",
+          "type": "distribution",
+          "url": "https://pypi.org/project/PyYAML/"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Documentation",
+          "type": "documentation",
+          "url": "https://pyyaml.org/wiki/PyYAMLDocumentation"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Bug Tracker",
+          "type": "issue-tracker",
+          "url": "https://github.com/yaml/pyyaml/issues"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Mailing lists",
+          "type": "other",
+          "url": "http://lists.sourceforge.net/lists/listinfo/yaml-core"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Source Code",
+          "type": "other",
+          "url": "https://github.com/yaml/pyyaml"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: CI",
+          "type": "other",
+          "url": "https://github.com/yaml/pyyaml/actions"
+        },
+        {
+          "comment": "from packaging metadata: Home-page",
+          "type": "website",
+          "url": "https://pyyaml.org/"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "PyYAML",
+      "purl": "pkg:pypi/pyyaml@6.0.4",
+      "type": "library",
+      "version": "6.0.4"
+    },
+    {
       "bom-ref": "Pygments==2.21.0",
       "description": "Pygments is a syntax highlighting package written in Python.",
       "externalReferences": [
@@ -331,6 +384,102 @@
       "version": "0.17.5"
     },
     {
+      "bom-ref": "attrs==26.1.0",
+      "description": "Classes Without Boilerplate",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Documentation",
+          "type": "documentation",
+          "url": "https://www.attrs.org/"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Funding",
+          "type": "other",
+          "url": "https://github.com/sponsors/hynek"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Tidelift",
+          "type": "other",
+          "url": "https://tidelift.com/subscription/pkg/pypi-attrs?utm_source=pypi-attrs&utm_medium=pypi"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Changelog",
+          "type": "release-notes",
+          "url": "https://www.attrs.org/en/stable/changelog.html"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: GitHub",
+          "type": "vcs",
+          "url": "https://github.com/python-attrs/attrs"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "attrs",
+      "purl": "pkg:pypi/attrs@26.1.0",
+      "type": "library",
+      "version": "26.1.0"
+    },
+    {
+      "bom-ref": "bandit==1.9.4",
+      "description": "Security oriented static analyser for python code.",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Documentation",
+          "type": "documentation",
+          "url": "https://bandit.readthedocs.io/"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Issue Tracker",
+          "type": "issue-tracker",
+          "url": "https://github.com/PyCQA/bandit/issues"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Discord",
+          "type": "other",
+          "url": "https://discord.gg/qYxpadCgkx"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Source Code",
+          "type": "other",
+          "url": "https://github.com/PyCQA/bandit"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Release Notes",
+          "type": "other",
+          "url": "https://github.com/PyCQA/bandit/releases"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Sponsor",
+          "type": "other",
+          "url": "https://psfmember.org/civicrm/contribute/transact/?reset=1&id=42"
+        },
+        {
+          "comment": "from packaging metadata: Home-page",
+          "type": "website",
+          "url": "https://bandit.readthedocs.io/"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "bandit",
+      "purl": "pkg:pypi/bandit@1.9.4",
+      "type": "library",
+      "version": "1.9.4"
+    },
+    {
       "bom-ref": "boolean.py==5.0",
       "description": "Define boolean algebras, create and parse boolean expressions and create custom boolean DSL.",
       "externalReferences": [
@@ -388,6 +537,39 @@
       "version": "2026.11.20"
     },
     {
+      "bom-ref": "cffconvert==2.0.0",
+      "description": "Command line program to validate and convert CITATION.cff files.",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Bug Tracker",
+          "type": "issue-tracker",
+          "url": "https://github.com/citation-file-format/cff-converter-python/issues"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Source",
+          "type": "other",
+          "url": "https://github.com/citation-file-format/cff-converter-python"
+        },
+        {
+          "comment": "from packaging metadata: Home-page",
+          "type": "website",
+          "url": "https://github.com/citation-file-format/cff-converter-python"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "name": "License :: OSI Approved :: Apache Software License"
+          }
+        }
+      ],
+      "name": "cffconvert",
+      "purl": "pkg:pypi/cffconvert@2.0.0",
+      "type": "library",
+      "version": "2.0.0"
+    },
+    {
       "bom-ref": "charset-normalizer==3.5.3",
       "description": "The Real First Universal Charset Detector. Open, modern and actively maintained alternative to Chardet.",
       "externalReferences": [
@@ -424,6 +606,49 @@
       "purl": "pkg:pypi/charset-normalizer@3.5.3",
       "type": "library",
       "version": "3.5.3"
+    },
+    {
+      "bom-ref": "click==8.5.1",
+      "description": "Composable command line interface toolkit",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Chat",
+          "type": "chat",
+          "url": "https://discord.gg/pallets"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Documentation",
+          "type": "documentation",
+          "url": "https://click.palletsprojects.com/"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Source",
+          "type": "other",
+          "url": "https://github.com/pallets/click/"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Donate",
+          "type": "other",
+          "url": "https://palletsprojects.com/donate"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Changes",
+          "type": "release-notes",
+          "url": "https://click.palletsprojects.com/page/changes/"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "click",
+      "purl": "pkg:pypi/click@8.5.1",
+      "type": "library",
+      "version": "8.5.1"
     },
     {
       "bom-ref": "contourpy==1.4.0",
@@ -546,7 +771,7 @@
       "version": "0.12.1"
     },
     {
-      "bom-ref": "cyclonedx-python-lib==11.12.0",
+      "bom-ref": "cyclonedx-python-lib==11.13.0",
       "description": "Python library for CycloneDX",
       "externalReferences": [
         {
@@ -595,9 +820,9 @@
         }
       ],
       "name": "cyclonedx-python-lib",
-      "purl": "pkg:pypi/cyclonedx-python-lib@11.12.0",
+      "purl": "pkg:pypi/cyclonedx-python-lib@11.13.0",
       "type": "library",
-      "version": "11.12.0"
+      "version": "11.13.0"
     },
     {
       "bom-ref": "defusedxml==0.7.1",
@@ -628,7 +853,58 @@
       "version": "0.7.1"
     },
     {
-      "bom-ref": "filelock==4.3.1",
+      "bom-ref": "detect-secrets==1.5.0",
+      "description": "Tool for detecting secrets in the codebase",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata: Download-URL",
+          "type": "distribution",
+          "url": "https://github.com/Yelp/detect-secrets/archive/1.5.0.tar.gz"
+        },
+        {
+          "comment": "from packaging metadata: Home-page",
+          "type": "website",
+          "url": "https://github.com/Yelp/detect-secrets"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "name": "License :: OSI Approved :: Apache Software License"
+          }
+        }
+      ],
+      "name": "detect-secrets",
+      "purl": "pkg:pypi/detect-secrets@1.5.0",
+      "type": "library",
+      "version": "1.5.0"
+    },
+    {
+      "bom-ref": "docopt==0.6.2",
+      "description": "Pythonic argument parser, that will make you smile",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata: Home-page",
+          "type": "website",
+          "url": "http://docopt.org"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "docopt",
+      "purl": "pkg:pypi/docopt@0.6.2",
+      "type": "library",
+      "version": "0.6.2"
+    },
+    {
+      "bom-ref": "filelock==4.3.2",
       "description": "A platform independent file lock.",
       "externalReferences": [
         {
@@ -666,9 +942,9 @@
         }
       ],
       "name": "filelock",
-      "purl": "pkg:pypi/filelock@4.3.1",
+      "purl": "pkg:pypi/filelock@4.3.2",
       "type": "library",
-      "version": "4.3.1"
+      "version": "4.3.2"
     },
     {
       "bom-ref": "fonttools==4.69.1",
@@ -725,6 +1001,63 @@
       "purl": "pkg:pypi/idna@3.20",
       "type": "library",
       "version": "3.20"
+    },
+    {
+      "bom-ref": "iniconfig==2.3.1",
+      "description": "brain-dead simple config-ini parsing",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Homepage",
+          "type": "website",
+          "url": "https://github.com/pytest-dev/iniconfig"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "iniconfig",
+      "purl": "pkg:pypi/iniconfig@2.3.1",
+      "type": "library",
+      "version": "2.3.1"
+    },
+    {
+      "bom-ref": "jsonschema==3.2.0",
+      "description": "An implementation of JSON Schema validation for Python",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Docs",
+          "type": "documentation",
+          "url": "https://python-jsonschema.readthedocs.io/en/latest/"
+        },
+        {
+          "comment": "from packaging metadata: Home-page",
+          "type": "website",
+          "url": "https://github.com/Julian/jsonschema"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "jsonschema",
+      "properties": [
+        {
+          "name": "cdx:python:package:required-extra",
+          "value": "format-nongpl"
+        }
+      ],
+      "purl": "pkg:pypi/jsonschema@3.2.0",
+      "type": "library",
+      "version": "3.2.0"
     },
     {
       "bom-ref": "kiwisolver==1.5.1",
@@ -1248,7 +1581,7 @@
       "version": "2.10.1"
     },
     {
-      "bom-ref": "platformdirs==4.14.8",
+      "bom-ref": "platformdirs==4.14.9",
       "description": "A small Python package for determining appropriate platform-specific dirs, e.g. a `user data dir`.",
       "externalReferences": [
         {
@@ -1286,9 +1619,57 @@
         }
       ],
       "name": "platformdirs",
-      "purl": "pkg:pypi/platformdirs@4.14.8",
+      "purl": "pkg:pypi/platformdirs@4.14.9",
       "type": "library",
-      "version": "4.14.8"
+      "version": "4.14.9"
+    },
+    {
+      "bom-ref": "pluggy==1.7.0",
+      "description": "plugin and hook calling mechanisms for python",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Documentation",
+          "type": "documentation",
+          "url": "https://pluggy.readthedocs.io/"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Issues",
+          "type": "issue-tracker",
+          "url": "https://github.com/pytest-dev/pluggy/issues"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Funding",
+          "type": "other",
+          "url": "https://tidelift.com/subscription/pkg/pypi-pluggy"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Changelog",
+          "type": "release-notes",
+          "url": "https://pluggy.readthedocs.io/en/latest/changelog.html"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Repository",
+          "type": "vcs",
+          "url": "https://github.com/pytest-dev/pluggy"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Homepage",
+          "type": "website",
+          "url": "https://github.com/pytest-dev/pluggy"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "pluggy",
+      "purl": "pkg:pypi/pluggy@1.7.0",
+      "type": "library",
+      "version": "1.7.0"
     },
     {
       "bom-ref": "py-serializable==2.2.0",
@@ -1412,6 +1793,29 @@
       "version": "2026.10"
     },
     {
+      "bom-ref": "pykwalify==1.8.0",
+      "description": "Python lib/cli for JSON/YAML schema validation",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata: Home-page",
+          "type": "website",
+          "url": "http://github.com/grokzen/pykwalify"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "pykwalify",
+      "purl": "pkg:pypi/pykwalify@1.8.0",
+      "type": "library",
+      "version": "1.8.0"
+    },
+    {
       "bom-ref": "pyparsing==3.3.3",
       "description": "pyparsing - Classes and methods to define and execute parsing grammars",
       "externalReferences": [
@@ -1443,6 +1847,120 @@
       "purl": "pkg:pypi/pyparsing@3.3.3",
       "type": "library",
       "version": "3.3.3"
+    },
+    {
+      "bom-ref": "pypdf==6.21.4",
+      "description": "A pure-python PDF library capable of splitting, merging, cropping, and transforming PDF files",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Documentation",
+          "type": "documentation",
+          "url": "https://pypdf.readthedocs.io/en/latest/"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Bug Reports",
+          "type": "issue-tracker",
+          "url": "https://github.com/py-pdf/pypdf/issues"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Source",
+          "type": "other",
+          "url": "https://github.com/py-pdf/pypdf"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Changelog",
+          "type": "release-notes",
+          "url": "https://pypdf.readthedocs.io/en/latest/meta/CHANGELOG.html"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "pypdf",
+      "purl": "pkg:pypi/pypdf@6.21.4",
+      "type": "library",
+      "version": "6.21.4"
+    },
+    {
+      "bom-ref": "pyrsistent==0.20.0",
+      "description": "Persistent/Functional/Immutable data structures",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Changelog",
+          "type": "release-notes",
+          "url": "https://pyrsistent.readthedocs.io/en/latest/changes.html"
+        },
+        {
+          "comment": "from packaging metadata: Home-page",
+          "type": "website",
+          "url": "https://github.com/tobgu/pyrsistent/"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "pyrsistent",
+      "purl": "pkg:pypi/pyrsistent@0.20.0",
+      "type": "library",
+      "version": "0.20.0"
+    },
+    {
+      "bom-ref": "pytest==9.2.0",
+      "description": "pytest: simple powerful testing with Python",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Tracker",
+          "type": "issue-tracker",
+          "url": "https://github.com/pytest-dev/pytest/issues"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Contact",
+          "type": "other",
+          "url": "https://docs.pytest.org/en/stable/contact.html"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Funding",
+          "type": "other",
+          "url": "https://docs.pytest.org/en/stable/sponsor.html"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Source",
+          "type": "other",
+          "url": "https://github.com/pytest-dev/pytest"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Changelog",
+          "type": "release-notes",
+          "url": "https://docs.pytest.org/en/stable/changelog.html"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Homepage",
+          "type": "website",
+          "url": "https://docs.pytest.org/en/latest/"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "pytest",
+      "purl": "pkg:pypi/pytest@9.2.0",
+      "type": "library",
+      "version": "9.2.0"
     },
     {
       "bom-ref": "python-dateutil==4.0.0",
@@ -1578,6 +2096,44 @@
       "version": "15.0.0"
     },
     {
+      "bom-ref": "ruamel.yaml==0.19.1",
+      "description": "ruamel.yaml is a YAML parser/emitter that supports roundtrip preservation of comments, seq/map flow style, and map key order",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Documentation",
+          "type": "documentation",
+          "url": "https://yaml.dev/doc/ruamel.yaml"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Tracker",
+          "type": "issue-tracker",
+          "url": "https://sourceforge.net/p/ruamel-yaml/tickets/"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Source",
+          "type": "other",
+          "url": "https://sourceforge.net/p/ruamel-yaml/code/ci/default/tree/"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Home",
+          "type": "website",
+          "url": "https://sourceforge.net/p/ruamel-yaml/"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "ruamel.yaml",
+      "purl": "pkg:pypi/ruamel.yaml@0.19.1",
+      "type": "library",
+      "version": "0.19.1"
+    },
+    {
       "bom-ref": "ruff==0.17.6",
       "description": "An extremely fast Python linter and code formatter, written in Rust.",
       "externalReferences": [
@@ -1690,6 +2246,29 @@
       "version": "6.12.0"
     },
     {
+      "bom-ref": "six==1.17.0",
+      "description": "Python 2 and 3 compatibility utilities",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata: Home-page",
+          "type": "website",
+          "url": "https://github.com/benjaminp/six"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "six",
+      "purl": "pkg:pypi/six@1.17.0",
+      "type": "library",
+      "version": "1.17.0"
+    },
+    {
       "bom-ref": "sortedcontainers==2.4.0",
       "description": "Sorted Containers -- Sorted List, Sorted Dict, Sorted Set",
       "externalReferences": [
@@ -1711,6 +2290,34 @@
       "purl": "pkg:pypi/sortedcontainers@2.4.0",
       "type": "library",
       "version": "2.4.0"
+    },
+    {
+      "bom-ref": "stevedore==5.10.0",
+      "description": "Manage dynamic plugins for Python applications",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Repository",
+          "type": "vcs",
+          "url": "https://opendev.org/openstack/stevedore"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Homepage",
+          "type": "website",
+          "url": "https://docs.openstack.org/stevedore"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "stevedore",
+      "purl": "pkg:pypi/stevedore@5.10.0",
+      "type": "library",
+      "version": "5.10.0"
     },
     {
       "bom-ref": "tomli==2.5.0",
@@ -1896,18 +2503,12 @@
       "purl": "pkg:pypi/urllib3@2.8.0",
       "type": "library",
       "version": "2.8.0"
-    },
-    {
-      "bom-ref": "python-runtime",
-      "name": "python",
-      "type": "platform",
-      "version": "3.12.3"
     }
   ],
   "dependencies": [
     {
       "dependsOn": [
-        "filelock==4.3.1",
+        "filelock==4.3.2",
         "msgpack==1.2.4",
         "requests==2.34.2"
       ],
@@ -1949,25 +2550,59 @@
       "ref": "PySide6_WebEngine==6.12.0.140"
     },
     {
+      "ref": "PyYAML==6.0.4"
+    },
+    {
       "ref": "Pygments==2.21.0"
     },
     {
       "ref": "altgraph==0.17.5"
     },
     {
+      "ref": "attrs==26.1.0"
+    },
+    {
+      "dependsOn": [
+        "PyYAML==6.0.4",
+        "coverage==7.17.5",
+        "rich==15.0.0",
+        "stevedore==5.10.0",
+        "tomli==2.5.0"
+      ],
+      "ref": "bandit==1.9.4"
+    },
+    {
+      "dependsOn": [
+        "pytest==9.2.0"
+      ],
       "ref": "boolean.py==5.0"
     },
     {
       "ref": "certifi==2026.11.20"
     },
     {
+      "dependsOn": [
+        "click==8.5.1",
+        "jsonschema==3.2.0",
+        "pykwalify==1.8.0",
+        "pytest==9.2.0",
+        "requests==2.34.2",
+        "ruamel.yaml==0.19.1"
+      ],
+      "ref": "cffconvert==2.0.0"
+    },
+    {
       "ref": "charset-normalizer==3.5.3"
+    },
+    {
+      "ref": "click==8.5.1"
     },
     {
       "dependsOn": [
         "matplotlib==3.11.2",
         "numpy==2.5.5",
-        "pillow==13.0.0"
+        "pillow==13.0.0",
+        "pytest==9.2.0"
       ],
       "ref": "contourpy==1.4.0"
     },
@@ -1976,25 +2611,37 @@
     },
     {
       "dependsOn": [
-        "matplotlib==3.11.2"
+        "matplotlib==3.11.2",
+        "pytest==9.2.0"
       ],
       "ref": "cycler==0.12.1"
     },
     {
       "dependsOn": [
+        "jsonschema==3.2.0",
         "license-expression==30.4.4",
         "packageurl-python==0.17.6",
         "py-serializable==2.2.0",
         "sortedcontainers==2.4.0",
         "typing_extensions==4.16.0"
       ],
-      "ref": "cyclonedx-python-lib==11.12.0"
+      "ref": "cyclonedx-python-lib==11.13.0"
     },
     {
       "ref": "defusedxml==0.7.1"
     },
     {
-      "ref": "filelock==4.3.1"
+      "dependsOn": [
+        "PyYAML==6.0.4",
+        "requests==2.34.2"
+      ],
+      "ref": "detect-secrets==1.5.0"
+    },
+    {
+      "ref": "docopt==0.6.2"
+    },
+    {
+      "ref": "filelock==4.3.2"
     },
     {
       "dependsOn": [
@@ -2006,9 +2653,23 @@
     {
       "dependsOn": [
         "coverage==7.17.5",
+        "pytest==9.2.0",
         "ruff==0.17.6"
       ],
       "ref": "idna==3.20"
+    },
+    {
+      "ref": "iniconfig==2.3.1"
+    },
+    {
+      "dependsOn": [
+        "attrs==26.1.0",
+        "idna==3.20",
+        "pyrsistent==0.20.0",
+        "setuptools==84.2.1",
+        "six==1.17.0"
+      ],
+      "ref": "jsonschema==3.2.0"
     },
     {
       "ref": "kiwisolver==1.5.1"
@@ -2016,14 +2677,17 @@
     {
       "dependsOn": [
         "boolean.py==5.0",
+        "pytest==9.2.0",
         "ruff==0.17.6"
       ],
       "ref": "license-expression==30.4.4"
     },
     {
       "dependsOn": [
+        "PyYAML==6.0.4",
         "coverage==7.17.5",
         "mdurl==0.1.2",
+        "pytest==9.2.0",
         "requests==2.34.2"
       ],
       "ref": "markdown-it-py==4.3.0"
@@ -2053,6 +2717,7 @@
     },
     {
       "dependsOn": [
+        "pytest==9.2.0",
         "setuptools==84.2.1"
       ],
       "ref": "packageurl-python==0.17.6"
@@ -2064,6 +2729,7 @@
       "dependsOn": [
         "matplotlib==3.11.2",
         "numpy==2.5.5",
+        "pytest==9.2.0",
         "python-dateutil==4.0.0",
         "pytz==2026.6",
         "tzdata==2026.6"
@@ -2075,6 +2741,7 @@
         "coverage==7.17.5",
         "defusedxml==0.7.1",
         "packaging==26.4",
+        "pytest==9.2.0",
         "setuptools==84.2.1"
       ],
       "ref": "pillow==13.0.0"
@@ -2082,7 +2749,8 @@
     {
       "dependsOn": [
         "packaging==26.4",
-        "pyparsing==3.3.3"
+        "pyparsing==3.3.3",
+        "pytest==9.2.0"
       ],
       "ref": "pip-requirements-parser==32.0.1"
     },
@@ -2099,11 +2767,12 @@
       "dependsOn": [
         "CacheControl==0.15.0",
         "coverage==7.17.5",
-        "cyclonedx-python-lib==11.12.0",
+        "cyclonedx-python-lib==11.13.0",
         "packaging==26.4",
         "pip-requirements-parser==32.0.1",
         "pip_api==0.0.35",
-        "platformdirs==4.14.8",
+        "platformdirs==4.14.9",
+        "pytest==9.2.0",
         "requests==2.34.2",
         "rich==15.0.0",
         "ruff==0.17.6",
@@ -2113,7 +2782,10 @@
       "ref": "pip_audit==2.10.1"
     },
     {
-      "ref": "platformdirs==4.14.8"
+      "ref": "platformdirs==4.14.9"
+    },
+    {
+      "ref": "pluggy==1.7.0"
     },
     {
       "dependsOn": [
@@ -2132,21 +2804,54 @@
         "altgraph==0.17.5",
         "packaging==26.4",
         "pyinstaller-hooks-contrib==2026.10",
+        "pytest==9.2.0",
         "setuptools==84.2.1"
       ],
       "ref": "pyinstaller==6.22.3"
+    },
+    {
+      "dependsOn": [
+        "docopt==0.6.2",
+        "python-dateutil==4.0.0",
+        "ruamel.yaml==0.19.1"
+      ],
+      "ref": "pykwalify==1.8.0"
     },
     {
       "ref": "pyparsing==3.3.3"
     },
     {
       "dependsOn": [
+        "fonttools==4.69.1",
+        "pillow==13.0.0",
+        "typing_extensions==4.16.0"
+      ],
+      "ref": "pypdf==6.21.4"
+    },
+    {
+      "ref": "pyrsistent==0.20.0"
+    },
+    {
+      "dependsOn": [
+        "PyYAML==6.0.4",
+        "Pygments==2.21.0",
+        "attrs==26.1.0",
+        "coverage==7.17.5",
+        "iniconfig==2.3.1",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pluggy==1.7.0",
+        "requests==2.34.2",
+        "setuptools==84.2.1",
+        "tomli==2.5.0"
+      ],
+      "ref": "pytest==9.2.0"
+    },
+    {
+      "dependsOn": [
         "tzdata==2026.6"
       ],
       "ref": "python-dateutil==4.0.0"
-    },
-    {
-      "ref": "python-runtime"
     },
     {
       "ref": "pytz==2026.6"
@@ -2168,19 +2873,17 @@
       "ref": "rich==15.0.0"
     },
     {
-      "dependsOn": [
-        "python-runtime"
-      ],
-      "ref": "root-component"
+      "ref": "ruamel.yaml==0.19.1"
     },
     {
       "ref": "ruff==0.17.6"
     },
     {
       "dependsOn": [
-        "filelock==4.3.1",
+        "filelock==4.3.2",
         "packaging==26.4",
         "pip==26.3",
+        "pytest==9.2.0",
         "ruff==0.17.6",
         "tomli==2.5.0",
         "tomli_w==1.2.0"
@@ -2191,7 +2894,13 @@
       "ref": "shiboken6==6.12.0"
     },
     {
+      "ref": "six==1.17.0"
+    },
+    {
       "ref": "sortedcontainers==2.4.0"
+    },
+    {
+      "ref": "stevedore==5.10.0"
     },
     {
       "ref": "tomli==2.5.0"
@@ -2210,13 +2919,6 @@
     }
   ],
   "metadata": {
-    "component": {
-      "bom-ref": "root-component",
-      "description": "Unreleased Survey Studio source snapshot; version placeholder used only for this review SBOM",
-      "name": "survey-studio",
-      "type": "application",
-      "version": "0.0.0"
-    },
     "properties": [
       {
         "name": "cdx:reproducible",
@@ -2321,7 +3023,7 @@
           ],
           "name": "cyclonedx-python-lib",
           "type": "library",
-          "version": "11.12.0"
+          "version": "11.13.0"
         }
       ]
     }

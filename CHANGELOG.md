@@ -2,6 +2,19 @@
 
 All notable changes to Survey Studio are documented here. The project has not yet published a tagged release.
 
+## Unreleased — QA follow-up (2026-11-28)
+
+- Preserve literal CSV text values such as `NA`, `N/A`, and `NULL` while retaining empty fields as missing; reject short/malformed records and validate row field counts.
+- Harden CSV export against full-width spreadsheet formula prefixes and sort line-chart dates chronologically without dropping points.
+- Add a new project logo mark and real English/Arabic UI screenshots captured from the running application with the deterministic fictional sample. The excluded original assets remain untouched and outside the project tree.
+- Add `pytest` and `pypdf` development/test dependencies plus a numeric-category line-chart regression check; the clean Linux run passed 52 tests and 9 subtests with 90% branch-aware total coverage. The run emitted 88 unsuppressed Qt-backend deprecation warnings; see `DEVELOPMENT.md`.
+- Extend PDF tests and preserve synthetic review PDFs for CI; 14 local PDFs were opened, rendered, text-checked, and inspected with Poppler on Linux. PDF extraction and mixed-direction filename behavior remain imperfect, and some multi-page reports contain substantial unused space.
+- Fix PyInstaller resource paths after the first isolated-spec build attempt could not resolve relative data; the Linux one-folder package then built, survived a 10-second post-archive launch check, and was retained as a QA artifact only. Native dependency warnings remain, and other OS builds await hosted CI.
+- Add Bandit, detect-secrets, and CFF validation to development requirements and the cross-platform workflow; add explicit workflow checks and a fresh-runner process-survival check. Add CodeQL workflow, weekly Dependabot version updates, and a reproducible package archival helper.
+- Regenerate the CycloneDX SBOM from the expanded clean QA environment and update third-party notices after final dependency checks. No hosted result or stable-release claim is made until the current revision's jobs complete.
+- Run tests, PyInstaller builds, and fresh-runner process-survival checks on both Apple Silicon (`macos-latest`) and Intel (`macos-15-intel`) macOS runners, in addition to Linux and Windows; hosted results remain pending for the revision that adds this matrix.
+- Change the fail-closed secret scanner to enumerate tracked and non-ignored untracked Git files, avoiding generated Git-ignored cache sentinels without adding a baseline or allowlist.
+
 ## Unreleased — follow-up review (2026-11-26)
 
 - Detect duplicate CSV headers before pandas can rename them, including duplicate headings after a leading blank row. Reject malformed header quoting with an actionable error.

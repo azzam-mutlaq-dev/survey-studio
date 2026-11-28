@@ -8,7 +8,7 @@ from src.processing import load_survey_csv, overview, aggregate
 from src import statistics as stats_module
 
 
-_SPREADSHEET_FORMULA = re.compile(r"^\s*[=+@-]")
+_SPREADSHEET_FORMULA = re.compile(r"^\s*[=+@＝＋＠－﹦﹢﹣﹫-]")
 
 
 def _safe_csv_text(value):

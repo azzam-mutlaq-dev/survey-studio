@@ -31,6 +31,30 @@ class CsvFormulaSafetyTests(unittest.TestCase):
             exported = pd.read_csv(target, encoding="utf-8-sig")
         self.assertEqual(list(exported.columns), ["'=header", "value"])
 
+    def test_compatibility_formula_prefixes_are_neutralized(self):
+        frame = pd.DataFrame({
+            "group": ["＝1+1", "  ＋SUM(A1:A2)", "﹫cmd", "ordinary"],
+            "amount": [1, 2, 3, -12],
+        })
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "compatibility.csv"
+            ok, message = export_analysis_csv(frame, target, "group", "amount", "Sum")
+            self.assertTrue(ok, message)
+            exported = pd.read_csv(target, encoding="utf-8-sig", dtype=str)
+        self.assertEqual(set(exported["group"]), {
+            "'＝1+1", "'  ＋SUM(A1:A2)", "'﹫cmd", "ordinary",
+        })
+        self.assertIn("-12", exported["value"].tolist())
+
+    def test_compatibility_formula_header_is_neutralized(self):
+        frame = pd.DataFrame([["safe", 1]], columns=["＝header", "amount"])
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "compatibility-header.csv"
+            ok, message = export_analysis_csv(frame, target, "＝header", "amount", "Sum")
+            self.assertTrue(ok, message)
+            exported = pd.read_csv(target, encoding="utf-8-sig")
+        self.assertEqual(list(exported.columns), ["'＝header", "value"])
+
     def test_invalid_analysis_selection_is_rejected_without_raw_data_fallback(self):
         frame = pd.DataFrame({"group": ["A", "B"], "amount": [1, 2]})
         with tempfile.TemporaryDirectory() as directory:
