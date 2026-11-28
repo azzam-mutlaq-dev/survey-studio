@@ -12,9 +12,10 @@
 
 - [Quality — التشغيل النهائي 46100349890](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46100349890)، على `2d56502b5e866ce932a7216638e650c607cf92a8`.
 - [CodeQL — التشغيل النهائي 46100349911](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46100349911)، على الـcommit نفسه.
+- بعد دفع توثيق الجودة في commit `e1e9fda78811612d538b38d49e6f49dc47cad250`، اجتاز [Quality 46101378380](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46101378380) و[CodeQL 46101378478](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46101378478) أيضًا. تغييرات هذا الـcommit توثيقية ولا تعدل كود التطبيق.
 - النتيجة لكل من Linux x86_64 وWindows وmacOS arm64 وmacOS x64: **53 اختبارًا و9 اختبارات فرعية ناجحة، وتغطية فروع 90%** (1,419 عبارة، 100 غير مغطاة؛ 344 فرعًا، 67 مغطاة جزئيًا).
 - نجحت وظائف Ruff وBandit وdetect-secrets وCFF validation وpip-audit على مصفوفة الاختبار، ونجح CodeQL.
-- بُنيت حزمة PyInstaller one-folder لكل هدف، واستُخرجت وشُغّل الملف التنفيذي على runner مستضاف جديد لكل نظام، وظلت العملية حية طوال فحص 10 ثوانٍ. هذا فحص بدء وبقاء قصير فقط، وليس تثبيتًا للنظام، أو تفاعلًا مع الواجهة، أو اختبار تصدير من التطبيق المجمد، أو قبولًا شاملًا لبيئة مستخدم نظيفة.
+- بُنيت حزمة PyInstaller one-folder لكل هدف، واستُخرجت وشُغّل الملف التنفيذي على runner مستضاف جديد لكل نظام، وظلت العملية حية طوال فحص 10 ثوانٍ. قبل فحص Ubuntu ثُبتت مكتبات `libegl1` و`libxcb-cursor0` و`libxcb-image0` و`libxcb-keysyms1` و`libxcb-icccm4` و`libxcb-render-util0` و`libxcb-xinerama0` و`libxcb-xkb1` و`libxkbcommon-x11-0`؛ لذلك لا يثبت الفحص تشغيل التطبيق دونها. فحص بدء وبقاء قصير فقط، وليس تثبيتًا للنظام، أو تفاعلًا مع الواجهة، أو اختبار تصدير من التطبيق المجمد، أو قبولًا شاملًا لبيئة مستخدم نظيفة.
 - كل اختبار منصة سجّل 88 تحذير `DeprecationWarning` من Matplotlib/Qt حول `AA_UseHighDpiPixmaps` المتقادم. لم تُخفَ هذه التحذيرات. سجلات Actions تعرض أيضًا تحذيرات ترحيل Node.js 20 وبعض تحذيرات مكتبات Actions مثل `punycode` و`url.parse`، وهي تحذيرات من أدوات upstream وليست نتيجة ثغرة في التطبيق.
 - فرع `main` غير محمي حاليًا وفق استجابة GitHub API. لم تُفعّل حماية الفرع. لا توجد Tags أو Releases في المستودع.
 
@@ -62,7 +63,16 @@ SBOM بصيغة CycloneDX 1.6 يسرد 69 مكونًا من بيئة QA؛ SHA-25
 
 نجحت بنايات Linux x86_64 وWindows x64 وmacOS arm64 وmacOS Intel في Quality run 46100349890، واختبارات البقاء على runners مستقلة جديدة. الحزم المنشورة داخل Actions مؤقتة ومخصصة لـQA وليست تنزيلات إصدار رسمي. راجع تبويب Artifacts في [تشغيل Quality](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46100349890). حزمة Linux المحلية القديمة محفوظة هنا: `/home/ubuntu/surveystudio-followup/qa/artifacts/packages/SurveyStudio-linux-x86_64-py312-qa.tar.gz`، SHA-256: `7b98db5b191455c83b95fc1aa482cdcb41dec5e9e208049bc992e7c55ff6ad58`؛ اختُبرت على مضيف البناء نفسه فقط.
 
-تُنزل الحزم الأربع النهائية من CI إلى مساحة QA خارج المستودع وتُفحص بصماتها قبل تسجيل أي روابط أو SHA-256 إضافية في هذا التقرير. لا تصفها كحزم مستقلة أو جاهزة للاستخدام قبل تثبيت واختبار تفاعلي على أجهزة نظيفة.
+نُزلت حزم QA من Artifacts تشغيل Quality 46100349890، وفُحصت سلامة أرشيفات tar.gz وقُورنت بصماتها. الروابط مؤقتة لمدة سبعة أيام، وقد يتمكن زوار المستودع من تنزيلها خلال هذه المدة؛ ليست Release ولا إعلانًا عن جاهزية مستقرة. بصمات SHA-256 تخص ملفات `.tar.gz` المحفوظة داخل مساحة QA، لا غلاف ZIP الخارجي لـGitHub:
+
+| النظام | رابط Artifact المؤقت | SHA-256 لحزمة tar.gz |
+|---|---|---|
+| Linux x86_64 | [artifact 15245327305](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46100349890/artifacts/15245327305) | `ff78bd77b661218eaaff0ef8fef4f255d7d6843f43e742f12101cf30e477bbb3` |
+| Windows x64 | [artifact 15244554040](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46100349890/artifacts/15244554040) | `97b873559535b169a1a198f9949fa8f76739a396a45b73b5ee912eda4b04884b` |
+| macOS Apple Silicon arm64 | [artifact 15245490549](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46100349890/artifacts/15245490549) | `2b859f3c3fd3f9ffd46f7ba3a8c68ae63e2037950d554eb4f5024c043e63f7ad` |
+| macOS Intel x64 | [artifact 15244374356](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46100349890/artifacts/15244374356) | `33f4a58224d46bd2b8bd20f395ffccf9f8b9cdcc1c32be63d63b6b9fcc45ffad` |
+
+النسخ وبيان SHA-256 portable محفوظة خارج المستودع في `/home/ubuntu/surveystudio-followup/qa/artifacts/final-package-qa/`. بصمة `SHA256SUMS.txt` هي `1f42382970e9fd0f773420852d227cb216626bc230929eeb214890d5d1d200a2`. اختُبرت سلامة كل أرشيف باستخدام `tar -tzf` وطوبقت البصمات باستخدام `sha256sum -c`. لا تصف هذه الحزم بأنها مستقلة أو جاهزة للاستخدام قبل تثبيت واختبار تفاعلي على أجهزة نظيفة.
 
 ## بوابات Stable Release الاثنتا عشرة
 
