@@ -9,6 +9,8 @@ from src import statistics as stats_module
 
 
 _SPREADSHEET_FORMULA = re.compile(r"^\s*[=+@＝＋＠－﹦﹢﹣﹫-]")
+_PDF_FONT_FAMILY = None
+_PDF_FONT_ID = None
 
 
 def _safe_csv_text(value):
@@ -70,10 +72,19 @@ def generate_report(df, dataset_name, output_path):
 
 def export_pdf(df, dataset_name, figure, output_path, *, language="en", theme="light", operation=None, x=None, y=None, kind=None):
     """Export a searchable PDF report with Qt's direct PDF writer and text layout."""
+    global _PDF_FONT_FAMILY, _PDF_FONT_ID
     if df is None: return False, "No dataset is loaded, nothing to report."
     try:
-        from PySide6.QtGui import QTextDocument, QPageLayout, QPageSize, QImage, QPdfWriter
+        import matplotlib
+        from PySide6.QtGui import QTextDocument, QPageLayout, QPageSize, QImage, QPdfWriter, QFontDatabase
         from PySide6.QtCore import QMarginsF, QUrl
+        if _PDF_FONT_FAMILY is None:
+            font_path = Path(matplotlib.get_data_path()) / "fonts" / "ttf" / "DejaVuSans.ttf"
+            _PDF_FONT_ID = QFontDatabase.addApplicationFont(str(font_path))
+            families = QFontDatabase.applicationFontFamilies(_PDF_FONT_ID)
+            if _PDF_FONT_ID < 0 or not families:
+                raise OSError(f"Could not register the bundled report font at {font_path}.")
+            _PDF_FONT_FAMILY = families[0]
         Path(output_path).parent.mkdir(parents=True, exist_ok=True)
         ar = language == "ar"
         direction = "rtl" if ar else "ltr"
@@ -113,7 +124,7 @@ def export_pdf(df, dataset_name, figure, output_path, *, language="en", theme="l
         operation_label = labels.get(operation_key, str(operation or 'Value'))
         analysis_html = f"<div style='page-break-before:{'always' if chart_html else 'auto'}'><h2>{labels['grouped']}</h2><h3>{escape(str(x or ''))} · {escape(str(y or ''))} · {escape(operation_label)}</h3><table><thead><tr><th>{escape(str(x or 'Category'))}</th><th>{escape(operation_label)}</th></tr></thead><tbody>{analysis_rows}</tbody></table></div>" if analysis_rows else ""
         html = f"""<!doctype html><html dir='{direction}'><head><meta charset='utf-8'><style>
-        body {{ font-family:'Arial','Noto Naskh Arabic','DejaVu Sans',sans-serif; color:#202a40; font-size:10pt; }}
+        body {{ font-family:'{escape(_PDF_FONT_FAMILY)}'; color:#202a40; font-size:10pt; }}
         h1 {{ color:#4d5fca; font-size:23pt; }} h2 {{ color:#4d5fca; margin-top:22px; }}
         .meta {{ color:#68748a; }} .cards {{ background:#f0f3ff; padding:12px; border-radius:10px; }}
         table {{ width:100%; border-collapse:collapse; margin:12px 0; }} th {{ background:#edf0fb; }} td,th {{ border:1px solid #dce2ef; padding:7px; text-align:{'right' if ar else 'left'}; }}
