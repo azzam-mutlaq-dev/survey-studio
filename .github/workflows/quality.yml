@@ -18,7 +18,7 @@ jobs:
       MPLCONFIGDIR: ${{ github.workspace }}/.mplconfig
       SURVEY_STUDIO_PDF_DEBUG_DIR: ${{ github.workspace }}/.ci-artifacts/pdf-${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Qt system libraries (Ubuntu)
         if: runner.os == 'Linux'
         run: |
@@ -68,7 +68,7 @@ jobs:
     env:
       MPLCONFIGDIR: ${{ github.workspace }}/.mplconfig
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Qt system libraries (Ubuntu)
         if: runner.os == 'Linux'
         run: |
@@ -114,7 +114,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest, macos-15-intel]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Qt runtime libraries for headless verification (Ubuntu)
         if: runner.os == 'Linux'
         run: |
