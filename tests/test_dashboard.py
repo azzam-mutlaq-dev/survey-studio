@@ -11,7 +11,7 @@ import pandas as pd
 from PySide6.QtCore import QCoreApplication, QEvent, Qt
 from PySide6.QtGui import QPalette
 from PySide6.QtWidgets import QApplication, QSizePolicy, QToolButton
-from PySide6.QtTest import QTest
+from PySide6.QtTest import QSignalSpy
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg
 
 from pdf_support import load_pdf_text, pdf_contains, preserve_test_pdfs
@@ -403,11 +403,13 @@ class QtDashboardTests(unittest.TestCase):
         window.export_button.resize(180, 44)
         ltr_arrow = window.export_button.arrow_geometry()
         self.assertLessEqual(window.export_button.width() - ltr_arrow.right(), 16)
+        show_finished = QSignalSpy(window.export_button._arrow_animation.finished)
         window.export_menu.aboutToShow.emit()
-        QTest.qWait(window.export_button._arrow_animation.duration() + 50)
-        self.assertGreater(window.export_button.arrowAngle, 0)
+        self.assertTrue(show_finished.wait(1000), "Arrow-open animation did not finish")
+        self.assertEqual(window.export_button.arrowAngle, 180)
+        hide_finished = QSignalSpy(window.export_button._arrow_animation.finished)
         window.export_menu.aboutToHide.emit()
-        QTest.qWait(window.export_button._arrow_animation.duration() + 50)
+        self.assertTrue(hide_finished.wait(1000), "Arrow-close animation did not finish")
         self.assertEqual(window.export_button.arrowAngle, 0)
         window.toggle_language()
         self.assertIn("تصدير", window.export_button.text())
