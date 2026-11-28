@@ -13,6 +13,7 @@
 - [Quality — التشغيل النهائي 46100349890](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46100349890)، على `2d56502b5e866ce932a7216638e650c607cf92a8`.
 - [CodeQL — التشغيل النهائي 46100349911](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46100349911)، على الـcommit نفسه.
 - بعد دفع توثيق الجودة في commit `e1e9fda78811612d538b38d49e6f49dc47cad250`، اجتاز [Quality 46101378380](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46101378380) و[CodeQL 46101378478](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46101378478) أيضًا. تغييرات هذا الـcommit توثيقية ولا تعدل كود التطبيق.
+- اجتاز commit التوثيق `65bc6592f4683679cfcd95b9bb5526eb7602a04f` [Quality 46102523581](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46102523581) و[CodeQL 46102523573](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46102523573). أظهر CodeQL تنبيهًا بأن Action v3 يصل إلى الإهمال في ديسمبر 2026؛ لم يؤثر التنبيه في نجاح التحليل.
 - النتيجة لكل من Linux x86_64 وWindows وmacOS arm64 وmacOS x64: **53 اختبارًا و9 اختبارات فرعية ناجحة، وتغطية فروع 90%** (1,419 عبارة، 100 غير مغطاة؛ 344 فرعًا، 67 مغطاة جزئيًا).
 - نجحت وظائف Ruff وBandit وdetect-secrets وCFF validation وpip-audit على مصفوفة الاختبار، ونجح CodeQL.
 - بُنيت حزمة PyInstaller one-folder لكل هدف، واستُخرجت وشُغّل الملف التنفيذي على runner مستضاف جديد لكل نظام، وظلت العملية حية طوال فحص 10 ثوانٍ. قبل فحص Ubuntu ثُبتت مكتبات `libegl1` و`libxcb-cursor0` و`libxcb-image0` و`libxcb-keysyms1` و`libxcb-icccm4` و`libxcb-render-util0` و`libxcb-xinerama0` و`libxcb-xkb1` و`libxkbcommon-x11-0`؛ لذلك لا يثبت الفحص تشغيل التطبيق دونها. فحص بدء وبقاء قصير فقط، وليس تثبيتًا للنظام، أو تفاعلًا مع الواجهة، أو اختبار تصدير من التطبيق المجمد، أو قبولًا شاملًا لبيئة مستخدم نظيفة.
@@ -93,7 +94,7 @@ SBOM بصيغة CycloneDX 1.6 يسرد 69 مكونًا من بيئة QA؛ SHA-25
 
 ## ما لم يُنجز وسبب ذلك
 
-لم أُنشئ Tag أو Stable Release، ولم أرفع تنزيلات عامة، لأن البند 4 لم يُحسم، والبندين 5 و8 غير مكتملين للإصدار. لم أفعّل حماية `main`؛ حالتها غير محمية. لم تُختبر الطباعة الفعلية أو التفاعل مع قارئ PDF أصلي على جميع المنصات. لا يمكن توثيق بصمة لكل حزمة نهائية حتى تكتمل عملية تنزيل Artifacts ومراجعتها. هذه عوائق موثقة وليست ادعاءات نجاح.
+لم أُنشئ Tag أو Stable Release، ولم أرفع تنزيلات إصدار عامة، لأن البند 4 لم يُحسم، والبندين 5 و8 غير مكتملين للإصدار. اكتمل تنزيل Artifacts المؤقتة وفحص أرشيفاتها وتوثيق بصماتها ضمن QA؛ لا يجعل ذلك الحزم إصدارات رسمية. لم أفعّل حماية `main`؛ حالتها غير محمية. لم تُختبر الطباعة الفعلية أو التفاعل مع قارئ PDF أصلي على جميع المنصات. هذه عوائق موثقة وليست ادعاءات نجاح.
 
 ## مراجع وسجلات
 
