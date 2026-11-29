@@ -8,7 +8,7 @@
 
 على ذلك commit، نجح [Quality run 46112969353](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46112969353) و[CodeQL run 46112969351](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46112969351). يتضمن Quality نجاح اختبارات Linux وWindows وmacOS arm64 وmacOS Intel، Ruff وBandit وsecret scan وCFF وpip-audit لمجموعات المتطلبات، وبناء PyInstaller على الأهداف الأربعة، ثم فحص بقاء عملية كل حزمة 10 ثوانٍ على runner مستضافة منفصلة. هذا لا يساوي اختبار قبول تفاعلي للمستخدم.
 
-أنشئت تقارير [مراجعة تراخيص Qt/PySide6](QT-LICENSING-COMPLIANCE.md)، و[قبول التوزيع](DISTRIBUTION-ACCEPTANCE-REPORT.md)، و[سجل حقوق الأصول والاعتماديات](ASSET-LICENSE-REGISTER.md)، وهذا التقرير. جرت مراجعة وثائق Qt والنصوص الأصلية لـLGPL/GPL وPyInstaller، مع وصف الأدلة وحدودها دون إعلان امتثال. حُفظت الأصول المرئية الـ49 والملفات الثلاثة مجهولة المصدر خارج شجرة المشروع والحزم؛ لم تُنسب ملكيتها للمستخدم. كما وثق الملف `../../THIRD_PARTY_NOTICES.md` Lucide وDejaVu والمثال الاصطناعي ومصادر المكونات.
+أنشئت تقارير [مراجعة تراخيص Qt/PySide6](QT-LICENSING-COMPLIANCE.md)، و[قبول التوزيع](DISTRIBUTION-ACCEPTANCE-REPORT.md)، و[سجل حقوق الأصول والاعتماديات](ASSET-LICENSE-REGISTER.md)، وهذا التقرير. جرت مراجعة وثائق Qt والنصوص الأصلية لـLGPL/GPL وPyInstaller، مع وصف الأدلة وحدودها دون إعلان امتثال. حُفظت الأصول المرئية الـ49 والملفات الثلاثة مجهولة المصدر خارج شجرة المشروع والحزم؛ لم تُنسب ملكيتها للمستخدم. كما وثق الملف `../compliance/THIRD_PARTY_NOTICES.md` Lucide وDejaVu والمثال الاصطناعي ومصادر المكونات.
 
 ## نتائج CI والأمن وسلاسل التوريد
 
@@ -43,7 +43,7 @@
 | macOS arm64 | 15250746880 | `2d90cb391e227a3cb697a4facbf0dbd656d1c08823b6dbd5b1c8d6e47c70f37d` |
 | macOS Intel x64 | 15250651335 | `b3d8d3c78475865870e4f62d4c01928d06b4451e7e6996f4cc83a6579c9e3d8b` |
 
-أظهر الفحص داخل الحزم الأربعة `libQt6Core.so.6` و`libqxcb.so` على Linux، و`Qt6Core.dll` و`qwindows.dll` على Windows، و`libqcocoa.dylib` على macOS. كما ظهر إشعار Lucide وملفات إشعار لبعض التبعيات والخطوط. لم يعثر الفحص على `../../THIRD_PARTY_NOTICES.md` أو `../../SBOM.cdx.json` أو ملف المشروع `../../LICENSE` في أي من الحزم الأربع. يجب إصلاح ذلك وإعادة البناء، ثم إعادة الفحص قبل التوزيع. لا تمثل البصمات أعلاه بصمات إصدار صالح للنشر.
+أظهر الفحص داخل الحزم الأربعة `libQt6Core.so.6` و`libqxcb.so` على Linux، و`Qt6Core.dll` و`qwindows.dll` على Windows، و`libqcocoa.dylib` على macOS. كما ظهر إشعار Lucide وملفات إشعار لبعض التبعيات والخطوط. لم يعثر الفحص على `../compliance/THIRD_PARTY_NOTICES.md` أو `../compliance/SBOM.cdx.json` أو ملف المشروع `../../LICENSE` في أي من الحزم الأربع. يجب إصلاح ذلك وإعادة البناء، ثم إعادة الفحص قبل التوزيع. لا تمثل البصمات أعلاه بصمات إصدار صالح للنشر.
 
 ## حالة بوابات الإصدار الاثنتي عشرة
 

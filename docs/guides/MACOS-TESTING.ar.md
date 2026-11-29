@@ -74,7 +74,7 @@ chmod +x build_macos.sh
 
 ينص السكربت على بناء `dist/SurveyStudio.app` باستخدام PyInstaller على Mac المضيف. جرّب تشغيله من الطرفية ثم Finder، واستورد ملف العينة وصدّر PDF. سجّل أي تحذير أو انهيار. لم تُنشأ في هذه المراجعة حزمة macOS ولم تُوقّع أو توثّق من Apple.
 
-**تنبيه أمان:** لا يوجد توقيع Developer ID أو Apple notarization مهيّأ وفق إعدادات النسخة الحالية. لا تتجاوز تحذيرات Gatekeeper ولا تزل quarantine لتشغيله على جهاز أساسي أو جهاز عمل؛ استخدم مصدر Python في بيئة اختبار أو حزمة يراجعها مسؤولك. قبل توزيع تطبيق مجمّد، راجع التزامات PySide6/Qt وPyInstaller وخطابات الترخيص في `../../THIRD_PARTY_NOTICES.md`.
+**تنبيه أمان:** لا يوجد توقيع Developer ID أو Apple notarization مهيّأ وفق إعدادات النسخة الحالية. لا تتجاوز تحذيرات Gatekeeper ولا تزل quarantine لتشغيله على جهاز أساسي أو جهاز عمل؛ استخدم مصدر Python في بيئة اختبار أو حزمة يراجعها مسؤولك. قبل توزيع تطبيق مجمّد، راجع التزامات PySide6/Qt وPyInstaller وخطابات الترخيص في `../compliance/THIRD_PARTY_NOTICES.md`.
 
 ## 6. إرسال نتيجة التحقق
 
