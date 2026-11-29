@@ -17,11 +17,19 @@ This directory groups detailed guides, technical reports, and project-planning n
 - [Security review](reports/SECURITY-REVIEW.md)
 - [Closure report (Arabic)](reports/CLOSURE-REPORT.ar.md)
 
-These reports document evidence and limitations; they do not imply legal clearance, complete platform acceptance, or stable-release readiness. The project is not ready for a stable release while the required release gates remain open. The current SBOM and third-party notices remain at the repository root because they are project compliance artifacts, not merely historical reports.
+These reports document evidence and limitations; they do not imply legal clearance, complete platform acceptance, or stable-release readiness. The project is not ready for a stable release while the required release gates remain open.
+
+## Compliance artifacts
+
+- [Third-party notices](compliance/THIRD_PARTY_NOTICES.md)
+- [CycloneDX SBOM](compliance/SBOM.cdx.json)
+
+The SBOM describes a Linux QA environment, not the frozen installers for every platform. `LICENSE` remains in the repository root for GitHub license recognition.
 
 ## Project planning and metadata
 
 - [Roadmap](project/ROADMAP.md)
+- [Changelog](project/CHANGELOG.md)
 - [GitHub repository metadata notes](project/GITHUB-METADATA.md)
 
 ---
@@ -45,9 +53,17 @@ These reports document evidence and limitations; they do not imply legal clearan
 - [مراجعة الأمن](reports/SECURITY-REVIEW.md)
 - [تقرير الإغلاق](reports/CLOSURE-REPORT.ar.md)
 
-توثق هذه التقارير الأدلة وحدودها؛ ولا تعني حسمًا قانونيًا أو اكتمال قبول المنصات أو الجاهزية لإصدار مستقر. المشروع غير جاهز لإصدار مستقر ما دامت بوابات الإصدار المطلوبة مفتوحة. يبقى SBOM الحالي وإشعارات الأطراف الثالثة في جذر المستودع لكونهما من مستندات الامتثال الأساسية لا مجرد تقارير تاريخية.
+توثق هذه التقارير الأدلة وحدودها؛ ولا تعني حسمًا قانونيًا أو اكتمال قبول المنصات أو الجاهزية لإصدار مستقر. المشروع غير جاهز لإصدار مستقر ما دامت بوابات الإصدار المطلوبة مفتوحة.
+
+## مستندات الامتثال
+
+- [إشعارات الأطراف الثالثة](compliance/THIRD_PARTY_NOTICES.md)
+- [قائمة SBOM بصيغة CycloneDX](compliance/SBOM.cdx.json)
+
+يصف SBOM بيئة QA على Linux، ولا يمثل جردًا للحزم المجمدة على جميع المنصات. يبقى `LICENSE` في جذر المستودع كي يتعرف GitHub على الترخيص.
 
 ## التخطيط وبيانات المشروع
 
 - [خارطة الطريق](project/ROADMAP.md)
+- [سجل التغييرات](project/CHANGELOG.md)
 - [ملاحظات بيانات مستودع GitHub](project/GITHUB-METADATA.md)

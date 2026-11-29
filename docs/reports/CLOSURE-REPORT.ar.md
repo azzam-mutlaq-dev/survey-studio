@@ -27,7 +27,7 @@
 
 1. **CSV والاستيراد والتصدير:** قُرئت قيم `NA` و`N/A` و`NULL` كنصوص حرفية، مع استمرار التعامل مع الخانة الفارغة كمفقودة. أضيف التحقق من السجلات قصيرة الحقول، وعولج تحييد صيغ الجداول التي تبدأ بمحارف ASCII أو محارف كاملة العرض. أضيفت اختبارات انحدار.
 2. **ترتيب البيانات:** المخططات الزمنية ترتب التواريخ زمنيًا مع الاحتفاظ بالنقاط. الفئات الرقمية غير التاريخية تحافظ على ترتيب إدخالها.
-3. **PDF والخطوط:** أصبح التصدير يستخدم `QPdfWriter`، وسُجل DejaVu Sans صراحةً لرسم المحتوى. أرفق الترخيص في `licenses/DEJAVU-FONT-LICENSE.txt` ووُثق المصدر في `../../THIRD_PARTY_NOTICES.md`.
+3. **PDF والخطوط:** أصبح التصدير يستخدم `QPdfWriter`، وسُجل DejaVu Sans صراحةً لرسم المحتوى. أرفق الترخيص في `licenses/DEJAVU-FONT-LICENSE.txt` ووُثق المصدر في `../compliance/THIRD_PARTY_NOTICES.md`.
 4. **فشل استخراج العربية على Windows:** أظهر `pdftotext -layout` في CI نصًا إنجليزيًا وأرقامًا مع مقاطع عربية فارغة، رغم وجود DejaVu Sans مضمنًا وخريطة Unicode واستخراج pypdf للنص العربي. استُخدم بدلًا منه `pdftotext -raw -enc UTF-8` لاختبار استخراج النص، ثم نجح هذا الفحص ضمن Quality النهائي على Windows. هذا تغيير مبرر بمخرجات Poppler الفعلية، وليس برهانًا على تطابق التخطيط أو الاستخراج في كل قارئ PDF.
 5. **اختبار حركة الواجهة على Apple Silicon:** الانتظار الثابت 35 ms لم يترك وقتًا كافيًا لحركة زر التصدير. أصبح الاختبار ينتظر مدة الحركة ويتحقق من حالتي الفتح والإغلاق؛ اجتاز الاختبار على Apple Silicon في التشغيل النهائي.
 6. **مسارات موارد PyInstaller:** فشل سابق بسبب تفسير مسار نسبي بالنسبة إلى مجلد مواصفات مؤقت. عُدّلت الإحالات إلى مسارات مطلقة، واجتازت البنايات الأربع واختبارات بقاء العملية.
@@ -53,7 +53,7 @@ SBOM بصيغة CycloneDX 1.6 يسرد 69 مكونًا من بيئة QA؛ SHA-25
 
 ## الملفات والتغييرات
 
-مقارنةً بـ`016cc78e5466871d94847c05b5a2dd8b28dc8b25` تغيرت 31 مسارًا (1,704 إضافة و244 حذفًا). تشمل المجموعات الرئيسة: `.github/workflows/quality.yml` وCodeQL وDependabot؛ إصلاحات CSV والمخططات وPDF في `src/`؛ اختبارات PDF والواجهة والاستيراد والتصدير في `tests/`؛ أدوات أرشفة الحزم وفحص الأسرار؛ `../../SBOM.cdx.json` و`../../THIRD_PARTY_NOTICES.md` وترخيص DejaVu؛ الهوية البصرية ولقطات UI؛ وREADME باللغتين ووثائق البناء والتطوير والجودة والأمن والإصدار.
+مقارنةً بـ`016cc78e5466871d94847c05b5a2dd8b28dc8b25` تغيرت 31 مسارًا (1,704 إضافة و244 حذفًا). تشمل المجموعات الرئيسة: `.github/workflows/quality.yml` وCodeQL وDependabot؛ إصلاحات CSV والمخططات وPDF في `src/`؛ اختبارات PDF والواجهة والاستيراد والتصدير في `tests/`؛ أدوات أرشفة الحزم وفحص الأسرار؛ `../compliance/SBOM.cdx.json` و`../compliance/THIRD_PARTY_NOTICES.md` وترخيص DejaVu؛ الهوية البصرية ولقطات UI؛ وREADME باللغتين ووثائق البناء والتطوير والجودة والأمن والإصدار.
 
 بقيت الأصول الأصلية الـ49 وملفات البيانات/التقرير الثلاثة غير المثبتة الحقوق خارج المستودع. العينة الموجودة اصطناعية ومكونة من 60 صفًا. حُفظت المدخلات الأصلية دون تعديل، وحُفظت نسخة احتياطية مستقلة؛ تحققت بصمات SHA-256 المدونة في `backups/pre-repair-016cc78/INPUT-SHA256SUMS.txt` و`BACKUP-SHA256SUMS.txt` بنجاح. هذه الملفات والسجلات موجودة خارج GitHub العام.
 
@@ -117,16 +117,16 @@ SBOM بصيغة CycloneDX 1.6 يسرد 69 مكونًا من بيئة QA؛ SHA-25
 .github/workflows/codeql.yml
 .github/workflows/quality.yml
 .gitignore
-../../CHANGELOG.md
+../project/CHANGELOG.md
 CLOSURE-REPORT.ar.md
 ../guides/DEVELOPMENT.md
 ../project/GITHUB-METADATA.md
 QUALITY-REPORT.md
 ../../README.ar.md
 ../../README.md
-../../SBOM.cdx.json
+../compliance/SBOM.cdx.json
 SECURITY-REVIEW.md
-../../THIRD_PARTY_NOTICES.md
+../compliance/THIRD_PARTY_NOTICES.md
 assets/branding/survey-studio-mark.png
 licenses/DEJAVU-FONT-LICENSE.txt
 requirements-dev.txt
