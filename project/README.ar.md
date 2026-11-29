@@ -1,6 +1,6 @@
 # استوديو الاستبيانات
 
-**العربية** · [English](README.md)
+**العربية** · [English](../README.md)
 
 <img src="assets/branding/survey-studio-mark.png" alt="شعار استوديو الاستبيانات" width="112">
 
@@ -62,11 +62,12 @@
 
 ## التثبيت
 
-نفّذ الأوامر من المجلد الجذر للمستودع. يوصى ببيئة افتراضية لعزل الاعتماديات.
+نفّذ الأوامر من جذر المستودع؛ تبدأ كتل الإعداد والبناء أدناه بالدخول إلى `project/`. يوصى ببيئة افتراضية لعزل الاعتماديات.
 
 ### Linux وmacOS
 
 ```bash
+cd project
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install --upgrade pip
@@ -77,6 +78,7 @@ python main.py
 ### Windows PowerShell
 
 ```powershell
+Set-Location project
 py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -119,27 +121,30 @@ python main.py
 ثبّت اعتماديات التطوير بالأمر:
 
 ```bash
+cd project
 python -m pip install -r requirements-dev.txt
 ```
 
 يتضمن `requirements-dev.txt` متطلبات التشغيل وأدوات مثل Ruff وBandit وcoverage وpip-audit وdetect-secrets وcffconvert. أما `requirements-build.txt` فيتضمن متطلبات التشغيل وPyInstaller، ولا يثبت أدوات التطوير. شغّل الفحوصات محلياً كما يلي:
 
 ```bash
-# Linux/macOS
+# Linux/macOS (ابدأ من جذر المستودع؛ ينتقل الأمر الأول إلى project/)
+cd project
 QT_QPA_PLATFORM=offscreen MPLCONFIGDIR=/tmp/survey-studio-matplotlib coverage run --branch -m pytest -v
 coverage report --show-missing
 ruff check --select E4,E9,F .
 bandit -r src -f txt
 python tools/check_secrets.py
-cffconvert --validate
 pip-audit -r requirements.txt
 pip-audit -r requirements-dev.txt
 pip-audit -r requirements-build.txt
+cd .. && cffconvert --validate
 ```
 
 في Windows PowerShell، عيّن متغيرات البيئة قبل الاختبار:
 
 ```powershell
+Set-Location project
 $env:QT_QPA_PLATFORM = "offscreen"
 $env:MPLCONFIGDIR = "$env:TEMP\survey-studio-matplotlib"
 coverage run --branch -m pytest -v
@@ -147,10 +152,10 @@ coverage report --show-missing
 ruff check --select E4,E9,F .
 bandit -r src -f txt
 python tools/check_secrets.py
-cffconvert --validate
 pip-audit -r requirements.txt
 pip-audit -r requirements-dev.txt
 pip-audit -r requirements-build.txt
+Set-Location ..; cffconvert --validate
 ```
 
 اجتاز تشغيل Linux نظيف مع Python 3.12.3 في 28 نوفمبر 2026 عدد 52 اختبار pytest إضافة إلى 9 اختبارات فرعية، وبلغت التغطية الكلية مع الفروع 90%؛ وسجلت `src/statistics.py` نسبة 100% للعبارات والفروع. استغرق التشغيل النهائي 16.83 ثانية، وظهرت 88 ملاحظة `DeprecationWarning` من واجهة Matplotlib الخاصة بـQt عند استعلامها عن الخاصية المتقادمة `AA_UseHighDpiPixmaps`؛ لم تُخفَ هذه الملاحظات. أبلغ تشغيل أقدم بـ`unittest` عن ثلاثة كائنات غير قابلة للتحرير عند الإغلاق، لكن pytest لم يُعِد إنتاج التحذير، وما زال السبب غير محسوم. هذه نتائج Linux محلية فقط. يعرّف مسار GitHub Actions الآن الاختبارات وبناء PyInstaller وفحص بقاء العملية 10 ثوانٍ بعد فك الحزمة على Linux وWindows وmacOS بمعماريتي Apple Silicon (`macos-latest`) وIntel (`macos-15-intel`)؛ تحقّق من [صفحة Actions](https://github.com/azzam-mutlaq-dev/survey-studio/actions) لنتائج النسخة الحالية. لا يثبت فحص البقاء جاهزية الواجهة أو التفاعل أو التصدير أو التثبيت أو غياب اعتماديات النظام. ولا تغني الاختبارات دون شاشة وفحص البدء عن قبول الواجهة الأصلية وإمكانية الوصول والطباعة واختبار نظيف شامل. راجع [docs/guides/DEVELOPMENT.md](docs/guides/DEVELOPMENT.md) و[قائمة اختبار macOS](docs/guides/MACOS-TESTING.ar.md) و[تقرير الجودة](docs/reports/QUALITY-REPORT.md).
@@ -158,6 +163,7 @@ pip-audit -r requirements-build.txt
 لبناء محاولة حزمة macOS، يوفر المستودع `build_macos.sh`؛ ثبّت متطلبات البناء ونفّذ الأمر على جهاز Mac المستهدف:
 
 ```bash
+cd project
 python -m pip install -r requirements-build.txt
 ./build_macos.sh
 ```
@@ -170,18 +176,18 @@ python -m pip install -r requirements-build.txt
 
 ## المساهمة
 
-قبل اقتراح التغييرات، اقرأ [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md) و[docs/guides/DEVELOPMENT.md](docs/guides/DEVELOPMENT.md) والعناصر المفتوحة في [خارطة الطريق](docs/project/ROADMAP.md). اجعل التغييرات تدريجية وأضف الاختبارات أو حدّثها عند الحاجة. لا تضف صوراً أو شعارات أو مجموعات بيانات أو مواد من جهات أخرى دون توثيق مصدرها وإذن إعادة توزيعها. المستودع الحالي للشيفرة المصدرية وليس إصداراً مُرقّماً أو توزيعاً ثنائياً.
+قبل اقتراح التغييرات، اقرأ [.github/CONTRIBUTING.md](../.github/CONTRIBUTING.md) و[docs/guides/DEVELOPMENT.md](docs/guides/DEVELOPMENT.md) والعناصر المفتوحة في [خارطة الطريق](docs/project/ROADMAP.md). اجعل التغييرات تدريجية وأضف الاختبارات أو حدّثها عند الحاجة. لا تضف صوراً أو شعارات أو مجموعات بيانات أو مواد من جهات أخرى دون توثيق مصدرها وإذن إعادة توزيعها. المستودع الحالي للشيفرة المصدرية وليس إصداراً مُرقّماً أو توزيعاً ثنائياً.
 
 ## الأمان والخصوصية
 
-يعالج التطبيق الملفات المستوردة محلياً ضمن تدفق العمل الموثق. لم يجد فحص ثابت محلي استخداماً صريحاً لواجهات Python الخاصة بـHTTP/socket في الشيفرة التي روجعت، لكن ذلك لا يثبت سلوك جميع الاعتماديات أو وقت التشغيل أو الاتصالات الشبكية. ولا ينبغي اعتباره ضماناً بأن البرنامج لا يتصل بالشبكة مطلقاً. راجع [.github/SECURITY.md](.github/SECURITY.md) للإبلاغ عن الثغرات و[docs/reports/SECURITY-REVIEW.md](docs/reports/SECURITY-REVIEW.md) لنطاق المراجعة. لا تنشر بيانات استبيان حقيقية أو معلومات شخصية أو بيانات اعتماد أو ملفات سرية في البلاغات. لم يخضع المشروع لتدقيق أمني احترافي.
+يعالج التطبيق الملفات المستوردة محلياً ضمن تدفق العمل الموثق. لم يجد فحص ثابت محلي استخداماً صريحاً لواجهات Python الخاصة بـHTTP/socket في الشيفرة التي روجعت، لكن ذلك لا يثبت سلوك جميع الاعتماديات أو وقت التشغيل أو الاتصالات الشبكية. ولا ينبغي اعتباره ضماناً بأن البرنامج لا يتصل بالشبكة مطلقاً. راجع [.github/SECURITY.md](../.github/SECURITY.md) للإبلاغ عن الثغرات و[docs/reports/SECURITY-REVIEW.md](docs/reports/SECURITY-REVIEW.md) لنطاق المراجعة. لا تنشر بيانات استبيان حقيقية أو معلومات شخصية أو بيانات اعتماد أو ملفات سرية في البلاغات. لم يخضع المشروع لتدقيق أمني احترافي.
 
 ## الترخيص والشكر
 
-راجع [`LICENSE`](LICENSE) و[`docs/compliance/THIRD_PARTY_NOTICES.md`](docs/compliance/THIRD_PARTY_NOTICES.md). يحتوي `LICENSE` نص MIT الكامل الذي قدمه المستخدم. ويتضمن `CITATION.cff` بيانات المؤلف والترخيص التي قدمها ويربط بالمستودع العام، وقد اجتاز التحقق وفق CFF 1.2.0. تسجل هذه الملفات بيانات مقدمة من المستخدم ولا تمثل تحققًا مستقلًا من الهوية أو صلاحية منح الترخيص. ولا يمنح MIT حقوقًا في الصور أو البيانات أو الخطوط أو الاعتماديات التابعة لجهات أخرى. روابط التقنيات أعلاه إشارة إلى المشاريع الأصلية، ولا تعني تأييدًا منها.
+راجع [`LICENSE`](../LICENSE) و[`docs/compliance/THIRD_PARTY_NOTICES.md`](docs/compliance/THIRD_PARTY_NOTICES.md). يحتوي `LICENSE` نص MIT الكامل الذي قدمه المستخدم. ويتضمن `CITATION.cff` بيانات المؤلف والترخيص التي قدمها ويربط بالمستودع العام، وقد اجتاز التحقق وفق CFF 1.2.0. تسجل هذه الملفات بيانات مقدمة من المستخدم ولا تمثل تحققًا مستقلًا من الهوية أو صلاحية منح الترخيص. ولا يمنح MIT حقوقًا في الصور أو البيانات أو الخطوط أو الاعتماديات التابعة لجهات أخرى. روابط التقنيات أعلاه إشارة إلى المشاريع الأصلية، ولا تعني تأييدًا منها.
 
 ## الدعم والتوثيق
 
-راجع [.github/SUPPORT.md](.github/SUPPORT.md) للإرشاد الذاتي وكتابة بلاغات الأعطال. إذا كانت Issues مفعّلة في المستودع، فاستخدمها للأسئلة غير الحساسة والأعطال القابلة لإعادة الإنتاج؛ لا يوجد حالياً بريد أو قناة مجتمع أو اتفاق مستوى خدمة للاستجابة. للإبلاغ عن مسألة أمنية حساسة، اتبع [.github/SECURITY.md](.github/SECURITY.md) واستخدم الإبلاغ الخاص عن الثغرات إن كان مفعّلاً.
+راجع [.github/SUPPORT.md](../.github/SUPPORT.md) للإرشاد الذاتي وكتابة بلاغات الأعطال. إذا كانت Issues مفعّلة في المستودع، فاستخدمها للأسئلة غير الحساسة والأعطال القابلة لإعادة الإنتاج؛ لا يوجد حالياً بريد أو قناة مجتمع أو اتفاق مستوى خدمة للاستجابة. للإبلاغ عن مسألة أمنية حساسة، اتبع [.github/SECURITY.md](../.github/SECURITY.md) واستخدم الإبلاغ الخاص عن الثغرات إن كان مفعّلاً.
 
 توثيق المشروع: [فهرس التوثيق الكامل](docs/README.md) · [دليل التطوير](docs/guides/DEVELOPMENT.md) · [تقرير جاهزية الإصدار](docs/reports/FINAL-RELEASE-READINESS-REPORT.md) · [مراجعة تراخيص Qt/PySide6](docs/reports/QT-LICENSING-COMPLIANCE.md) · [إشعارات الأطراف الثالثة](docs/compliance/THIRD_PARTY_NOTICES.md)

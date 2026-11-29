@@ -49,7 +49,7 @@ Compared with source commit `016cc78e5466871d94847c05b5a2dd8b28dc8b25`, 31 paths
 | 3. Lint, security, dependency checks | **Met at scan time** | Ruff, Bandit, detect-secrets, pip-audit, CFF validation and CodeQL passed. |
 | 4. Qt/PySide6 redistribution obligations | **Not met** | Exact LGPL/GPL distribution and relinking/notices/source obligations remain unresolved. |
 | 5. Asset/data rights clarity | **Partial** | Unverified original assets/data remain excluded; identity and chain-of-title claims are not independently established. |
-| 6. ../../LICENSE and citation metadata | **Metadata checks met; authority unverified** | Supplied MIT/CFF values validate, but do not prove identity or licensing authority. |
+| 6. ../../../LICENSE and citation metadata | **Metadata checks met; authority unverified** | Supplied MIT/CFF values validate, but do not prove identity or licensing authority. |
 | 7. Target builds | **Met** | PyInstaller builds succeeded on all four hosted targets. |
 | 8. Clean-user package verification | **Partial / not met for release** | Fresh-runner extraction and 10-second process survival passed; no native installation, interaction, export acceptance, or arbitrary clean-user system test was performed. |
 | 9. Documentation | **Met for listed project documentation** | English/Arabic README, contributing, conduct, security, changelog, development/build/testing and limitation documents are present and updated. |

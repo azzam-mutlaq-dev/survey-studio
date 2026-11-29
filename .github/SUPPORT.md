@@ -5,7 +5,7 @@ Survey Studio is an unreleased development snapshot. There is no configured comm
 ## Before asking for help
 
 1. Check the [README](../README.md) for installation, usage, and platform caveats.
-2. Review [docs/guides/DEVELOPMENT.md](../docs/guides/DEVELOPMENT.md) for current validation results and known PDF limitations, and [docs/project/ROADMAP.md](../docs/project/ROADMAP.md) for open work and release blockers.
+2. Review [docs/guides/DEVELOPMENT.md](../project/docs/guides/DEVELOPMENT.md) for current validation results and known PDF limitations, and [docs/project/ROADMAP.md](../project/docs/project/ROADMAP.md) for open work and release blockers.
 3. Search existing repository Issues, if Issues are enabled, for a related report.
 4. Try to reproduce the behavior with a small synthetic CSV that contains no personal or confidential information.
 
@@ -29,8 +29,8 @@ Do not post an unpatched vulnerability or sensitive exploit details in a public 
 
 ## Project documentation
 
-- [README (English)](../README.md) and [README (Arabic)](../README.ar.md)
+- [README (English)](../README.md) and [README (Arabic)](../project/README.ar.md)
 - [Contributing](CONTRIBUTING.md)
-- [Development notes](../docs/guides/DEVELOPMENT.md)
-- [Roadmap](../docs/project/ROADMAP.md)
+- [Development notes](../project/docs/guides/DEVELOPMENT.md)
+- [Roadmap](../project/docs/project/ROADMAP.md)
 - [Security policy](SECURITY.md)

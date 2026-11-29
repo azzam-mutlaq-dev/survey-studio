@@ -4,9 +4,12 @@ Thank you for helping improve Survey Studio. Changes should preserve existing be
 
 ## Set up
 
+Run the commands from the repository root; the project files are under `project/`.
+
 Use Python 3.10 or newer and a virtual environment:
 
 ```bash
+cd project
 python3 -m venv .venv
 . .venv/bin/activate  # Windows PowerShell: .venv\\Scripts\\Activate.ps1
 python -m pip install --upgrade pip
@@ -27,7 +30,7 @@ Qt offscreen tests do not replace visual checks on the target desktop operating 
 
 ## Pull requests
 
-Keep changes focused, explain the user impact and any compatibility changes, add or update regression tests, and update both `README.md` and `README.ar.md` when user-visible behavior changes. Include relevant command output and screenshots for UI changes. Never include credentials, personal data, virtual environments, build artifacts, or private user files.
+Keep changes focused, explain the user impact and any compatibility changes, add or update regression tests, and update `README.md` and `project/README.ar.md` when user-visible behavior changes. Include relevant command output and screenshots for UI changes. Never include credentials, personal data, virtual environments, build artifacts, or private user files.
 
 ## Code style
 

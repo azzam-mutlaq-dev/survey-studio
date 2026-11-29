@@ -39,6 +39,7 @@ pip-audit -r requirements-build.txt
 شغّل التطبيق من المصدر:
 
 ```bash
+cd project
 python main.py
 ```
 
@@ -67,6 +68,7 @@ python main.py
 بعد تثبيت اعتماديات البناء:
 
 ```bash
+cd project
 python -m pip install -r requirements-build.txt
 chmod +x build_macos.sh
 ./build_macos.sh
