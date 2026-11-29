@@ -8,14 +8,14 @@ This roadmap is a plan, not a promise of support or release dates. A public sour
 - Keep the 49 unverified original visual assets and three sample/report files excluded. Do not restore them unless source, rights, and required attribution are documented. The user directed that unverified content remain excluded; replacement Lucide icons and deterministic synthetic CSV have separate provenance notes.
 - Review the CycloneDX SBOM and complete Qt/PySide6 redistribution obligations for the exact planned package. Preserve required software notices and assess the selected LGPL/GPL/commercial licensing path before distributing a frozen application.
 - The GitHub Actions workflow is configured to run after pushes and pull requests. Record its actual hosted result separately; local Linux checks do not establish that the hosted matrix passed.
-- Complete real macOS and Windows validation using `MACOS-TESTING.ar.md` and equivalent Windows acceptance checks. Scope platform claims to OS versions and architectures actually tested.
+- Complete real macOS and Windows validation using `../guides/MACOS-TESTING.ar.md` and equivalent Windows acceptance checks. Scope platform claims to OS versions and architectures actually tested.
 - Resolve or explicitly scope the remaining mixed Arabic/Latin PDF filename/order behavior and incomplete Arabic text extraction. Test visible output and text selection/search separately in supported native readers.
 
 ## P1 — Release hardening after P0
 
 - Adopt a lock/constraints strategy so a release dependency set can be recreated; the current requirement files contain ranges. Re-audit the exact release-resolved runtime, development, and build packages.
 - Review PyInstaller warnings and document supported Linux system libraries; test a frozen bundle on a clean representative machine.
-- Keep `CITATION.cff` valid and update it only with verified contributor/repository changes. Its repository URL now points to the public project repository.
+- Keep `../../CITATION.cff` valid and update it only with verified contributor/repository changes. Its repository URL now points to the public project repository.
 - Run accessibility checks on native displays, including keyboard navigation, focus order, screen-reader labels, and contrast.
 - Move CSV reading, full-dataset metric computation, table population, and chart aggregation/rendering off the GUI thread or otherwise provide responsive progress/cancellation for large files. Current operations are synchronous and have no explicit file-size limit.
 - Set up private vulnerability reporting only after a maintainer contact and response owner are verified.

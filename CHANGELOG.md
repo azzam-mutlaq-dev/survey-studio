@@ -7,7 +7,7 @@ All notable changes to Survey Studio are documented here. The project has not ye
 - Preserve literal CSV text values such as `NA`, `N/A`, and `NULL` while retaining empty fields as missing; reject short/malformed records and validate row field counts.
 - Harden CSV export against full-width spreadsheet formula prefixes and sort line-chart dates chronologically without dropping points.
 - Add a new project logo mark and real English/Arabic UI screenshots captured from the running application with the deterministic fictional sample. The excluded original assets remain untouched and outside the project tree.
-- Add `pytest` and `pypdf` development/test dependencies plus a numeric-category line-chart regression check; the clean Linux run passed 52 tests and 9 subtests with 90% branch-aware total coverage. The run emitted 88 unsuppressed Qt-backend deprecation warnings; see `DEVELOPMENT.md`.
+- Add `pytest` and `pypdf` development/test dependencies plus a numeric-category line-chart regression check; the clean Linux run passed 52 tests and 9 subtests with 90% branch-aware total coverage. The run emitted 88 unsuppressed Qt-backend deprecation warnings; see `docs/guides/DEVELOPMENT.md`.
 - Extend PDF tests and preserve synthetic review PDFs for CI; 14 local PDFs were opened, rendered, text-checked, and inspected with Poppler on Linux. PDF extraction and mixed-direction filename behavior remain imperfect, and some multi-page reports contain substantial unused space.
 - Fix PyInstaller resource paths after the first isolated-spec build attempt could not resolve relative data; the Linux one-folder package then built, survived a 10-second post-archive launch check, and was retained as a QA artifact only. Native dependency warnings remain, and other OS builds await hosted CI.
 - Add Bandit, detect-secrets, and CFF validation to development requirements and the cross-platform workflow; add explicit workflow checks and a fresh-runner process-survival check. Add CodeQL workflow, weekly Dependabot version updates, and a reproducible package archival helper.
@@ -33,11 +33,11 @@ All notable changes to Survey Studio are documented here. The project has not ye
 - Expanded statistical edge-case tests; `src/statistics.py` reached 100% statement/branch coverage in the local run.
 - Added PDF regression coverage for Arabic, English, mixed scripts, negative/large numbers, dates, long names, tables, six chart types, and multi-page reports.
 - Improved RTL PDF number isolation, date/name direction marks, and Arabic statistics/aggregation labels; a mixed-script filename-ordering limitation remains documented.
-- Generated and visually reviewed synthetic PDF samples. Arabic extraction and some mixed-script names remain imperfect; see `QUALITY-REPORT.md`.
+- Generated and visually reviewed synthetic PDF samples. Arabic extraction and some mixed-script names remain imperfect; see `docs/reports/QUALITY-REPORT.md`.
 - Added filename-by-filename `THIRD_PARTY_NOTICES.md`; unknown asset and sample-data source/license claims remain blocked pending owner confirmation.
 - Ran detect-secrets on all source/config/report/CSV files (zero findings), Bandit on application source (zero findings), and pip-audit for runtime/dev/build manifests (no known vulnerabilities at review time).
 - Ran the Linux unit/coverage/Ruff/dependency and PyInstaller checks locally. Hosted GitHub Actions, macOS, and Windows were not tested.
-- Added macOS manual verification instructions, a gated `ROADMAP.md`, and `GITHUB-METADATA.md`; no GitHub repository, push, tag, or release was created.
+- Added macOS manual verification instructions, a gated `docs/project/ROADMAP.md`, and `docs/project/GITHUB-METADATA.md`; no GitHub repository, push, tag, or release was created.
 
 ## Earlier unreleased work
 
