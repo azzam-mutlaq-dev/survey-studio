@@ -6,7 +6,7 @@
 - **Description:** A bilingual Arabic/English desktop app for survey CSV analysis, descriptive statistics, and charts.
 - **Topics:** `arabic`, `csv`, `data-visualization`, `desktop-application`, `matplotlib`, `pyside6`, `python`, `qt`, and `survey-analysis`.
 
-The source-only repository is the user's existing repository. No tag, stable release, or binary distribution is being created in this task unless every release gate is met. `../../CITATION.cff` points to the repository URL returned by GitHub.
+The source-only repository is the user's existing repository. No tag, stable release, or binary distribution is being created in this task unless every release gate is met. `../../../CITATION.cff` points to the repository URL returned by GitHub.
 
 ## Actions and platform coverage
 

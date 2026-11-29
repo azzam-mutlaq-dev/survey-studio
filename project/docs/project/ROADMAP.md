@@ -15,7 +15,7 @@ This roadmap is a plan, not a promise of support or release dates. A public sour
 
 - Adopt a lock/constraints strategy so a release dependency set can be recreated; the current requirement files contain ranges. Re-audit the exact release-resolved runtime, development, and build packages.
 - Review PyInstaller warnings and document supported Linux system libraries; test a frozen bundle on a clean representative machine.
-- Keep `../../CITATION.cff` valid and update it only with verified contributor/repository changes. Its repository URL now points to the public project repository.
+- Keep `../../../CITATION.cff` valid and update it only with verified contributor/repository changes. Its repository URL now points to the public project repository.
 - Run accessibility checks on native displays, including keyboard navigation, focus order, screen-reader labels, and contrast.
 - Move CSV reading, full-dataset metric computation, table population, and chart aggregation/rendering off the GUI thread or otherwise provide responsive progress/cancellation for large files. Current operations are synchronous and have no explicit file-size limit.
 - Set up private vulnerability reporting only after a maintainer contact and response owner are verified.

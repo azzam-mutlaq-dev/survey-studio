@@ -10,19 +10,20 @@ A final local performance snapshot used a deterministic 100,000-row, two-column 
 
 ## Local validation
 
-The isolated QA environment resolved the current ranges in `requirements.txt`, `requirements-dev.txt`, and `requirements-build.txt` on Linux/Python 3.12.3. Run the automated suite and static checks from the project root:
+The isolated QA environment resolved the current ranges in `requirements.txt`, `requirements-dev.txt`, and `requirements-build.txt` on Linux/Python 3.12.3. Run application checks from `project/`; run the CFF metadata check from the repository root:
 
 ```bash
+cd project
 python -m pip install -r requirements-dev.txt
 QT_QPA_PLATFORM=offscreen MPLCONFIGDIR=/tmp/survey-studio-matplotlib coverage run --branch -m pytest -v
 coverage report --show-missing
 ruff check --select E4,E9,F .
 bandit -r src -f txt
 python tools/check_secrets.py
-cffconvert --validate
 pip-audit -r requirements.txt
 pip-audit -r requirements-dev.txt
 pip-audit -r requirements-build.txt
+cd .. && cffconvert --validate
 ```
 
 `tools/check_secrets.py` fails closed if detect-secrets reports any finding; the project currently has no baseline or allowlist. Review findings securely before changing scanner behavior, remove and rotate any confirmed credential, and never commit a secret to make the check pass.
@@ -39,4 +40,4 @@ The first PyInstaller attempt with an isolated spec directory failed because rel
 
 ## Security and licensing
 
-Final Ruff, Bandit, pip-audit, SBOM comparison, CFF validation, and detect-secrets outcomes are recorded in `../reports/QUALITY-REPORT.md` and `../reports/SECURITY-REVIEW.md`. They are limited tool checks, not a professional security audit. The 49 original visual assets and three supplied sample/report files remain preserved outside the project with a checksum manifest; they are excluded from the follow-up package because rights and provenance could not be verified. The new Lucide notices and deterministic sample-data provenance are documented in `../compliance/THIRD_PARTY_NOTICES.md`. The user supplied the exact MIT copyright text and citation author/license/repository values, which were applied; `../../CITATION.cff` points to https://github.com/azzam-mutlaq-dev/survey-studio, and the supplied authority has not been independently verified. PySide6 6.12.0 package metadata lists LGPL/GPL alternatives; the applicable Qt redistribution obligations and native libraries in a frozen build have not been cleared. Review those obligations before preparing a distributable binary.
+Final Ruff, Bandit, pip-audit, SBOM comparison, CFF validation, and detect-secrets outcomes are recorded in `../reports/QUALITY-REPORT.md` and `../reports/SECURITY-REVIEW.md`. They are limited tool checks, not a professional security audit. The 49 original visual assets and three supplied sample/report files remain preserved outside the project with a checksum manifest; they are excluded from the follow-up package because rights and provenance could not be verified. The new Lucide notices and deterministic sample-data provenance are documented in `../compliance/THIRD_PARTY_NOTICES.md`. The user supplied the exact MIT copyright text and citation author/license/repository values, which were applied; `../../../../CITATION.cff` points to https://github.com/azzam-mutlaq-dev/survey-studio, and the supplied authority has not been independently verified. PySide6 6.12.0 package metadata lists LGPL/GPL alternatives; the applicable Qt redistribution obligations and native libraries in a frozen build have not been cleared. Review those obligations before preparing a distributable binary.

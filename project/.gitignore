@@ -22,6 +22,8 @@ ENV/
 build/
 dist/
 .ci-build/
+.ci-artifacts/
+.mplconfig/
 survey-studio-package.tar.gz
 *.egg-info/
 SurveyStudio_*.zip
