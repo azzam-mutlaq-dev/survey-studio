@@ -66,6 +66,8 @@
 
 - عند بدء هذه المراجعة، كان أحدث نجاح ظاهر لـQuality على `main` هو التشغيل [46304969488](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46304969488) على commit الأساس `5c7d4c1`؛ اجتازت مصفوفته Ubuntu وWindows وmacOS arm64 وmacOS Intel، بما فيها الاختبارات وبناء PyInstaller وفحص بقاء العملية.
 - كان CodeQL ناجحًا على commit الأساس نفسه في التشغيل [46451865083](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46451865083).
-- هذه النتائج تخص commit الأساس، ولا تُعد نتيجةً لفرع التوثيق الحالي. تُراجع حالات PR بعد رفع الفرع وتسجيلها في خلاصة التسليم.
+- على commit الفرع `8fc7acf` في [PR #22](https://github.com/azzam-mutlaq-dev/survey-studio/pull/22)، اكتملت 26 فحوص بنجاح: صفر فشل، وصفر إلغاء، وصفر فحوص معلقة. شملت Quality الاختبارات وبناء PyInstaller وفحص بقاء الحزمة على Ubuntu وWindows وmacOS arm64 وmacOS Intel؛ اجتاز [تشغيل Quality](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46592407740) و[تشغيله المقابل](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46592376727). اجتاز [CodeQL تحليل Python](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46592407866) أيضًا.
+- أكد GitHub API وجود الملفات العشرين تحت `project/assets/readme/`. أعادت روابط README الإنجليزية والعربية وMP4 وGIF وصورتي اللوحة والجدول العربي والتقرير استجابة HTTP 200 من الفرع. عُرضت صفحة README العامة وتأكد ظهور إشارات الغلاف والصور في HTML.
+- نتائج PR أعلاه تخص commit المحتوى `8fc7acf`. أي تحديث لاحق لهذا التقرير لا يغيّر الشيفرة أو الوسائط؛ تُراجع الفحوص مجددًا على commit التقرير قبل التسليم.
 - تغطي CI الاختبارات والبناء والتحقق الآلي من بقاء الحزمة عشر ثوانٍ على أربعة أنواع من العدّائين؛ لا تثبت قبولًا تفاعليًا يدويًا لكل نظام، أو إمكانية الوصول، أو التوافق مع كل بيئة سطح مكتب، أو سلامة التوزيع النهائي والتوقيع. CodeQL تحليل ساكن لشيفرة Python؛ لا يحل محل فحص الاعتماديات أو التدقيق الأمني الاحترافي.
 - لم يُنشأ إصدار أو وسم مستقر نتيجة هذا العمل.
