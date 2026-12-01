@@ -62,12 +62,7 @@ The import control opens a CSV file chooser. After loading, the Responses page s
 
 ### Chart controls and visualization gallery
 
-The chart settings are part of the dashboard: choose a chart type, category/X field, value/Y field, aggregation, and accent color. Settings can be hidden to give the chart more room. The gallery below uses distinct captures from the live interface.
-
-<details>
-<summary>Bar chart</summary>
-<a href="project/assets/readme/screenshots/05-chart-bar.png"><img src="project/assets/readme/screenshots/05-chart-bar.png" alt="Grouped bar chart of mean satisfaction by region" width="900"></a>
-</details>
+The chart settings are part of the dashboard: choose a chart type, category/X field, value/Y field, aggregation, and accent color. Settings can be hidden to give the chart more room. The dashboard image above already shows the default bar chart, so the collapsible gallery below shows the other five chart types without repeating that capture.
 
 <details>
 <summary>Pie chart</summary>
@@ -194,18 +189,29 @@ The full runtime, development, and build dependency lists are in [`project/requi
 - A Qt-compatible display session for interactive use.
 - Linux distributions may require system Qt/XCB libraries. The GitHub workflow installs required packages for its Linux runners; local distributions can differ.
 
-The hosted workflow currently exercises Ubuntu, Windows, macOS arm64, and macOS Intel runners. This matrix documents automated runs, not a promise that every OS release, display server, package combination, or desktop configuration is supported.
+The hosted workflow currently exercises Python 3.12 on Ubuntu, Windows, macOS arm64, and macOS Intel runners. Python 3.10 is the documented compatibility floor but is not the version exercised by the current CI matrix. This matrix documents automated runs, not a promise that every OS release, display server, package combination, or desktop configuration is supported.
 
 ## Installation
 
 Run commands from the repository root. The application files are under `project/`.
 
-### Linux and macOS
+### Linux (Bash)
 
 ```bash
 cd project
 python3 -m venv .venv
 . .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python main.py
+```
+
+### macOS (Bash or zsh)
+
+```bash
+cd project
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python main.py
@@ -249,7 +255,7 @@ On Windows, PyInstaller uses a semicolon between each source and destination in 
 
 ## Running tests
 
-From `project/`, install development requirements and run the same core checks used in CI:
+The following Bash commands apply to both Linux and macOS. From `project/`, activate the virtual environment created above, install the development requirements, and run the same core checks used in CI:
 
 ```bash
 cd project
@@ -265,7 +271,25 @@ pip-audit -r requirements-build.txt
 cd .. && cffconvert --validate
 ```
 
-For PowerShell, set `QT_QPA_PLATFORM` and run equivalent commands from `project/`; return to the repository root for `cffconvert --validate` because `CITATION.cff` remains there. GitHub Actions runs tests, PyInstaller builds, and a fresh-runner 10-second process-survival check across the four configured runner families. The process-survival check is a startup smoke test, not an interactive UI acceptance test.
+In Windows PowerShell, run these commands from `project/` after activating the virtual environment:
+
+```powershell
+python -m pip install -r requirements-dev.txt
+$env:QT_QPA_PLATFORM = "offscreen"
+coverage run --branch -m pytest -v
+coverage report --show-missing
+ruff check --select E4,E9,F .
+bandit -r src -f txt
+python tools/check_secrets.py
+pip-audit -r requirements.txt
+pip-audit -r requirements-dev.txt
+pip-audit -r requirements-build.txt
+Set-Location ..
+cffconvert --validate
+Remove-Item Env:QT_QPA_PLATFORM
+```
+
+GitHub Actions runs tests, PyInstaller builds, and a fresh-runner 10-second process-survival check on Ubuntu, Windows, macOS arm64, and macOS Intel using Python 3.12. The process-survival check is a startup smoke test, not an interactive UI acceptance test. Native manual installation using these README commands has not been performed on macOS or Windows.
 
 ## Example workflow
 

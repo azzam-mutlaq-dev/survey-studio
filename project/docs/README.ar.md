@@ -62,12 +62,7 @@ Survey Studio تطبيق مكتبي بلغة Python لفتح إجابات الا
 
 ### إعداد المخطط ومعرض الأنواع
 
-تسمح إعدادات المخطط باختيار النوع وعمود الفئة X وعمود القيمة Y وطريقة التجميع واللون الأساسي. يمكن إخفاء اللوحة لتوسيع مساحة المخطط. الصور التالية لقطات مستقلة من التطبيق المباشر.
-
-<details>
-<summary>مخطط الأعمدة</summary>
-<a href="../assets/readme/screenshots/05-chart-bar.png"><img src="../assets/readme/screenshots/05-chart-bar.png" alt="متوسط الرضا حسب المنطقة في مخطط أعمدة" width="900"></a>
-</details>
+تسمح إعدادات المخطط باختيار النوع وعمود الفئة X وعمود القيمة Y وطريقة التجميع واللون الأساسي. يمكن إخفاء اللوحة لتوسيع مساحة المخطط. تعرض لوحة التطبيق أعلاه مخطط الأعمدة الافتراضي؛ لذلك يعرض المعرض القابل للطي الأنواع الخمسة الأخرى دون تكرار اللقطة نفسها.
 
 <details>
 <summary>المخطط الدائري</summary>
@@ -194,18 +189,29 @@ Survey Studio تطبيق مكتبي بلغة Python لفتح إجابات الا
 - جلسة عرض رسومية متوافقة مع Qt للاستخدام التفاعلي.
 - قد تحتاج بعض توزيعات Linux إلى مكتبات Qt/XCB للنظام؛ يثبت سير GitHub المطلوب لعدّاء Linux الخاص به وقد تختلف التوزيعات المحلية.
 
-يمر سير GitHub حاليًا على عدّاءات Ubuntu وWindows وmacOS arm64 وmacOS Intel. هذه المصفوفة تسجل اختبارًا آليًا، ولا تمثل تعهدًا بدعم كل إصدار نظام أو خادم عرض أو تركيبة حزم أو إعداد مكتبي.
+يمر سير GitHub حاليًا على Python 3.12 في عدّاءات Ubuntu وWindows وmacOS arm64 وmacOS Intel. الحد الأدنى الموثق للتوافق هو Python 3.10، لكنه ليس إصدار Python الذي تستخدمه مصفوفة CI الحالية. تسجل المصفوفة تشغيلًا آليًا ولا تمثل تعهدًا بدعم كل إصدار نظام أو خادم عرض أو تركيبة حزم أو إعداد مكتبي.
 
 ## التثبيت
 
 نفّذ الأوامر من جذر المستودع؛ ملفات التطبيق داخل `project/`.
 
-### Linux وmacOS
+### Linux (Bash)
 
 ```bash
 cd project
 python3 -m venv .venv
 . .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python main.py
+```
+
+### macOS (Bash أو zsh)
+
+```bash
+cd project
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python main.py
@@ -249,7 +255,7 @@ python -m PyInstaller --noconfirm --clean --windowed --onedir \
 
 ## تشغيل الاختبارات
 
-من `project/` ثبّت متطلبات التطوير وشغّل الفحوص الأساسية المستخدمة في CI:
+أوامر Bash التالية مشتركة بين Linux وmacOS. من `project/` فعّل البيئة الافتراضية المنشأة أعلاه، وثبّت متطلبات التطوير، ثم شغّل الفحوص الأساسية المستخدمة في CI:
 
 ```bash
 cd project
@@ -265,7 +271,25 @@ pip-audit -r requirements-build.txt
 cd .. && cffconvert --validate
 ```
 
-في PowerShell اضبط `QT_QPA_PLATFORM` ونفّذ ما يعادلها من `project/`، ثم ارجع إلى جذر المستودع لتشغيل `cffconvert --validate` لأن `CITATION.cff` بقي في الجذر. ينفذ GitHub Actions الاختبارات وبناء PyInstaller وفحص بقاء التطبيق 10 ثوانٍ بعد فك الحزمة على أربعة أنواع من العدّاءات. هذا الفحص تحقق بدء أولي، وليس اختبار قبول تفاعليًا.
+في Windows PowerShell، نفّذ الأوامر التالية من `project/` بعد تفعيل البيئة الافتراضية:
+
+```powershell
+python -m pip install -r requirements-dev.txt
+$env:QT_QPA_PLATFORM = "offscreen"
+coverage run --branch -m pytest -v
+coverage report --show-missing
+ruff check --select E4,E9,F .
+bandit -r src -f txt
+python tools/check_secrets.py
+pip-audit -r requirements.txt
+pip-audit -r requirements-dev.txt
+pip-audit -r requirements-build.txt
+Set-Location ..
+cffconvert --validate
+Remove-Item Env:QT_QPA_PLATFORM
+```
+
+ينفذ GitHub Actions الاختبارات وبناء PyInstaller وفحص بقاء التطبيق 10 ثوانٍ بعد فك الحزمة على Ubuntu وWindows وmacOS arm64 وmacOS Intel باستخدام Python 3.12. هذا الفحص تحقق بدء أولي، وليس اختبار قبول تفاعليًا. لم تُنفذ يدويًا أوامر التثبيت الواردة في README على macOS أو Windows.
 
 ## مثال لسير عمل
 
