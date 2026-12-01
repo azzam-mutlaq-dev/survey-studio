@@ -4,6 +4,7 @@
 - **الفرع المقصود:** `docs/readme-demo-gallery`
 - **Commit محتوى README الذي دُقق:** `0b2515405bbc3d3eb785f67502bad09174dbac00`
 - **رأس الفرع الذي عُرض على GitHub ودُققت عليه نتائج CI:** `24dfe092fbcfd689ecd8469479fdc5fb67fa777c`
+- **رأس التقرير الذي شُغلت عليه إعادة CI/CodeQL:** `8062e4e2021f61045606e15f8af50e79eb83d3c5`؛ التغيير فيه تقرير فقط ولا يغير README أو التطبيق.
 - **Commit الأساس قبل الإصلاح:** `2280e0b5d1f880626960451d310f6c7b3d032d21`
 - **PR:** [#22](https://github.com/azzam-mutlaq-dev/survey-studio/pull/22)، كان مفتوحًا وغير مدموج عند التدقيق.
 - **النطاق:** فحص README الإنجليزية من جذر المستودع، ومزامنة الوقائع والتعليمات الضرورية مع README العربية، والتحقق من المصادر والأوامر والروابط والوسائط. لم تُعدل وظائف التطبيق أو ملف الترخيص أو بيانات الاستشهاد.
@@ -116,6 +117,9 @@ npx --yes markdownlint-cli2 --config /tmp/survey-studio-markdownlint.jsonc READM
 | Quality لحدث PR على الرأس `24dfe09...` | **PASS** | التشغيل [46731379246، المحاولة 2](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46731379246) اكتمل بنجاح، بما في ذلك الوظائف المصفوفية على Ubuntu وWindows وmacOS arm64 وIntel. |
 | CodeQL على الرأس `24dfe09...` | **PASS** | التشغيل [46731380089](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46731380089) اكتمل بنجاح. |
 | Quality لحدث الدفع على الرأس `24dfe09...` | **FAIL** | التشغيل [46731365990، المحاولة 2](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46731365990) نتيجته النهائية failure: أُلغي فحص بقاء العملية على macOS قبل تخصيص عدّاء (`runner_name` فارغ و0 خطوات). هذه نتيجة تشغيل الدفع نفسها، وليست نجاحًا؛ الوظيفة المناظرة نجحت في تشغيل PR على SHA نفسه. |
+| Quality لحدث PR على الرأس `8062e4e...` | **FAIL** | التشغيل [46740861156](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46740861156) انتهى failure: أُلغي `PyInstaller package (macos-latest)` دون تعيين عدّاء (`runner_name` فارغ و0 خطوات)، وتخطى ذلك فحص البقاء التابع؛ بقية وظائف الاختبار والبناء المكتملة نجحت. |
+| CodeQL على الرأس `8062e4e...` | **PASS** | التشغيل [46740861277](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46740861277) اكتمل بنجاح. |
+| Quality لحدث الدفع على الرأس `8062e4e...` | **FAIL** | التشغيل [46740852170](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46740852170) انتهى failure: أُلغي `Fresh-runner process-survival check (macos-latest)` دون عدّاء أو خطوات؛ بقية الوظائف المكتملة نجحت. |
 
 ## 7. أوامر التثبيت والبناء والاختبارات حسب النظام
 
@@ -127,7 +131,7 @@ npx --yes markdownlint-cli2 --config /tmp/survey-studio-markdownlint.jsonc READM
 | اختبار/فحص المصدر محليًا على Linux | **PASS** | `pytest`: 53 اختبارًا و9 اختبارات فرعية؛ تغطية 90%. كانت هناك 88 رسالة تحذير، ولم تفشل الاختبارات بسببها. Ruff وBandit وفحص الأسرار وpip-audit لقوائم runtime/dev/build وCFF جميعها نجحت. |
 | أمر PyInstaller في README على Linux | **PASS** | نُفذ كما هو في نسخة مشروع مؤقتة، واكتمل بناء `onedir`؛ ظل الملف التنفيذي الناتج حيًا 10 ثوانٍ. لا يُعد هذا تصريحًا للتوزيع. |
 | بناء PyInstaller يدويًا على macOS/Windows | **NOT TESTED** في هذه البيئة | تُراجع تغطية CI منفصلة؛ لم ينفذ التدقيق بناءً يدويًا أصليًا هنا. |
-| اختبارات وبناء CI على الأنظمة الأربعة | **PASS** في تشغيل PR | Quality على `24dfe09...` نجح في تشغيل PR بالمحاولة الثانية؛ تشغيل الدفع المنفصل فشل بسبب إلغاء فحص بقاء macOS قبل تخصيص عدّاء، كما هو موثق أعلاه. |
+| اختبارات وبناء CI على الأنظمة الأربعة | **FAIL** كتشغيل شامل | Quality على `24dfe09...` اجتاز PR بالمحاولة الثانية؛ أما على `8062e4e...` فانتهى تشغيل PR والدفع بالفشل بسبب إلغاءات macOS المذكورة أعلاه. اجتازت الوظائف المكتملة الأخرى فحوصها؛ لا يُستنتج نجاح المصفوفة كاملة. |
 
 أوامر التطوير التي اختُبرت على Linux، من مجلد `project/`، هي `coverage run --branch -m pytest -v` و`coverage report --show-missing` و`ruff check --select E4,E9,F .` و`bandit -r src -f txt` و`python tools/check_secrets.py` و`pip-audit -r` لقوائم الاعتماديات الثلاث. جرى `cffconvert --validate` من جذر المستودع. أُضيفت صياغة PowerShell المقابلة إلى README لكن تنفيذها على PowerShell **NOT TESTED**.
 
@@ -162,7 +166,7 @@ npx --yes markdownlint-cli2 --config /tmp/survey-studio-markdownlint.jsonc READM
 4. اختبارات البدء وبقاء العملية headless لا تثبت تجربة واجهة تفاعلية كاملة أو إمكانية الوصول في كل بيئة سطح مكتب.
 5. نتائج PDF تغطي ملف المثال وصفحتيه واستخراج نص منه؛ لا تثبت التوافق مع كل قارئ أو صحة الترتيب العربي/اللاتيني في جميع الحالات.
 6. لم يُجر تدقيق قانوني أو تدقيق أمني احترافي، ولم يُتحقق مستقلًا من الهوية أو سلطة الترخيص. نتائج الأدوات الآلية محدودة بنطاقها وزمنها.
-7. على الرأس `24dfe09...` نجح Quality في حدث PR بالمحاولة الثانية ونجح CodeQL، بينما انتهى Quality لحدث الدفع بالفشل بسبب إلغاء فحص بقاء macOS قبل تخصيص عدّاء. يجب فحص CI مجددًا على الرأس الناتج من commit التقرير؛ لا يُخفى هذا الفشل السابق. يظل PR مفتوحًا وغير مدموج، ولم يُنشأ إصدار مستقر.
+7. على الرأس `8062e4e...` نجح CodeQL، لكن Quality لحدثي PR والدفع انتهى بالفشل بسبب إلغاء وظيفتي macOS دون تخصيص عدّاء؛ الوظائف الأخرى المكتملة نجحت. ويظل فشل تشغيل الدفع السابق على `24dfe09...` موثقًا كذلك. هذه قيود تشغيل CI، وليست دليلًا على نجاح المصفوفة كاملة أو على خلل برمجي. يظل PR مفتوحًا وغير مدموج، ولم يُنشأ إصدار مستقر.
 
 ## 11. روابط قابلة لإعادة التحقق
 
@@ -172,6 +176,9 @@ npx --yes markdownlint-cli2 --config /tmp/survey-studio-markdownlint.jsonc READM
 - [Quality لحدث PR، المحاولة 2، على `24dfe09...`](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46731379246)
 - [Quality لحدث الدفع، المحاولة 2، FAIL بسبب إلغاء عدّاء macOS](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46731365990)
 - [CodeQL على `24dfe09...`](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46731380089)
+- [Quality لحدث PR على `8062e4e...`، مع إلغاء PyInstaller على macOS](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46740861156)
+- [Quality لحدث الدفع على `8062e4e...`، مع إلغاء فحص macOS](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46740852170)
+- [CodeQL على `8062e4e...`](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46740861277)
 - [Quality على commit الأساس `2280e0b...`](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46593396300)
 - [CodeQL على commit الأساس `2280e0b...`](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46593396288)
 - [README العربية على الفرع](https://github.com/azzam-mutlaq-dev/survey-studio/blob/docs/readme-demo-gallery/project/docs/README.ar.md)
