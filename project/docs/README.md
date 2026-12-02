@@ -16,6 +16,7 @@ This directory groups detailed guides, technical reports, and project-planning n
 - [Quality report](reports/QUALITY-REPORT.md)
 - [README media and validation report](README-QUALITY-REPORT.md)
 - [Security review](reports/SECURITY-REVIEW.md)
+- [Project closure and release-readiness report](reports/PROJECT-CLOSURE-AND-RELEASE-READINESS-REPORT.md)
 - [Closure report (Arabic)](reports/CLOSURE-REPORT.ar.md)
 
 These reports document evidence and limitations; they do not imply legal clearance, complete platform acceptance, or stable-release readiness. The project is not ready for a stable release while the required release gates remain open.
@@ -53,6 +54,7 @@ The SBOM describes a Linux QA environment, not the frozen installers for every p
 - [تقرير الجودة](reports/QUALITY-REPORT.md)
 - [تقرير وسائط README وفحوصها](README-QUALITY-REPORT.md)
 - [مراجعة الأمن](reports/SECURITY-REVIEW.md)
+- [تقرير إغلاق المشروع والجاهزية للإصدار](reports/PROJECT-CLOSURE-AND-RELEASE-READINESS-REPORT.md)
 - [تقرير الإغلاق](reports/CLOSURE-REPORT.ar.md)
 
 توثق هذه التقارير الأدلة وحدودها؛ ولا تعني حسمًا قانونيًا أو اكتمال قبول المنصات أو الجاهزية لإصدار مستقر. المشروع غير جاهز لإصدار مستقر ما دامت بوابات الإصدار المطلوبة مفتوحة.
