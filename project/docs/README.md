@@ -14,6 +14,7 @@ This directory groups detailed guides, technical reports, and project-planning n
 - [Asset and dependency license register](reports/ASSET-LICENSE-REGISTER.md)
 - [Final release-readiness report](reports/FINAL-RELEASE-READINESS-REPORT.md)
 - [Quality report](reports/QUALITY-REPORT.md)
+- [README media and validation report](README-QUALITY-REPORT.md)
 - [Security review](reports/SECURITY-REVIEW.md)
 - [Closure report (Arabic)](reports/CLOSURE-REPORT.ar.md)
 
@@ -50,6 +51,7 @@ The SBOM describes a Linux QA environment, not the frozen installers for every p
 - [سجل تراخيص الأصول والاعتماديات](reports/ASSET-LICENSE-REGISTER.md)
 - [تقرير الجاهزية النهائية للإصدار](reports/FINAL-RELEASE-READINESS-REPORT.md)
 - [تقرير الجودة](reports/QUALITY-REPORT.md)
+- [تقرير وسائط README وفحوصها](README-QUALITY-REPORT.md)
 - [مراجعة الأمن](reports/SECURITY-REVIEW.md)
 - [تقرير الإغلاق](reports/CLOSURE-REPORT.ar.md)
 

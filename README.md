@@ -1,76 +1,217 @@
-# Survey Studio
+<p align="center">
+  <img src="project/assets/branding/survey-studio-mark.png" alt="Survey Studio logo" width="104">
+</p>
 
+<h1 align="center">Survey Studio</h1>
 
-[العربية](project/README.ar.md) · **English**
+<p align="center"><strong>Explore survey CSVs, compare responses, and turn grouped results into charts and reports.</strong><br> A bilingual desktop workspace for practical, local survey-data exploration.</p>
 
-<img src="project/assets/branding/survey-studio-mark.png" alt="Survey Studio logo mark" width="112">
+<p align="center">
+  <a href="https://github.com/azzam-mutlaq-dev/survey-studio/actions/workflows/quality.yml"><img alt="Quality checks" src="https://github.com/azzam-mutlaq-dev/survey-studio/actions/workflows/quality.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/azzam-mutlaq-dev/survey-studio/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/azzam-mutlaq-dev/survey-studio/actions/workflows/codeql.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-6f42c1.svg"></a>
+  <a href="CITATION.cff"><img alt="Citation metadata" src="https://img.shields.io/badge/Citation-CFF%201.2.0-2878b5.svg"></a>
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776ab.svg">
+  <img alt="PySide6" src="https://img.shields.io/badge/UI-PySide6-41cd52.svg">
+</p>
 
-A bilingual Python desktop application for exploring survey data from CSV files, viewing descriptive summaries, creating charts, and exporting analysis. The interface supports English (left-to-right) and Arabic (right-to-left), with light and dark themes.
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="project/docs/README.md">Documentation</a> ·
+  <a href=".github/CONTRIBUTING.md">Contributing</a> ·
+  <a href="LICENSE">License</a> ·
+  <a href="project/docs/README.ar.md">العربية</a>
+</p>
 
-> **Status:** Public source repository: [github.com/azzam-mutlaq-dev/survey-studio](https://github.com/azzam-mutlaq-dev/survey-studio). This is not a stable release or platform-support commitment. Local Linux validation is documented in [docs/guides/DEVELOPMENT.md](project/docs/guides/DEVELOPMENT.md); this local review does not claim hosted CI or macOS/Windows acceptance results. The user-supplied MIT and citation metadata have been applied, but identity and authority have not been independently verified. Unverified original assets and sample files remain excluded. See [docs/project/ROADMAP.md](project/docs/project/ROADMAP.md), [docs/reports/QUALITY-REPORT.md](project/docs/reports/QUALITY-REPORT.md), and [docs/compliance/THIRD_PARTY_NOTICES.md](project/docs/compliance/THIRD_PARTY_NOTICES.md).
+<p align="center"><a href="project/assets/readme/demo.mp4"><img src="project/assets/readme/demo-thumbnail.png" alt="Watch the real Survey Studio walkthrough" width="900"></a></p>
+<p align="center"><a href="project/assets/readme/demo.mp4">Open the recorded product demo</a> · <a href="project/assets/readme/demo-preview.gif">View the short animated preview</a></p>
 
-## Contents
+> **Project status:** Survey Studio is an unreleased source project. The current GitHub Actions workflow has passed its Linux, Windows, macOS arm64, and macOS Intel test, package, and process-survival jobs for the current main revision. That automated coverage is not a claim of a stable release, installer, signing/notarization, or full interactive acceptance on every desktop configuration.
 
-- [Screenshots](#screenshots)
-- [Features](#features)
-- [Requirements](#requirements)
-- [Installation](#installation)
-- [Quick start](#quick-start)
-- [Usage notes](#usage-notes)
-- [Architecture and technology](#architecture-and-technology)
-- [Localization](#localization)
-- [Examples and sample data](#examples-and-sample-data)
-- [Testing and development](#testing-and-development)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
-- [Security and privacy](#security-and-privacy)
-- [License and acknowledgments](#license-and-acknowledgments)
-- [Support and documentation](#support-and-documentation)
+## Project overview
+
+Survey Studio is a Python desktop application for opening CSV survey responses and exploring them through a searchable table, summary metrics, grouped charts, and exports. It is intended for descriptive exploration—not survey design, causal analysis, or statistical inference. Files are selected by the user and processed through the application’s local workflow.
+
+The interface has two pages: **Overview** for metrics and chart construction, and **Responses** for a read-only, sortable, searchable preview. A fictional 60-row dataset is included so the app can be tried without real participant records.
+
+## Demo video
+
+The linked MP4 is a 90-second, 24 fps H.264 screen recording of the running application using the included synthetic survey. It is 1380 × 880 pixels and has no audio. The 8-second GIF is an excerpt from the same recording; the still above is a frame from that video. These assets document visible UI behavior and do not imply features beyond those shown.
 
 ## Screenshots
 
-The mark above was created for this project without reusing the excluded input artwork. The screenshots are captures of the actual application from this source tree, using the fictional [`data/sample_survey.csv`](project/data/sample_survey.csv) fixture. They were captured on Linux with Qt's offscreen platform on 2026-11-28; they illustrate the checked-in UI but are not native macOS/Windows acceptance evidence.
+All gallery images are fresh captures from the running application on a 1920 × 1080 virtual desktop, populated with the checked-in fictional sample unless a dialog or empty state is shown. Application captures are cropped to 1380 × 880; the export-menu image is 1450 × 880 to include the open Qt menu. No personal survey records are used.
 
-**English dashboard**
+### Application overview
 
-![Survey Studio English dashboard](project/screenshots/dashboard-en.png)
+<a href="project/assets/readme/screenshots/04-dashboard-english.png"><img src="project/assets/readme/screenshots/04-dashboard-english.png" alt="English Survey Studio dashboard with grouped satisfaction metrics and a chart" width="900"></a>
 
-**Arabic dashboard (right-to-left)**
+The dashboard displays row and column counts, missing and unique values for the selected fields, the selected numeric column’s mean and range, chart controls, and a live chart preview.
 
-![Survey Studio Arabic dashboard](project/screenshots/dashboard-ar.png)
+### Data import and preview
 
-**English response table**
+<a href="project/assets/readme/screenshots/02-csv-import-dialog.png"><img src="project/assets/readme/screenshots/02-csv-import-dialog.png" alt="Survey Studio's Qt CSV file chooser" width="900"></a>
 
-![Survey Studio response table](project/screenshots/responses-en.png)
+<a href="project/assets/readme/screenshots/03-data-preview-english.png"><img src="project/assets/readme/screenshots/03-data-preview-english.png" alt="Searchable English response table containing fictional English and Arabic values" width="900"></a>
 
-The generated mark's provenance and the exclusion of the original unverified artwork are documented in [docs/compliance/THIRD_PARTY_NOTICES.md](project/docs/compliance/THIRD_PARTY_NOTICES.md).
+<a href="project/assets/readme/screenshots/14-data-preview-arabic.png"><img src="project/assets/readme/screenshots/14-data-preview-arabic.png" alt="Arabic right-to-left response table showing synthetic survey rows" width="900"></a>
+
+The import control opens a CSV file chooser. After loading, the Responses page shows a read-only table; its search field filters the displayed rows. The table preview is capped at 1,000 rows, while the full CSV is loaded into memory.
+
+### Chart controls and visualization gallery
+
+The chart settings are part of the dashboard: choose a chart type, category/X field, value/Y field, aggregation, and accent color. Settings can be hidden to give the chart more room. The dashboard image above already shows the default bar chart, so the collapsible gallery below shows the other five chart types without repeating that capture.
+
+<details>
+<summary>Pie chart</summary>
+<a href="project/assets/readme/screenshots/06-chart-pie.png"><img src="project/assets/readme/screenshots/06-chart-pie.png" alt="Pie chart of grouped satisfaction values" width="900"></a>
+</details>
+
+<details>
+<summary>Donut chart</summary>
+<a href="project/assets/readme/screenshots/07-chart-donut.png"><img src="project/assets/readme/screenshots/07-chart-donut.png" alt="Donut chart of grouped satisfaction values" width="900"></a>
+</details>
+
+<details>
+<summary>Line chart</summary>
+<a href="project/assets/readme/screenshots/08-chart-line.png"><img src="project/assets/readme/screenshots/08-chart-line.png" alt="Line chart of grouped satisfaction values" width="900"></a>
+</details>
+
+<details>
+<summary>Histogram</summary>
+<a href="project/assets/readme/screenshots/09-chart-histogram.png"><img src="project/assets/readme/screenshots/09-chart-histogram.png" alt="Histogram of numeric satisfaction values" width="900"></a>
+</details>
+
+<details>
+<summary>Scatter plot</summary>
+<a href="project/assets/readme/screenshots/10-chart-scatter.png"><img src="project/assets/readme/screenshots/10-chart-scatter.png" alt="Scatter plot using the selected survey columns" width="900"></a>
+</details>
+
+### Arabic and English interface
+
+<a href="project/assets/readme/screenshots/11-dashboard-arabic.png"><img src="project/assets/readme/screenshots/11-dashboard-arabic.png" alt="Survey Studio dashboard localized in Arabic with right-to-left layout" width="900"></a>
+
+<a href="project/assets/readme/screenshots/12-dashboard-light-theme.png"><img src="project/assets/readme/screenshots/12-dashboard-light-theme.png" alt="English dashboard using the light appearance" width="900"></a>
+
+The language control switches the interface between English (left-to-right) and Arabic (right-to-left). The appearance control switches between dark and light themes. Some PDF text extraction and mixed-script ordering limitations remain; see [Known limitations](#known-limitations).
+
+### Export menu and generated report
+
+<a href="project/assets/readme/screenshots/13-export-menu.png"><img src="project/assets/readme/screenshots/13-export-menu.png" alt="Survey Studio export menu showing PNG, CSV and PDF actions" width="900"></a>
+
+<a href="project/assets/readme/exports/survey-analysis-page-1.png"><img src="project/assets/readme/exports/survey-analysis-page-1.png" alt="First page of a PDF report exported by Survey Studio from the fictional dataset" width="700"></a>
+
+The export menu offers chart PNG, grouped-analysis CSV, and PDF report actions. The PDF image is rendered from the actual report file created by the app during this capture session. Example output files are provided under [`project/assets/readme/exports/`](project/assets/readme/exports/).
 
 ## Features
-- Import CSV files using UTF-8, UTF-8 with BOM, Windows-1256, or Windows-1252 decoding.
-- Inspect a preview limited to the first 1,000 rows, inferred column types, missing-value counts, unique-value counts, and numeric summaries.
-- Group data and calculate **Count**, **Sum**, or **Mean**.
-- Create six chart types: **bar**, **pie**, **donut**, **line**, **histogram**, and **scatter**.
-- Export chart images as PNG, analysis data as CSV, and reports as PDF.
-- Search response rows and switch between dashboard and responses views.
-- Switch between English/Arabic and light/dark appearance.
-- CSV export prefixes formula-like text values with an apostrophe as a defense-in-depth mitigation; this is not a universal spreadsheet-safety guarantee.
 
-## Requirements
+- Import CSV files encoded as UTF-8, UTF-8 with BOM, Windows-1256, or Windows-1252.
+- Validate file extension, empty files, malformed records, and duplicate headers; show a readable error when loading fails.
+- Infer basic column kinds: numeric, text/category, boolean, and date/time.
+- Review six summary cards: response rows, columns, missing values for selected X/Y, unique categories, numeric mean, and numeric range.
+- Preview up to 1,000 records in a sortable, read-only table and search values across the displayed rows.
+- Group a selected Y field by X using **Count**, **Sum**, or **Mean**.
+- Choose an accent color and hide/show the chart settings panel.
+- Switch between Arabic and English and between dark and light appearance.
+- Export the current chart as PNG, grouped analysis as UTF-8-with-BOM CSV, or a descriptive PDF report.
+- Neutralize formula-like text in analysis CSV output as a defense-in-depth measure; spreadsheet behavior can vary.
 
-- Python 3.10 or newer.
-- A supported desktop environment for Qt/PySide6. The project has not established a tested OS support matrix; see [platform status](#testing-and-development).
-- Runtime dependencies listed in [`requirements.txt`](project/requirements.txt): pandas, NumPy, Matplotlib, and PySide6.
+## Supported chart types
+
+| Chart | Current behavior |
+| --- | --- |
+| Bar | Displays grouped values; the chart limits categorical groups to the leading 12 values. |
+| Pie | Displays grouped non-negative values; requires at least one value above zero. |
+| Donut | Pie-style grouped values with a total in the center; has the same non-negative-value constraint. |
+| Line | Displays grouped values and preserves category order, sorting unambiguous ISO dates chronologically. |
+| Histogram | Uses numeric values from the selected Y field. |
+| Scatter | Uses numeric X/Y pairs when available; also supports a categorical X field against numeric Y values. |
+
+Pie and donut charts reject negative values. Numeric Sum/Mean operations and histograms require usable numeric values. Errors are surfaced in the chart area or a dialog rather than silently represented as valid output.
+
+## Data import and processing
+
+The application reads CSV files selected by the user. It attempts Unicode encodings first, then chooses between common Arabic and Western legacy encodings using character evidence. It rejects malformed rows and duplicate headers after trimming whitespace. Empty cells are treated as missing; strings such as `NA` are not automatically converted to missing values.
+
+The entire file is loaded into memory. Only the table preview is limited to 1,000 rows. Import, summaries, aggregation, and chart rendering run synchronously in the GUI thread, so very large files can temporarily make the interface unresponsive.
+
+## Export capabilities
+
+- **PNG:** saves the currently rendered Matplotlib chart.
+- **CSV:** saves grouped X/Y results as UTF-8 with BOM. Formula-like text is prefixed defensively.
+- **PDF:** creates a report with summary metrics, descriptive statistics, grouped results, and the current chart when available. Interface language controls report labels and page direction.
+
+Review exported files before sharing. Exporting does not anonymize or validate the meaning of user data.
+
+## Arabic and English support
+
+The desktop interface localizes navigation, controls, labels, table direction, themes, and chart-related text. Arabic uses right-to-left layout; English uses left-to-right layout. The PDF report is generated with Unicode font support. Exact Arabic shaping and extraction order can still vary among PDF viewers, especially for mixed Arabic/Latin text and filenames; consult the [development guide](project/docs/guides/DEVELOPMENT.md) before relying on PDF text extraction.
+
+## Technology stack
+
+- Python 3.10 or newer
+- PySide6 / Qt for the desktop interface and PDF writer
+- pandas and NumPy for tabular data and summaries
+- Matplotlib for charts
+- PyInstaller for one-folder application packaging
+
+The full runtime, development, and build dependency lists are in [`project/requirements.txt`](project/requirements.txt), [`project/requirements-dev.txt`](project/requirements-dev.txt), and [`project/requirements-build.txt`](project/requirements-build.txt).
+
+## Architecture overview
+
+`project/main.py` starts `src.gui`. The GUI coordinates pages, import, metrics, chart selection, and export actions. `src/processing.py` handles CSV parsing, column typing, overview metrics, and aggregation. `src/charts.py` creates chart figures. `src/file_handler.py` implements CSV, PNG, and PDF operations; `src/statistics.py` computes descriptive statistics. Reusable visual controls and themes live in `src/ui/`.
+
+## Project structure
+
+```text
+.
+├── .github/                 # GitHub workflows and community policies
+├── CITATION.cff             # Citation metadata (kept at repository root)
+├── LICENSE                  # MIT notice (kept at repository root)
+├── README.md                # English project overview
+└── project/
+    ├── assets/              # App assets and README media
+    │   └── readme/          # Real screenshots, demo video, GIF and exports
+    ├── data/                # Fictional sample CSV
+    ├── docs/                # Guides, compliance notes and reports
+    ├── main.py
+    ├── requirements*.txt
+    ├── src/                 # Application modules
+    ├── tests/               # Automated tests
+    └── tools/               # Build and QA utilities
+```
+
+## System requirements
+
+- Python 3.10 or newer for source runs; a compatible desktop environment for Qt/PySide6.
+- A Qt-compatible display session for interactive use.
+- Linux distributions may require system Qt/XCB libraries. The GitHub workflow installs required packages for its Linux runners; local distributions can differ.
+
+The hosted workflow currently exercises Python 3.12 on Ubuntu, Windows, macOS arm64, and macOS Intel runners. Python 3.10 is the documented compatibility floor but is not the version exercised by the current CI matrix. This matrix documents automated runs, not a promise that every OS release, display server, package combination, or desktop configuration is supported.
 
 ## Installation
 
-Run the following commands from the repository root; each setup/build block first enters `project/`. Use a Python virtual environment to keep dependencies isolated.
+Run commands from the repository root. The application files are under `project/`.
 
-### Linux and macOS
+### Linux (Bash)
 
 ```bash
 cd project
 python3 -m venv .venv
 . .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python main.py
+```
+
+### macOS (Bash or zsh)
+
+```bash
+cd project
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python main.py
@@ -87,51 +228,39 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-If PowerShell blocks activation, consult the official [Python venv documentation](https://docs.python.org/3/library/venv.html) for options appropriate to your system. These are documented setup commands, not a claim that the application has been acceptance-tested on every listed operating system.
+If PowerShell blocks activation, consult the official [Python venv documentation](https://docs.python.org/3/library/venv.html). These steps install from source; they do not download a prebuilt installer.
 
-## Quick start
+## Running from source
 
-1. Start the app with `python main.py`.
-2. Choose **Import CSV** and select a CSV file you are authorized to use.
-3. Review the response preview and the available column/summary information.
-4. Choose chart columns and an aggregation (Count, Sum, or Mean), then select one of the six chart types.
-5. Use the export menu to save a PNG chart, CSV analysis, or PDF report. Review exports before sharing.
+From `project/`, run `python main.py`. Choose **Import CSV**, select a CSV file, review its metrics, and open **Responses** to inspect or search the preview. The checked-in `data/sample_survey.csv` contains fictional records with English and Arabic labels and is safe for a basic software demonstration; see [`project/data/README.md`](project/data/README.md).
 
-For a safe software demonstration, import [`data/sample_survey.csv`](project/data/sample_survey.csv). It contains 60 fictional rows generated deterministically for this project; it is not representative survey evidence. Read [`data/README.md`](project/data/README.md) before using it. The older supplied sample files were excluded because their provenance was not established.
+## Building the application
 
-## Usage notes
+Install build requirements from `project/`:
 
-CSV import attempts the supported encodings listed above; this does not guarantee correct interpretation of every delimiter, malformed file, or ambiguous character encoding. The data table preview is limited to 1,000 rows, but the full CSV is loaded into memory. Import, summary, aggregation, and chart work currently run synchronously on the GUI thread, so very large files may make the interface unresponsive. A 100,000-row, two-column test completed locally in about 0.03 seconds for load plus summary/aggregation, with an approximately 9 MiB incremental peak-RSS increase in the test process; this is a single Linux benchmark, not a capacity guarantee. The project provides descriptive exploration and charting, not survey-design advice or statistical inference. Numeric aggregations require usable numeric values. Keep source data backed up, and do not treat generated output as reviewed or anonymized automatically.
+```bash
+cd project
+python -m pip install -r requirements-build.txt
+```
 
-## Architecture and technology
+A general one-folder PyInstaller build from that directory is:
 
-`main.py` starts the Qt application through `src.gui`. `src/gui.py` implements the interface and event wiring; `src/processing.py` loads CSV data, infers types, computes overview metrics, and aggregates; `src/statistics.py` calculates descriptive summaries; `src/charts.py` builds Matplotlib figures; and `src/file_handler.py` handles CSV import and CSV, PNG, text, and PDF operations. `src/localization.py` contains UI translations, while `src/ui/` holds reusable controls and themes. Automated tests are in `tests/`.
+```bash
+python -m PyInstaller --noconfirm --clean --windowed --onedir \
+  --name SurveyStudio --exclude-module tkinter --exclude-module _tkinter \
+  --add-data "data:data" --add-data "assets:assets" main.py
+```
 
-Core stack: [Python](https://www.python.org/), [PySide6 / Qt for Python](https://doc.qt.io/qtforpython-6/), [pandas](https://pandas.pydata.org/), [NumPy](https://numpy.org/), and [Matplotlib](https://matplotlib.org/). See the requirements files for declared dependency ranges and [docs/compliance/THIRD_PARTY_NOTICES.md](project/docs/compliance/THIRD_PARTY_NOTICES.md) for the project's licensing/provenance review.
+On Windows, PyInstaller uses a semicolon between each source and destination in `--add-data`, for example `--add-data "data;data"`. For a macOS build attempt, use `./build_macos.sh` from `project/`. Build and acceptance should be performed on the target OS and architecture. No installer, signed/notarized release, or stable binary release is currently published.
 
-## Localization
+## Running tests
 
-The UI provides English in left-to-right layout and Arabic in right-to-left layout, with translated interface labels and Arabic chart text handling. This is not a claim of complete localization of every dependency, operating-system dialog, or generated document. PDF pages have been visually inspected on Linux, but text extraction and some mixed Arabic/Latin filename ordering remain imperfect. Consult [docs/guides/DEVELOPMENT.md](project/docs/guides/DEVELOPMENT.md) before relying on PDF output in a particular reader.
-
-## Examples and sample data
-
-The repository includes one deterministic fictional fixture, [`data/sample_survey.csv`](project/data/sample_survey.csv), with 60 rows and six columns. Its generator uses fixed cyclic rules and does not import real data or personal attributes. It is intended for software demonstrations and tests, not population-level conclusions. The prior sample CSVs and report from the input archive were removed from the project copy because their source and redistribution rights were unknown; their original bytes remain outside the project package. Do not include personal or confidential survey records in public issue reports.
-
-## Testing and development
-
-Install the development dependencies with:
+The following Bash commands apply to both Linux and macOS. From `project/`, activate the virtual environment created above, install the development requirements, and run the same core checks used in CI:
 
 ```bash
 cd project
 python -m pip install -r requirements-dev.txt
-```
-
-`requirements-dev.txt` includes `requirements.txt` plus developer tools such as Ruff, Bandit, coverage, pip-audit, detect-secrets, and cffconvert. In contrast, `requirements-build.txt` includes runtime requirements plus PyInstaller; it does **not** install the development tools. Run the local checks as follows:
-
-```bash
-# Linux/macOS (start at repository root; the first command enters project/)
-cd project
-QT_QPA_PLATFORM=offscreen MPLCONFIGDIR=/tmp/survey-studio-matplotlib coverage run --branch -m pytest -v
+QT_QPA_PLATFORM=offscreen coverage run --branch -m pytest -v
 coverage report --show-missing
 ruff check --select E4,E9,F .
 bandit -r src -f txt
@@ -142,12 +271,11 @@ pip-audit -r requirements-build.txt
 cd .. && cffconvert --validate
 ```
 
-For Windows PowerShell, set the environment variables before running tests:
+In Windows PowerShell, run these commands from `project/` after activating the virtual environment:
 
 ```powershell
-Set-Location project
+python -m pip install -r requirements-dev.txt
 $env:QT_QPA_PLATFORM = "offscreen"
-$env:MPLCONFIGDIR = "$env:TEMP\survey-studio-matplotlib"
 coverage run --branch -m pytest -v
 coverage report --show-missing
 ruff check --select E4,E9,F .
@@ -156,39 +284,80 @@ python tools/check_secrets.py
 pip-audit -r requirements.txt
 pip-audit -r requirements-dev.txt
 pip-audit -r requirements-build.txt
-Set-Location ..; cffconvert --validate
+Set-Location ..
+cffconvert --validate
+Remove-Item Env:QT_QPA_PLATFORM
 ```
 
-The clean Linux/Python 3.12.3 run on 2026-11-28 passed 52 pytest tests plus 9 subtests and measured 90% branch-aware total coverage; `src/statistics.py` measured 100% statement and branch coverage. The final rerun took 16.83 seconds and emitted 88 `DeprecationWarning`s from Matplotlib's Qt backend when it queried Qt's deprecated `AA_UseHighDpiPixmaps` attribute; the warning was not suppressed. An earlier `unittest` run reported three uncollectable objects at shutdown, but pytest did not reproduce that `ResourceWarning`, so its cause remains unresolved. These are local Linux results, not cross-platform acceptance results. The repository workflow now defines tests, PyInstaller builds, and a fresh-runner process-survival check on Linux, Windows, Apple Silicon macOS (`macos-latest`), and Intel macOS (`macos-15-intel`); current-revision outcomes must be checked on the [Actions page](https://github.com/azzam-mutlaq-dev/survey-studio/actions). The package check only verifies that the expected executable remains alive for 10 seconds after extraction; it does not test UI readiness, interaction, exports, installation, or missing system libraries. Offscreen tests and this check do not replace native desktop, accessibility, printing, or broad clean-machine acceptance. See [docs/guides/DEVELOPMENT.md](project/docs/guides/DEVELOPMENT.md), [docs/guides/MACOS-TESTING.ar.md](project/docs/guides/MACOS-TESTING.ar.md), and [docs/reports/QUALITY-REPORT.md](project/docs/reports/QUALITY-REPORT.md).
+GitHub Actions runs tests, PyInstaller builds, and a fresh-runner 10-second process-survival check on Ubuntu, Windows, macOS arm64, and macOS Intel using Python 3.12. The process-survival check is a startup smoke test, not an interactive UI acceptance test. Native manual installation using these README commands has not been performed on macOS or Windows.
 
-For a macOS packaging attempt, the repository provides `build_macos.sh`; install the build requirements and run it on the target Mac:
+## Example workflow
 
-```bash
-cd project
-python -m pip install -r requirements-build.txt
-./build_macos.sh
-```
+1. Start the application and select **Import CSV**.
+2. Load the fictional `project/data/sample_survey.csv`.
+3. Review summary metrics and open **Responses** to search or sort the preview.
+4. On **Overview**, set a category for X and a numeric field for Y.
+5. Choose **Count**, **Sum**, or **Mean**, then select one of six chart types and an accent color.
+6. Export a PNG chart, grouped-results CSV, or descriptive PDF report.
 
-No signed/notarized macOS release, Windows installer, or tested Linux release artifact is provided. Build artifacts must be built and validated on the target OS and architecture.
+## Documentation
+
+- [Documentation index](project/docs/README.md)
+- [Development and validation guide](project/docs/guides/DEVELOPMENT.md)
+- [macOS testing notes (Arabic)](project/docs/guides/MACOS-TESTING.ar.md)
+- [Roadmap](project/docs/project/ROADMAP.md)
+- [Quality report](project/docs/reports/QUALITY-REPORT.md)
+- [README media and validation report](project/docs/README-QUALITY-REPORT.md)
+- [Third-party notices](project/docs/compliance/THIRD_PARTY_NOTICES.md)
+- [Arabic README](project/docs/README.ar.md)
 
 ## Roadmap
 
-The roadmap is a plan, not a promise of support or release dates. The project remains unreleased. **Open release blockers (P0)** include confirming copyright ownership, reviewing Qt/PySide6 redistribution obligations, running hosted CI, validating macOS and Windows, and resolving or scoping PDF extraction and mixed-script behavior. The original unverified assets and samples have been excluded from the follow-up package; the new Lucide notices and synthetic-data provenance are documented. **Planned hardening (P1)** includes a dependency lock/constraints strategy, packaging review, verified citation metadata, accessibility checks, private vulnerability reporting, and moving large-file work off the GUI thread. **Incremental improvements (P2)** include additional input/chart/report edge-case tests, incremental PDF improvements, and small test-backed GUI refactoring. None of these planned items should be read as complete; see [docs/project/ROADMAP.md](project/docs/project/ROADMAP.md) for the source of truth.
+The [roadmap](project/docs/project/ROADMAP.md) is the source of truth for planned work and release blockers. Items listed there are plans, not available functionality. Survey Studio has no stable version or published release at this time.
+
+## Known limitations
+
+- Descriptive exploration only; there is no survey-design guidance or inferential-statistics workflow.
+- The full CSV is held in memory, and data processing and plotting are synchronous on the GUI thread.
+- The table displays at most 1,000 rows, although all rows are loaded.
+- Pie and donut charts require non-negative grouped values; several operations require numeric data.
+- PDF text extraction and some mixed-script ordering can be imperfect even where a rendered page looks readable.
+- OS-level file dialogs and Qt behavior may differ between desktop environments. Automated CI does not cover every native interaction or accessibility scenario.
+- Dependency ranges are declared, not pinned as a reproducible release lockfile. PyInstaller artifacts are QA builds and not cleared for distribution.
+
+## Security
+
+Survey files should be treated as user data. Use synthetic inputs for public bug reports and never commit personal or confidential responses. The source workflow does not document a cloud upload feature; this statement is not a guarantee about every dependency or the behavior of the host operating system. See [SECURITY.md](.github/SECURITY.md) for vulnerability-reporting instructions. The project has not undergone a professional security audit.
 
 ## Contributing
 
-Before proposing changes, read [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md), [docs/guides/DEVELOPMENT.md](project/docs/guides/DEVELOPMENT.md), and the open items in [docs/project/ROADMAP.md](project/docs/project/ROADMAP.md). Keep changes incremental and add or update tests where appropriate. Do not add screenshots, logos, sample datasets, or other third-party material without documented provenance and redistribution permission. The public source repository is not a tagged release or a binary distribution.
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md), the [development guide](project/docs/guides/DEVELOPMENT.md), and the [open roadmap items](project/docs/project/ROADMAP.md). Keep changes focused and add or update tests. For UI changes, include a real application capture made with synthetic data and document its provenance.
 
-## Security and privacy
+## License
 
-The application processes imported files locally in its documented data workflow. A local static scan found no explicit Python HTTP/socket API use in the reviewed code, but this is not proof about all dependencies, runtime behavior, or network activity. Do not use this wording as a guarantee that the software never communicates over a network. Review [.github/SECURITY.md](.github/SECURITY.md) for vulnerability reporting and [docs/reports/SECURITY-REVIEW.md](project/docs/reports/SECURITY-REVIEW.md) for review scope. Do not post real survey data, personal information, credentials, or confidential files in an issue. No professional security audit has been performed.
+The repository includes the user-provided [MIT license text](LICENSE). The text is present in the repository; ownership and authority to license the entire project have not been independently verified. The MIT notice does not replace licenses or notices for third-party software and assets.
 
-## License and acknowledgments
+## Third-party notices
 
-See [`LICENSE`](LICENSE) and [`docs/compliance/THIRD_PARTY_NOTICES.md`](project/docs/compliance/THIRD_PARTY_NOTICES.md). `LICENSE` contains the complete MIT notice supplied by the user. `CITATION.cff` includes the supplied author and license values, points to the public repository, and validates under CFF 1.2.0. These files record user-supplied information, not independent verification of identity or authority to license the project. The MIT notice does not license third-party artwork, data, fonts, or libraries. The technology links above acknowledge the upstream projects used; they do not imply endorsement.
+Review [Third-party notices](project/docs/compliance/THIRD_PARTY_NOTICES.md), the [asset license register](project/docs/reports/ASSET-LICENSE-REGISTER.md), and `project/assets/icons/LUCIDE-LICENSE.txt`. Qt/PySide6 redistribution obligations for a future packaged distribution remain subject to review; a CI artifact is not a distribution-ready release.
 
-## Support and documentation
+## Citation
 
-See [.github/SUPPORT.md](.github/SUPPORT.md) for self-help and bug-report guidance. If repository Issues are enabled, use them for non-sensitive questions and reproducible bugs; no email, community channel, or response-time SLA is configured. For security-sensitive reports, follow [.github/SECURITY.md](.github/SECURITY.md) and use private vulnerability reporting if available.
+Citation metadata are in [`CITATION.cff`](CITATION.cff). If citing the project, use the values recorded there. The supplied identity and authority have not been independently verified.
 
-Project documentation: [Full documentation index](project/docs/README.md) · [Development guide](project/docs/guides/DEVELOPMENT.md) · [Final release-readiness report](project/docs/reports/FINAL-RELEASE-READINESS-REPORT.md) · [Qt/PySide6 licensing review](project/docs/reports/QT-LICENSING-COMPLIANCE.md) · [Third-party notices](project/docs/compliance/THIRD_PARTY_NOTICES.md)
+```bibtex
+@software{survey_studio,
+  title   = {Survey Studio},
+  author  = {Saeed, Azzam Mutlaq Nasser},
+  year    = {2026},
+  url     = {https://github.com/azzam-mutlaq-dev/survey-studio}
+}
+```
+
+## Acknowledgments
+
+Survey Studio uses Python, Qt for Python/PySide6, pandas, NumPy, Matplotlib, PyInstaller, and Lucide SVG icons. Their respective licenses and notices remain applicable; see the third-party notices in the repository.
+
+## Author
+
+The citation metadata names Azzam Mutlaq Nasser Saeed as the project author. That attribution reflects supplied repository metadata and is not an independent identity or rights verification.
