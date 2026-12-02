@@ -4,7 +4,8 @@
 **Repository:** https://github.com/azzam-mutlaq-dev/survey-studio  
 **Audit date:** 2026-12-02  
 **Starting commit:** `faddaea72cf90d7599974af988bf5341eaa8d9db`  
-**Working branch:** `hardening/release-readiness-fixes`  
+**Merged implementation commit:** `1cac561` on `main`  
+**Pull Request:** [#23](https://github.com/azzam-mutlaq-dev/survey-studio/pull/23), squashed and merged after 26 successful checks  
 
 ## Final decision
 
@@ -111,7 +112,7 @@ The local environment is Linux only. No claim is made that native interactive UI
 
 The public Actions page showed successful latest Quality and CodeQL runs for `faddaea` at audit time: [Quality](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46786969335) and [CodeQL](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46786969160). No new hosted run for this unpushed audit branch exists.
 
-No GitHub Issue was closed, no PR was opened, and no merge was claimed by this audit. The branch is local because the available checkout did not provide an authenticated GitHub write path. The changes are intentionally reviewable and reversible.
+No GitHub Issue was closed. Pull Request [#23](https://github.com/azzam-mutlaq-dev/survey-studio/pull/23) was opened, passed 26 checks, and was squashed and merged into `main` as `1cac561`. No stable tag or Release was created. The merge is intentionally limited to source hardening and packaging metadata; it does not waive the remaining release gates.
 
 ## Remaining work before a stable release
 
