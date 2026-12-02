@@ -5,10 +5,10 @@
 - **Commit محتوى README الذي دُقق:** `0b2515405bbc3d3eb785f67502bad09174dbac00`
 - **Commit الذي اجتاز ثلاثية CI المرجعية كاملةً:** `c2101e97c185ae0583284611f053157619db7a06`؛ نجحت عليه تشغيلات Quality للدفع وPR وCodeQL، لكنه ليس رأس الفرع الحالي بعد تحديثات التوثيق اللاحقة.
 - **SHA فحص العرض المنشور الحالي على GitHub:** `43c1b76522119bc81a167c7e45c8c1c47dbe7dcb`؛ عُرضت عليه نسختا README الإنجليزية والعربية على سطح المكتب.
-- **آخر commit للتقرير قبل تحديث الإغلاق هذا:** `43c1b76522119bc81a167c7e45c8c1c47dbe7dcb`. لا يتضمن هذا الملف SHA ذاتيًا للـcommit الذي سيحمل التحديث؛ يُذكر SHA الجديد في تقرير التنفيذ النهائي.
+- **آخر commit للتقرير قبل تحديث الإغلاق هذا:** `eb782d2052cae0e8027fa13abd449b642d4f91b8`. لا يتضمن هذا الملف SHA ذاتيًا للـcommit الذي سيحمل التحديث؛ يُذكر SHA الجديد في تقرير التنفيذ النهائي.
 - **رؤوس تقارير سابقة ذات تشغيلات CI تاريخية:** `8062e4e2021f61045606e15f8af50e79eb83d3c5` و`24dfe092fbcfd689ecd8469479fdc5fb67fa777c`؛ تبقى الإخفاقات/الإلغاءات المرتبطة بها كسجل تاريخي أدناه، ولا تمثل الحالة النهائية الأحدث.
 - **Commit الأساس قبل الإصلاح:** `2280e0b5d1f880626960451d310f6c7b3d032d21`
-- **PR:** [#22](https://github.com/azzam-mutlaq-dev/survey-studio/pull/22)، مفتوح وغير مدموج، وحالة الدمج `BLOCKED` وقت إعادة التحقق؛ لم توجد مراجعات أو تعليقات.
+- **PR:** [#22](https://github.com/azzam-mutlaq-dev/survey-studio/pull/22)، مفتوح وغير مدموج؛ أصبحت حالة الدمج `CLEAN` بعد اكتمال الفحوص، لكن لم توجد مراجعات أو تعليقات ولا قرار مراجعة مسجل عند التحقق النهائي.
 - **النطاق:** أُعيد تدقيق README الإنجليزية والعربية والمصادر والأوامر والروابط والوسائط وحالة Actions. لم يظهر خطأ مثبتًا يستلزم تعديل README أو الأصول؛ تحديث الإغلاق الحالي محصور بهذا التقرير، ولا يعدّل التطبيق أو الاختبارات أو CI أو الترخيص أو بيانات الاستشهاد.
 
 تُستخدم التصنيفات **PASS** (اجتاز بدليل)، **FAIL** (فشل)، **NOT TESTED** (لم يُختبر)، و**NOT APPLICABLE** (غير منطبق). لا تعني نتيجة CI نجاح تجربة استخدام يدوية، ولا يعني اختبار محلي لنظام نجاح التثبيت الأصلي على أنظمة أخرى.
@@ -151,6 +151,18 @@ npx --yes markdownlint-cli2 --config /tmp/survey-studio-markdownlint.jsonc READM
 
 حالة Quality أعلاه **غير نهائية** ولم يُسجل فيها إخفاق عند تلك اللقطة. وبعد تحديث هذا التقرير سيبدأ GitHub فحوصًا جديدة على commit التقرير؛ تُذكر نتيجتها كما تظهر في تقرير التنفيذ النهائي، ولا تُنسب إلى `c2101e9...` أو `43c1b76...` على نحو مضلل.
 
+### CI على commit التقرير السابق `eb782d2052cae0e8027fa13abd449b642d4f91b8`
+
+اكتملت الفحوص الثلاثة على commit التقرير الذي نُشر قبل هذا التحديث، ونجحت جميعها:
+
+| الفحص | النتيجة | التشغيل |
+| --- | --- | --- |
+| Quality — push | **PASS** | [46781376813](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46781376813) |
+| Quality — pull request | **PASS** | [46781383940](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46781383940) |
+| CodeQL | **PASS** | [46781383974](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46781383974) |
+
+هذه النتائج تخص `eb782d2052cae0e8027fa13abd449b642d4f91b8` ولا تُنسب إلى commit هذا التحديث؛ SHA الجديد وفحوصه اللاحقة يُذكران في تقرير التنفيذ النهائي لتجنب SHA ذاتي.
+
 ## 7. أوامر التثبيت والبناء والاختبارات حسب النظام
 
 | النظام/المهمة | النتيجة | الدليل والحدود |
@@ -174,7 +186,7 @@ npx --yes markdownlint-cli2 --config /tmp/survey-studio-markdownlint.jsonc READM
 | عرض README المعدل على GitHub | **PASS** | فُتحت README الإنجليزية على الفرع وREADME العربية على SHA الصريح `43c1b76522119bc81a167c7e45c8c1c47dbe7dcb`؛ ظهرت صفحة GitHub نفسها ومحتوى Markdown والصور المرئية. تطابق الملفان الخامان مع المحلي (HTTP 200 وبصمة SHA-256 متطابقة لكل ملف). لم يُعَد قياس `scrollWidth` في هذه الجولة. |
 | عرض سطح المكتب | **PASS** | فُحصت معاينة معرض الإنجليزية ورأس الصفحة العربية على GitHub عند SHA `43c1b76...`. لا تُدرج لقطات المتصفح المنشأة أثناء الفحص ضمن المستودع. |
 | عرض هاتف فعلي | **NOT TESTED** | لم تُختبر شاشة هاتف أو متصفح هاتف حقيقي. |
-| حالة PR/الدمج | **OPEN / BLOCKED** | PR #22 موجّه إلى `main`، مفتوح وغير مدموج؛ لا مراجعات أو تعليقات عند الفحص، ومتطلبات الدمج ما زالت blocked. |
+| حالة PR/الدمج | **OPEN / CLEAN** | PR #22 موجّه إلى `main` ومفتوح وغير مدموج؛ عند التحقق النهائي كانت حالة GitHub `CLEAN`، لكن عدد المراجعات والتعليقات صفر وقرار المراجعة فارغ. لا يكفي ذلك وحده لإعلان الجاهزية للدمج. |
 | نطاق تحديث هذا التقرير | **PASS** | هذا الإغلاق يحدّث تقرير الجودة وحده؛ لا تعديل README أو تطبيق أو اختبارات أو CI أو وسائط، ولا حذف مسارات. |
 
 فحص GitHub الحالي يخص محتوى README في `0b25154...` كما كان ظاهرًا عند رأس الفرع `43c1b76...`. التطابق الخام بين الملفات المحلية والبعيدة يثبت أن صفحات README لا تتغير بهذا الإغلاق؛ لم يُختبر عرض هاتف فعلي.
@@ -198,7 +210,7 @@ npx --yes markdownlint-cli2 --config /tmp/survey-studio-markdownlint.jsonc READM
 4. اختبارات البدء وبقاء العملية headless لا تثبت تجربة واجهة تفاعلية كاملة أو إمكانية الوصول في كل بيئة سطح مكتب.
 5. نتائج PDF تغطي ملف المثال وصفحتيه واستخراج نص منه؛ لا تثبت التوافق مع كل قارئ أو صحة الترتيب العربي/اللاتيني في جميع الحالات.
 6. لم يُجر تدقيق قانوني أو تدقيق أمني احترافي، ولم يُتحقق مستقلًا من الهوية أو سلطة الترخيص. نتائج الأدوات الآلية محدودة بنطاقها وزمنها.
-7. كانت هناك إخفاقات/إلغاءات تاريخية لبعض وظائف macOS على `24dfe09...` و`8062e4e...`، وهي محفوظة أعلاه كسجل. نجحت Quality للدفع وPR وCodeQL جميعًا على `c2101e97c185ae0583284611f053157619db7a06`. أما على رأس الفرع `43c1b76522119bc81a167c7e45c8c1c47dbe7dcb`، فنجح Quality PR وCodeQL، وظل Quality push قيد التنفيذ (بناء حزمة macOS عند لقطة 00:42 UTC)، فلا يوصف تشغيل الدفع بالنجاح أو الفشل قبل اكتماله. PR ما زال مفتوحًا ومحجوب الدمج، ولم يُنشأ Tag أو Release.
+7. كانت هناك إخفاقات/إلغاءات تاريخية لبعض وظائف macOS على `24dfe09...` و`8062e4e...`، وهي محفوظة أعلاه كسجل. نجحت Quality للدفع وPR وCodeQL على `c2101e97c185ae0583284611f053157619db7a06`، ونجحت الفحوص الثلاثة أيضًا على commit التقرير السابق `eb782d2052cae0e8027fa13abd449b642d4f91b8`. على الرأس الأسبق `43c1b76522119bc81a167c7e45c8c1c47dbe7dcb` كان Quality PR وCodeQL ناجحين وبقي Quality push غير مكتمل عند لقطة 00:42 UTC؛ تحفظ هذه اللقطة كما حدثت. PR مفتوح وغير مدموج وحالة GitHub الأخيرة `CLEAN`، لكن لا مراجعات أو قرار مراجعة؛ لا يُعلن جاهزًا للدمج هنا. لم يُنشأ Tag أو Release.
 
 ## 11. روابط قابلة لإعادة التحقق
 
@@ -215,6 +227,9 @@ npx --yes markdownlint-cli2 --config /tmp/survey-studio-markdownlint.jsonc READM
 - [Quality push على رأس PR `43c1b76...` — IN PROGRESS وقت لقطة 00:42 UTC](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46779067317)
 - [Quality pull request على رأس PR `43c1b76...` — SUCCESS](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46779074083)
 - [CodeQL على رأس PR `43c1b76...` — SUCCESS](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46779074165)
+- [Quality push على commit التقرير السابق `eb782d2...` — SUCCESS](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46781376813)
+- [Quality pull request على commit التقرير السابق `eb782d2...` — SUCCESS](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46781383940)
+- [CodeQL على commit التقرير السابق `eb782d2...` — SUCCESS](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46781383974)
 - [Quality لحدث PR على `8062e4e...`، مع إلغاء PyInstaller على macOS](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46740861156)
 - [Quality لحدث الدفع على `8062e4e...`، مع إلغاء فحص macOS](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46740852170)
 - [CodeQL على `8062e4e...`](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46740861277)
