@@ -92,15 +92,19 @@ def chart_figure(frame, x, y, operation="Count", kind="bar", accent=COLORS[0], t
         ax.set_xlabel(x_label)
         ax.set_ylabel(_visual_text(op_label) if language != "ar" else ""); ax.grid(axis="y", color=grid, alpha=.42, linewidth=.7)
     elif kind == "histogram":
-        values = pd.to_numeric(frame[y], errors="coerce").dropna()
+        values = pd.to_numeric(frame[y], errors="coerce").replace([float("inf"), float("-inf")], pd.NA).dropna()
         if values.empty: raise ValueError(f"The selected Y column '{y}' has no numeric values for a histogram.")
         ax.hist(values, bins=min(24, max(5, int(len(values) ** .5))), color=accent, edgecolor=bg, alpha=.9)
         ax.set_xlabel(y_label); ax.set_ylabel("Frequency" if language == "en" else ""); ax.grid(axis="y", color=grid, alpha=.35)
     elif kind == "scatter":
         x_numeric = pd.to_numeric(frame[x], errors="coerce")
-        y_numeric = pd.to_numeric(frame[y], errors="coerce")
-        if x_numeric.notna().any() and y_numeric.notna().any():
-            points = pd.DataFrame({"x":x_numeric, "y":y_numeric}).dropna()
+        y_numeric = pd.to_numeric(frame[y], errors="coerce").replace([float("inf"), float("-inf")], pd.NA)
+        non_missing_x = frame[x].dropna()
+        x_is_numeric = not non_missing_x.empty and x_numeric.loc[non_missing_x.index].notna().all()
+        if x_is_numeric:
+            points = pd.DataFrame({"x": x_numeric, "y": y_numeric}).dropna()
+            if points.empty:
+                raise ValueError("Scatter charts need at least one valid numeric X/Y pair.")
             ax.scatter(points.x, points.y, s=46, color=accent, alpha=.78, edgecolors=bg, linewidths=.5)
         elif y_numeric.notna().any():
             # Survey datasets commonly pair one numeric score with a category.

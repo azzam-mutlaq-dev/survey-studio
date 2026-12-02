@@ -207,6 +207,10 @@ class DashboardApp(QMainWindow):
             self.export_menu.addAction(_icon(icon_name), self.tr(key), lambda checked=False, export_kind=kind: self.export(export_kind))
         self.language_button.setText(self.tr("language")); self.theme_button.setText(self.tr("theme_light" if self.theme == "dark" else "theme_dark")); self.theme_button.setIcon(_icon("sun" if self.theme == "dark" else "moon"))
         self.settings_title.setText(self.tr("settings")); self.chart_label.setText(self.tr("chart")); self.x_label.setText(self.tr("x")); self.y_label.setText(self.tr("y")); self.aggregation_label.setText(self.tr("aggregation")); self.color_label.setText(self.tr("color")); self.chart_options_button.setText(self.tr("hide_options" if self.chart_options_button.isChecked() else "show_options")); self.data_page_title.setText(self.tr("data")); self.search_input.setPlaceholderText(self.tr("search_rows")); self.chart_placeholder.setText(self.tr("empty") + "\n\n" + self.tr("empty_hint"))
+        for button in (*self.nav_buttons.values(), self.import_button,
+                       self.language_button, self.theme_button, self.chart_options_button):
+            button.setAccessibleName(button.text())
+        self.table.setAccessibleName(self.tr("data"))
         for control, label in ((self.chart_combo, self.chart_label), (self.x_combo, self.x_label),
                                (self.y_combo, self.y_label), (self.aggregation_combo, self.aggregation_label),
                                (self.color_combo, self.color_label)):

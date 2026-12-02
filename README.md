@@ -135,7 +135,7 @@ Pie and donut charts reject negative values. Numeric Sum/Mean operations and his
 
 The application reads CSV files selected by the user. It attempts Unicode encodings first, then chooses between common Arabic and Western legacy encodings using character evidence. It rejects malformed rows and duplicate headers after trimming whitespace. Empty cells are treated as missing; strings such as `NA` are not automatically converted to missing values.
 
-The entire file is loaded into memory. Only the table preview is limited to 1,000 rows. Import, summaries, aggregation, and chart rendering run synchronously in the GUI thread, so very large files can temporarily make the interface unresponsive.
+The file is loaded into memory after defensive checks for NUL bytes, a 256 MiB maximum file size, and a 512-column maximum. Only the table preview is limited to 1,000 rows. Import, summaries, aggregation, and chart rendering run synchronously in the GUI thread, so large files can temporarily make the interface unresponsive.
 
 ## Export capabilities
 
@@ -307,6 +307,7 @@ GitHub Actions runs tests, PyInstaller builds, and a fresh-runner 10-second proc
 - [macOS testing notes (Arabic)](project/docs/guides/MACOS-TESTING.ar.md)
 - [Roadmap](project/docs/project/ROADMAP.md)
 - [Quality report](project/docs/reports/QUALITY-REPORT.md)
+- [Project closure and release-readiness report](project/docs/reports/PROJECT-CLOSURE-AND-RELEASE-READINESS-REPORT.md)
 - [README media and validation report](project/docs/README-QUALITY-REPORT.md)
 - [Third-party notices](project/docs/compliance/THIRD_PARTY_NOTICES.md)
 - [Arabic README](project/docs/README.ar.md)
@@ -318,7 +319,7 @@ The [roadmap](project/docs/project/ROADMAP.md) is the source of truth for planne
 ## Known limitations
 
 - Descriptive exploration only; there is no survey-design guidance or inferential-statistics workflow.
-- The full CSV is held in memory, and data processing and plotting are synchronous on the GUI thread.
+- CSV files up to 256 MiB and 512 columns are accepted and held in memory; data processing and plotting are still synchronous on the GUI thread.
 - The table displays at most 1,000 rows, although all rows are loaded.
 - Pie and donut charts require non-negative grouped values; several operations require numeric data.
 - PDF text extraction and some mixed-script ordering can be imperfect even where a rendered page looks readable.

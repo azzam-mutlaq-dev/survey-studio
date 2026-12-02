@@ -8,6 +8,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/survey-studio-matplotlib")
 
 import pandas as pd
+import numpy as np
 from PySide6.QtCore import QCoreApplication, QEvent, Qt
 from PySide6.QtGui import QPalette
 from PySide6.QtWidgets import QApplication, QSizePolicy, QToolButton
@@ -53,6 +54,14 @@ class SurveyProcessingTests(unittest.TestCase):
         path = self.csv("western.csv", "name,comment\nJosé,café\n", encoding="cp1252")
         loaded = load_survey_csv(path)
         self.assertEqual(loaded.iloc[0].to_dict(), {"name": "José", "comment": "café"})
+
+    def test_blank_headers_are_normalized_and_nul_bytes_are_rejected(self):
+        blank_headers = self.csv("blank-headers.csv", ",b\n1,2\n")
+        self.assertEqual(list(load_survey_csv(blank_headers).columns), ["Column 1", "b"])
+        nul = self.root / "nul.csv"
+        nul.write_bytes(b"answer,score\nvalue,\x00\n")
+        with self.assertRaisesRegex(ValueError, "NUL"):
+            load_survey_csv(nul)
 
     def test_na_like_answers_remain_text_and_empty_cells_remain_missing(self):
         path = self.csv("na-tokens.csv", "answer,score\nNA,1\nN/A,2\nNULL,3\n,4\n")
@@ -164,6 +173,21 @@ class SurveyProcessingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "عمود Y رقمياً"):
             chart_figure(invalid, "الفئة", "الإجابة", "Count", "scatter", language="ar")
 
+    def test_scatter_rejects_empty_numeric_pairs_and_keeps_mixed_categories(self):
+        empty_pairs = pd.DataFrame({"x": [1, np.nan], "y": [np.nan, 2]})
+        with self.assertRaisesRegex(ValueError, "valid numeric X/Y pair"):
+            chart_figure(empty_pairs, "x", "y", "Count", "scatter")
+        mixed = pd.DataFrame({"x": ["A", 1, "B"], "y": [10, 20, 30]})
+        figure = chart_figure(mixed, "x", "y", "Count", "scatter")
+        self.assertEqual([tick.get_text() for tick in figure.axes[0].get_xticklabels()], ["A", "1", "B"])
+
+    def test_histogram_and_pie_reject_non_finite_values_with_actionable_errors(self):
+        frame = pd.DataFrame({"group": ["A", "B"], "value": [np.inf, -np.inf]})
+        with self.assertRaisesRegex(ValueError, "no numeric values"):
+            chart_figure(frame, "group", "value", "Count", "histogram")
+        with self.assertRaisesRegex(ValueError, "no numeric values"):
+            chart_figure(frame, "group", "value", "Sum", "pie")
+
     def test_pie_charts_reject_negative_values_with_actionable_message(self):
         frame = pd.DataFrame({"الفئة": ["أ", "ب"], "القيمة": [-2, 3]})
         for kind in ("pie", "donut"):
@@ -225,6 +249,10 @@ class QtDashboardTests(unittest.TestCase):
         self.assertTrue(cell.textAlignment() & Qt.AlignmentFlag.AlignLeft)
         self.assertEqual(window.chart_label.buddy(), window.chart_combo)
         self.assertEqual(window.chart_combo.accessibleName(), "Chart type")
+        self.assertTrue(window.import_button.accessibleName())
+        self.assertTrue(window.language_button.accessibleName())
+        self.assertTrue(window.theme_button.accessibleName())
+        self.assertTrue(window.table.accessibleName())
         window.toggle_language()
         cell = window.table.item(0, 0)
         self.assertTrue(cell.textAlignment() & Qt.AlignmentFlag.AlignRight)

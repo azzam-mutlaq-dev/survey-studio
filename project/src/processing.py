@@ -4,6 +4,8 @@ from pathlib import Path
 import pandas as pd
 
 ENCODINGS = ("utf-8-sig", "utf-8", "cp1256", "windows-1252")
+MAX_CSV_BYTES = 256 * 1024 * 1024
+MAX_CSV_COLUMNS = 512
 
 
 def _legacy_encoding_order(path):
@@ -31,6 +33,14 @@ def load_survey_csv(path):
         raise FileNotFoundError(f"CSV file not found: {path}")
     if path.stat().st_size == 0:
         raise ValueError("The selected CSV file is empty.")
+    if path.stat().st_size > MAX_CSV_BYTES:
+        raise ValueError(
+            f"The selected CSV file is too large (maximum {MAX_CSV_BYTES // (1024 * 1024)} MiB)."
+        )
+    with path.open("rb") as source:
+        while chunk := source.read(1024 * 1024):
+            if b"\x00" in chunk:
+                raise ValueError("The CSV file contains a NUL character and cannot be imported safely.")
     errors = []
     legacy_encodings = _legacy_encoding_order(path)
     for encoding in (*ENCODINGS[:2], *legacy_encodings):
@@ -40,6 +50,8 @@ def load_survey_csv(path):
                 raw_headers = next((row for row in reader if row), None)
             if raw_headers is None:
                 raise ValueError("The CSV file does not contain a header row.")
+            if len(raw_headers) > MAX_CSV_COLUMNS:
+                raise ValueError(f"The CSV file has too many columns (maximum {MAX_CSV_COLUMNS}).")
             with path.open("r", encoding=encoding, newline="") as source:
                 reader = csv.reader(source, strict=True)
                 next((row for row in reader if row), None)
@@ -61,7 +73,7 @@ def load_survey_csv(path):
                 raise ValueError("The CSV file does not contain a header row.")
             if frame.columns.duplicated().any():
                 raise ValueError("The CSV file contains duplicate column names.")
-            frame.columns = [str(c).strip() or f"Column {i + 1}" for i, c in enumerate(frame.columns)]
+            frame.columns = normalized_headers
             if len(set(frame.columns)) != len(frame.columns):
                 raise ValueError("Column names must be unique after trimming whitespace.")
             return frame
@@ -105,7 +117,7 @@ def aggregate(frame, x, y, operation="Count"):
     if operation == "Count":
         result = frame.assign(__group__=keys).groupby("__group__", sort=False, dropna=False)[y].size()
     else:
-        values = pd.to_numeric(frame[y], errors="coerce")
+        values = pd.to_numeric(frame[y], errors="coerce").replace([float("inf"), float("-inf")], pd.NA)
         valid = values.notna()
         if not valid.any():
             raise ValueError(f"The selected Y column '{y}' has no numeric values for {operation}.")
@@ -120,6 +132,7 @@ def aggregate(frame, x, y, operation="Count"):
 def overview(frame):
     numeric = frame.select_dtypes(include="number")
     numeric_values = numeric.stack().dropna() if not numeric.empty else pd.Series(dtype=float)
+    numeric_values = numeric_values.replace([float("inf"), float("-inf")], pd.NA).dropna()
     return {
         "rows": int(len(frame)), "columns": int(len(frame.columns)),
         "missing": int(frame.isna().sum().sum()),
