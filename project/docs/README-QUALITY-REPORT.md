@@ -3,8 +3,10 @@
 - **تاريخ التدقيق:** 2026-12-01
 - **الفرع المقصود:** `docs/readme-demo-gallery`
 - **Commit محتوى README الذي دُقق:** `0b2515405bbc3d3eb785f67502bad09174dbac00`
-- **رأس الفرع الذي عُرض على GitHub ودُققت عليه نتائج CI:** `24dfe092fbcfd689ecd8469479fdc5fb67fa777c`
-- **رأس التقرير الذي شُغلت عليه إعادة CI/CodeQL:** `8062e4e2021f61045606e15f8af50e79eb83d3c5`؛ التغيير فيه تقرير فقط ولا يغير README أو التطبيق.
+- **Commit الذي اختُبرت عليه نتائج CI النهائية:** `c2101e97c185ae0583284611f053157619db7a06`؛ نجحت عليه تشغيلات Quality للدفع وPR وCodeQL الثلاثة.
+- **رأس التقرير الذي عُرض عليه README على GitHub:** `24dfe092fbcfd689ecd8469479fdc5fb67fa777c`؛ هذا هو SHA فحص العرض، وليس SHA نتائج CI النهائية.
+- **Commit التقرير الذي يحتوي تحديث الإغلاق الحالي:** commit وثائقي جديد على هذا الفرع؛ SHA الدقيق يُراجع في سجل commits للفرع وPR #22، وهو منفصل عن SHA تشغيلات CI أعلاه.
+- **رؤوس تقارير سابقة ذات تشغيلات CI تاريخية:** `8062e4e2021f61045606e15f8af50e79eb83d3c5` و`24dfe092fbcfd689ecd8469479fdc5fb67fa777c`؛ تبقى الإخفاقات/الإلغاءات المرتبطة بها كسجل تاريخي أدناه، ولا تمثل الحالة النهائية الأحدث.
 - **Commit الأساس قبل الإصلاح:** `2280e0b5d1f880626960451d310f6c7b3d032d21`
 - **PR:** [#22](https://github.com/azzam-mutlaq-dev/survey-studio/pull/22)، كان مفتوحًا وغير مدموج عند التدقيق.
 - **النطاق:** فحص README الإنجليزية من جذر المستودع، ومزامنة الوقائع والتعليمات الضرورية مع README العربية، والتحقق من المصادر والأوامر والروابط والوسائط. لم تُعدل وظائف التطبيق أو ملف الترخيص أو بيانات الاستشهاد.
@@ -189,6 +191,9 @@ npx --yes markdownlint-cli2 --config /tmp/survey-studio-markdownlint.jsonc READM
 - [Quality لحدث PR، المحاولة 2، على `24dfe09...`](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46731379246)
 - [Quality لحدث الدفع، المحاولة 2، FAIL بسبب إلغاء عدّاء macOS](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46731365990)
 - [CodeQL على `24dfe09...`](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46731380089)
+- [Quality push على الـcommit النهائي `c2101e97...` — SUCCESS](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46745079384)
+- [Quality pull request على الـcommit النهائي `c2101e97...` — SUCCESS](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46745095625)
+- [CodeQL على الـcommit النهائي `c2101e97...` — SUCCESS](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46745095569)
 - [Quality لحدث PR على `8062e4e...`، مع إلغاء PyInstaller على macOS](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46740861156)
 - [Quality لحدث الدفع على `8062e4e...`، مع إلغاء فحص macOS](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46740852170)
 - [CodeQL على `8062e4e...`](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46740861277)
