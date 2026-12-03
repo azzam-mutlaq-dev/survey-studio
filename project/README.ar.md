@@ -6,7 +6,7 @@
 
 تطبيق مكتبي ثنائي اللغة بلغة Python لاستكشاف بيانات الاستبيانات من ملفات CSV، وعرض الملخصات الوصفية، وإنشاء المخططات، وتصدير التحليلات. تدعم الواجهة العربية من اليمين إلى اليسار والإنجليزية من اليسار إلى اليمين، مع مظهر فاتح وآخر داكن.
 
-> **الحالة:** مستودع الشيفرة المصدرية العام: [github.com/azzam-mutlaq-dev/survey-studio](https://github.com/azzam-mutlaq-dev/survey-studio). لا يمثل ذلك إصدارًا مستقرًا أو التزامًا بدعم أي منصة. يوثّق [docs/guides/DEVELOPMENT.md](docs/guides/DEVELOPMENT.md) التحقق المحلي على Linux؛ ولا يدّعي هذا التقرير نجاح CI المستضاف أو اختبارات القبول على macOS/Windows. طُبّق نص MIT وبيانات الاستشهاد التي قدمها المستخدم، لكن لم يُتحقق مستقلًا من الهوية أو الصلاحية لمنح الترخيص. بقيت الأصول والبيانات الأصلية مجهولة الحقوق مستبعدة. راجع [خارطة الطريق](docs/project/ROADMAP.md) و[تقرير الجودة](docs/reports/QUALITY-REPORT.md) و[إشعارات الأطراف الثالثة](docs/compliance/THIRD_PARTY_NOTICES.md).
+> **الحالة:** مستودع الشيفرة المصدرية العام: [github.com/azzam-mutlaq-dev/survey-studio](https://github.com/azzam-mutlaq-dev/survey-studio). نجح تشغيل [Quality رقم 46801136895](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136895) و[CodeQL رقم 46801136942](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136942) على `main` عند commit `b8b768cdfb7002c44ce73e1f48d5bc42348e4d25`. لا يمثل ذلك إصدارًا مستقرًا أو التزامًا بدعم أي منصة، ولا يثبت اختبار قبول تفاعليًا أصليًا على macOS/Windows. طُبّق نص MIT وبيانات الاستشهاد التي قدمها المستخدم، لكن لم يُتحقق مستقلًا من الهوية أو الصلاحية لمنح الترخيص. بقيت الأصول والبيانات الأصلية مجهولة الحقوق مستبعدة. راجع [خارطة الطريق](docs/project/ROADMAP.md) و[تقرير الجودة](docs/reports/QUALITY-REPORT.md) و[إشعارات الأطراف الثالثة](docs/compliance/THIRD_PARTY_NOTICES.md).
 
 ## المحتويات
 
@@ -45,6 +45,7 @@
 يوثّق [ملف إشعارات الأطراف الثالثة](docs/compliance/THIRD_PARTY_NOTICES.md) مصدر الشعار الجديد واستبعاد الرسومات الأصلية مجهولة الحقوق.
 
 ## المزايا
+
 - استيراد CSV مع محاولة قراءة ترميزات UTF-8 وUTF-8 مع BOM وWindows-1256 وWindows-1252.
 - استعراض أول 1,000 صف كحد أقصى، والأنواع المستنتجة للأعمدة، وعدد القيم الناقصة والفريدة، وملخصات رقمية.
 - تجميع البيانات باستخدام **Count** أو **Sum** أو **Mean**.

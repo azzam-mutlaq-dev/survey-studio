@@ -311,16 +311,31 @@ class QtDashboardTests(unittest.TestCase):
         self.assertTrue(window.chart_canvas.grab().toImage().isNull() is False)
         window.close()
 
-    def test_import_error_shows_message_and_keeps_window_alive(self):
-        window = DashboardApp()
-        with tempfile.TemporaryDirectory() as d:
-            path = Path(d) / "broken.csv"; path.write_text('a,b\n1,"unfinished\n', encoding="utf-8")
-            with patch("src.gui.QFileDialog.getOpenFileName", return_value=(str(path), "CSV files (*.csv)")), patch("src.gui.QMessageBox.critical") as dialog:
-                window.import_button.click()
-                dialog.assert_called_once()
-        self.assertIsNone(window.df)
-        self.assertTrue(window.isEnabled())
-        window.close()
+    def test_import_error_uses_localized_generic_message_without_exception_details(self):
+        messages = {
+            "en": "The selected CSV file could not be imported. Check that it is valid, then try again.",
+            "ar": "تعذّر استيراد ملف CSV المحدد. تحقق من صحة الملف ثم حاول مرة أخرى.",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "broken.csv"
+            path.write_text("not used because the loader is mocked", encoding="utf-8")
+            for language, expected in messages.items():
+                with self.subTest(language=language):
+                    window = DashboardApp()
+                    window.lang = language
+                    window.retranslate()
+                    window.df = pd.DataFrame({"Existing": [1]})
+                    with (
+                        patch("src.gui.QFileDialog.getOpenFileName", return_value=(str(path), "CSV files (*.csv)")),
+                        patch("src.gui.file_handler.load_csv", side_effect=ValueError("raw parser details and private path")),
+                        patch("src.gui.QMessageBox.critical") as dialog,
+                    ):
+                        window.import_button.click()
+                    dialog.assert_called_once_with(window, window.tr("file_error"), expected)
+                    self.assertNotIn("raw parser details", dialog.call_args.args[2])
+                    self.assertEqual(window.df.to_dict(), {"Existing": {0: 1}})
+                    self.assertTrue(window.isEnabled())
+                    window.close()
 
     def test_dashboard_controls_search_dynamic_metrics_and_collapse(self):
         window = DashboardApp()
