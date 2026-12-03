@@ -5,11 +5,10 @@
 **Audit date:** 2026-12-03
 **Starting `main` SHA:** `b8b768cdfb7002c44ce73e1f48d5bc42348e4d25`
 **Audited fix commit:** `be7f11878e826a216495174cd75605d36e5afbba`
-**Follow-up branch head before report update:** `20e774197558a7d944a626015a6b3d2f15bd7774`
-**Follow-up pull request:** [#25][5] — open; hosted checks were pending when
-the PR was opened. The report update is being committed to the same PR, so
-final check results must be read from its latest head, not inferred from this
-snapshot.
+**Source-fix PR:** [#25][5] — merged at `5263c85959f89d04be8f91080d1bfc15b84fc0c9`.
+**Final source-fix PR head:** `efd044a4482095757a76a899233379e3d645ace8`.
+**Post-merge report branch:** `docs/post-merge-release-audit`, based on the
+merge SHA; submitted as documentation-only [PR #26][8].
 **Release/tag:** None created.
 
 ## Decision
@@ -37,16 +36,16 @@ PyInstaller package, and process-survival jobs for Ubuntu, Windows, macOS
 arm64, and macOS Intel. CodeQL succeeded as well. These automated checks do
 not establish native interactive acceptance on every desktop target.
 
-The new fix commit `be7f11878e826a216495174cd75605d36e5afbba` replaces raw
-CSV parser details in the import error dialog with a generic translated
-message. Its regression test checks English and Arabic, verifies that exception
-text is not displayed, and verifies that a failed import preserves the prior
-DataFrame. It also binds the English and Arabic README CI statements to exact
-workflow runs and the tested `main` SHA `b8b768c`. Hosted checks for
-`be7f118` were not present at the initial report snapshot. PR [#25][5] is now
-open; its checks on the original PR head `20e7741` were pending when queried.
-Because this report update creates a newer head, only check results attached
-to the final pushed head count for the merge decision.
+The fix commit `be7f11878e826a216495174cd75605d36e5afbba` replaces raw CSV
+parser details in the import error dialog with a generic translated message.
+Its regression test checks English and Arabic, verifies that exception text is
+not displayed, and verifies that a failed import preserves the prior DataFrame.
+It also binds the English and Arabic README CI statements to exact workflow
+runs and the tested `main` SHA `b8b768c`. PR [#25][5] ended at head
+`efd044a4482095757a76a899233379e3d645ace8`; all 26 reported checks succeeded
+with none pending or failing before merge. It was merged on 2026-12-03 at
+`5263c85959f89d04be8f91080d1bfc15b84fc0c9`. The Quality and CodeQL push runs
+on that exact merge SHA also succeeded; details are recorded below.
 
 ## Findings register
 
@@ -153,11 +152,11 @@ Commit `be7f11878e826a216495174cd75605d36e5afbba` changes only:
 - `project/README.ar.md`
 - `project/docs/README.ar.md`
 
-This closure report is updated on the audit branch in PR [#25][5]. The final
-report-update commit, final hosted checks, merge SHA, and post-merge re-audit
-must be recorded after this update is pushed, all required checks pass, and the
-PR is merged. No source files, sample data, secrets, or historical Git objects
-were removed. No Release or tag was created.
+PR [#25][5] merged the source fix and the pre-merge report snapshot. This
+post-merge report revision records the merge SHA and re-audit evidence and is
+being submitted separately through documentation-only PR [#26][8]. No
+source files, sample data, secrets, or historical Git objects were removed.
+No Release or tag was created.
 
 ## Local tests and security results
 
@@ -235,13 +234,40 @@ Python 3.10 was not run in this audit.
   enabled. Secret-scanning validity checks and non-provider-pattern scanning
   are disabled.
 - There are no open GitHub Issues. Twelve Dependabot PRs remain as listed
-  above. PR #23 is merged. Follow-up PR [#25][5] is open; checks for its
-  original head `20e7741` were pending at the time queried. The report change
-  creates a new PR head; do not merge unless all required checks on that final
-  head succeed.
+  above. PR #23 and source-fix PR [#25][5] are merged. The post-merge main
+  SHA is `5263c85959f89d04be8f91080d1bfc15b84fc0c9`; its Quality and CodeQL
+  push runs both succeeded. The alert APIs remain inaccessible as noted below.
 - Dependabot and code-scanning alert API calls both returned HTTP 403. Do not
   infer that there are no alerts.
 - No tag or GitHub Release exists. None was created during this task.
+
+## Post-merge verification
+
+Source-fix PR [#25][5] was merged after its final head
+`efd044a4482095757a76a899233379e3d645ace8` had **26 successful checks, zero
+failures, and zero pending checks**. This included CodeQL, tests, PyInstaller
+package jobs, and fresh-runner process-survival checks for Ubuntu, Windows,
+macOS arm64, and macOS Intel. The PR is closed as merged; its head is not the
+merge commit.
+
+The resulting `main` merge commit is
+`5263c85959f89d04be8f91080d1bfc15b84fc0c9`. Both workflows triggered by the
+push to that exact SHA completed successfully:
+
+- [Quality run 47005877042][6] — success. Test/security/dependency checks,
+  PyInstaller packaging, and packaged-process survival jobs completed across
+  the configured operating systems and architectures.
+- [CodeQL run 47005876841][7] — success.
+
+The main branch protection was rechecked: strict status checks remain enabled,
+13 required contexts are configured, force pushes and branch deletion remain
+disabled, and the required approval count remains zero. There are no open
+Issues; the 12 Dependabot PRs listed above remain open. Dependabot-alert and
+code-scanning-alert API requests again returned HTTP 403
+`Resource not accessible by integration`; alert contents are still unverified.
+No tag or Release exists. Passing CI does not resolve the legal, asset-rights,
+SBOM, native interactive-acceptance, dependency-reproducibility, or signing
+gates described in this report.
 
 ## Markdown and link checks
 
@@ -274,7 +300,8 @@ pass. Local link and asset checks passed for all three README files, and
 The successful hosted evidence for starting `main` is [Quality run 46801136895][2]
 and [CodeQL run 46801136942][3]. Both are for
 `b8b768cdfb7002c44ce73e1f48d5bc42348e4d25`; they predate `be7f118` and do not
-show that the follow-up commit itself passed hosted checks.
+show that the follow-up commit itself passed hosted checks. Post-merge checks
+on `5263c85` are linked above.
 
 ## Conditions before a stable release
 
@@ -301,3 +328,6 @@ show that the follow-up commit itself passed hosted checks.
 [3]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136942 "CodeQL run for main commit b8b768c"
 [4]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/23 "Merged source-hardening pull request"
 [5]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/25 "Localized CSV import error follow-up"
+[6]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47005877042 "Quality on merge commit 5263c85"
+[7]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47005876841 "CodeQL on merge commit 5263c85"
+[8]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/26 "Post-merge report update"
