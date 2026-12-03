@@ -5,7 +5,11 @@
 **Audit date:** 2026-12-03
 **Starting `main` SHA:** `b8b768cdfb7002c44ce73e1f48d5bc42348e4d25`
 **Audited fix commit:** `be7f11878e826a216495174cd75605d36e5afbba`
-**Follow-up pull request:** Pending creation and hosted checks at this report snapshot.
+**Follow-up branch head before report update:** `20e774197558a7d944a626015a6b3d2f15bd7774`
+**Follow-up pull request:** [#25][5] — open; hosted checks were pending when
+the PR was opened. The report update is being committed to the same PR, so
+final check results must be read from its latest head, not inferred from this
+snapshot.
 **Release/tag:** None created.
 
 ## Decision
@@ -39,7 +43,10 @@ message. Its regression test checks English and Arabic, verifies that exception
 text is not displayed, and verifies that a failed import preserves the prior
 DataFrame. It also binds the English and Arabic README CI statements to exact
 workflow runs and the tested `main` SHA `b8b768c`. Hosted checks for
-`be7f118` are not present at this report snapshot.
+`be7f118` were not present at the initial report snapshot. PR [#25][5] is now
+open; its checks on the original PR head `20e7741` were pending when queried.
+Because this report update creates a newer head, only check results attached
+to the final pushed head count for the merge decision.
 
 ## Findings register
 
@@ -146,11 +153,11 @@ Commit `be7f11878e826a216495174cd75605d36e5afbba` changes only:
 - `project/README.ar.md`
 - `project/docs/README.ar.md`
 
-This closure report is the next documentation update on the audit branch.
-The final merge SHA and post-merge re-audit must be added after the PR is
-created, passes required checks, and is merged. No source files, sample data,
-secrets, or historical Git objects were removed. No Release or tag was
-created.
+This closure report is updated on the audit branch in PR [#25][5]. The final
+report-update commit, final hosted checks, merge SHA, and post-merge re-audit
+must be recorded after this update is pushed, all required checks pass, and the
+PR is merged. No source files, sample data, secrets, or historical Git objects
+were removed. No Release or tag was created.
 
 ## Local tests and security results
 
@@ -228,8 +235,10 @@ Python 3.10 was not run in this audit.
   enabled. Secret-scanning validity checks and non-provider-pattern scanning
   are disabled.
 - There are no open GitHub Issues. Twelve Dependabot PRs remain as listed
-  above. PR #23 is merged; this follow-up PR is pending creation/checks at
-  this report snapshot.
+  above. PR #23 is merged. Follow-up PR [#25][5] is open; checks for its
+  original head `20e7741` were pending at the time queried. The report change
+  creates a new PR head; do not merge unless all required checks on that final
+  head succeed.
 - Dependabot and code-scanning alert API calls both returned HTTP 403. Do not
   infer that there are no alerts.
 - No tag or GitHub Release exists. None was created during this task.
@@ -291,3 +300,4 @@ show that the follow-up commit itself passed hosted checks.
 [2]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136895 "Quality run for main commit b8b768c"
 [3]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136942 "CodeQL run for main commit b8b768c"
 [4]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/23 "Merged source-hardening pull request"
+[5]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/25 "Localized CSV import error follow-up"
