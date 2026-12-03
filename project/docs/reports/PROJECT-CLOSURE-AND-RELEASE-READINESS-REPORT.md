@@ -8,7 +8,7 @@
 **Source-fix PR:** [#25][5] — merged at `5263c85959f89d04be8f91080d1bfc15b84fc0c9`.
 **Final source-fix PR head:** `efd044a4482095757a76a899233379e3d645ace8`.
 **Post-merge report branch:** `docs/post-merge-release-audit`, based on the
-merge SHA.
+merge SHA; submitted as documentation-only [PR #26][8].
 **Release/tag:** None created.
 
 ## Decision
@@ -154,7 +154,7 @@ Commit `be7f11878e826a216495174cd75605d36e5afbba` changes only:
 
 PR [#25][5] merged the source fix and the pre-merge report snapshot. This
 post-merge report revision records the merge SHA and re-audit evidence and is
-being submitted separately through a documentation-only pull request. No
+being submitted separately through documentation-only PR [#26][8]. No
 source files, sample data, secrets, or historical Git objects were removed.
 No Release or tag was created.
 
@@ -330,3 +330,4 @@ on `5263c85` are linked above.
 [5]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/25 "Localized CSV import error follow-up"
 [6]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47005877042 "Quality on merge commit 5263c85"
 [7]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47005876841 "CodeQL on merge commit 5263c85"
+[8]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/26 "Post-merge report update"
