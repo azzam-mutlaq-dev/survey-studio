@@ -28,7 +28,7 @@
 <p align="center"><a href="../assets/readme/demo.mp4"><img src="../assets/readme/demo-thumbnail.png" alt="شاهد تسجيلًا حقيقيًا لجولة Survey Studio" width="900"></a></p>
 <p align="center"><a href="../assets/readme/demo.mp4">فتح فيديو العرض المسجّل</a> · <a href="../assets/readme/demo-preview.gif">معاينة متحركة قصيرة</a></p>
 
-> **حالة المشروع:** Survey Studio مشروع شيفرة مصدرية غير مُعلن إصدارًا مستقرًا. اجتازت وظائف GitHub Actions الحالية على commit `main` اختبارات وبناء وفحص بقاء العملية على Ubuntu وWindows وmacOS arm64 وmacOS Intel. لا تعني هذه النتائج وجود إصدار مستقر أو مُثبّت أو توقيع وتوثيق Apple أو قبول تفاعلي كامل لكل إعداد مكتبي.
+> **حالة المشروع:** Survey Studio مشروع شيفرة مصدرية غير مُعلن إصدارًا مستقرًا. نجح تشغيل Quality ([46801136895](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136895)) وتشغيل CodeQL ([46801136942](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136942)) على `main` عند commit `b8b768cdfb7002c44ce73e1f48d5bc42348e4d25`. شملت مصفوفة Quality اختبارات وبناء وفحص بقاء العملية على Ubuntu وWindows وmacOS arm64 وmacOS Intel. لا تثبت هذه النتائج إصدارًا مستقرًا أو مُثبّتًا أو توقيعًا وتوثيقًا من Apple أو قبولًا تفاعليًا كاملًا لكل إعداد مكتبي.
 
 ## نظرة عامة
 

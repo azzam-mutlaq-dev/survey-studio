@@ -303,8 +303,8 @@ class DashboardApp(QMainWindow):
                 if previous[1] not in types:
                     self.y_combo.setCurrentIndex(self.y_combo.findData(y_default))
             self.update_metrics(); self._update_page_table(); self.refresh_chart(); self.show_page("dashboard")
-        except Exception as exc:
-            QMessageBox.critical(self, self.tr("file_error"), str(exc))
+        except Exception:
+            QMessageBox.critical(self, self.tr("file_error"), self.tr("file_error_detail"))
 
     def update_metrics(self):
         keys = ("responses", "columns", "missing", "unique", "mean", "range")
