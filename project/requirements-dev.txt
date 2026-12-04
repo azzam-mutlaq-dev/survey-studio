@@ -4,6 +4,6 @@ pip-audit>=2.7,<3
 coverage>=7.6,<8
 pypdf>=6,<7
 pytest>=8,<10
-bandit>=1.8,<2
+bandit>=1.9.4,<2
 detect-secrets>=1.5,<2
 cffconvert>=2,<3
