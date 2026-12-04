@@ -28,7 +28,7 @@
 <p align="center"><a href="../assets/readme/demo.mp4"><img src="../assets/readme/demo-thumbnail.png" alt="شاهد تسجيلًا حقيقيًا لجولة Survey Studio" width="900"></a></p>
 <p align="center"><a href="../assets/readme/demo.mp4">فتح فيديو العرض المسجّل</a> · <a href="../assets/readme/demo-preview.gif">معاينة متحركة قصيرة</a></p>
 
-> **حالة المشروع:** Survey Studio مشروع شيفرة مصدرية غير مُعلن إصدارًا مستقرًا. نجح تشغيل Quality ([46801136895](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136895)) وتشغيل CodeQL ([46801136942](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136942)) على `main` عند commit `b8b768cdfb7002c44ce73e1f48d5bc42348e4d25`. شملت مصفوفة Quality اختبارات وبناء وفحص بقاء العملية على Ubuntu وWindows وmacOS arm64 وmacOS Intel. لا تثبت هذه النتائج إصدارًا مستقرًا أو مُثبّتًا أو توقيعًا وتوثيقًا من Apple أو قبولًا تفاعليًا كاملًا لكل إعداد مكتبي.
+> **حالة المشروع:** Survey Studio مشروع شيفرة مصدرية غير مُعلن إصدارًا مستقرًا. عند إعادة التحقق المباشرة في 4 ديسمبر 2026، كان `main` عند commit `40aa4ca04e2bd4380b637267360ca4dd165b2c6a`، ونجح أحدث تشغيل Quality ([47008657266](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47008657266)) وأحدث تشغيل CodeQL ([47008657293](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47008657293)) على هذا SHA نفسه. أما Quality ([46801136895](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136895)) وCodeQL ([46801136942](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136942)) عند commit `b8b768cdfb7002c44ce73e1f48d5bc42348e4d25` فهما سجل تاريخي أقدم. شملت مصفوفة Quality اختبارات وبناء وفحص بقاء العملية على Ubuntu وWindows وmacOS arm64 وmacOS Intel. لا تثبت هذه النتائج إصدارًا مستقرًا أو مُثبّتًا أو توقيعًا وتوثيقًا من Apple أو قبولًا تفاعليًا كاملًا لكل إعداد مكتبي.
 
 ## نظرة عامة
 
@@ -151,7 +151,8 @@ Survey Studio تطبيق مكتبي بلغة Python لفتح إجابات الا
 
 ## التقنيات
 
-- Python 3.10 أو أحدث
+- Python 3.10 أو أحدث هو الحد الأدنى المعلن للتوافق. تستخدم مصفوفة CI
+  الحالية Python 3.12؛ ولا تختبر Python 3.10.
 - PySide6 / Qt للواجهة المكتبية وكتابة PDF
 - pandas وNumPy للبيانات والجداول والملخصات
 - Matplotlib للمخططات
@@ -289,7 +290,7 @@ cffconvert --validate
 Remove-Item Env:QT_QPA_PLATFORM
 ```
 
-ينفذ GitHub Actions الاختبارات وبناء PyInstaller وفحص بقاء التطبيق 10 ثوانٍ بعد فك الحزمة على Ubuntu وWindows وmacOS arm64 وmacOS Intel باستخدام Python 3.12. هذا الفحص تحقق بدء أولي، وليس اختبار قبول تفاعليًا. لم تُنفذ يدويًا أوامر التثبيت الواردة في README على macOS أو Windows.
+عند بدء تدقيق اتساق ما بعد الدمج، كان `main` عند commit `40aa4ca04e2bd4380b637267360ca4dd165b2c6a`، ونجح أحدث تشغيل [Quality رقم 47008657266](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47008657266) وأحدث تشغيل [CodeQL رقم 47008657293](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47008657293) عليه. ينفذ GitHub Actions الاختبارات وبناء PyInstaller وفحص بقاء التطبيق 10 ثوانٍ بعد فك الحزمة على Ubuntu وWindows وmacOS arm64 وmacOS Intel باستخدام Python 3.12. هذا دليل آلي على الرأس المحدد، وليس اختبار قبول تفاعليًا أصليًا كاملًا. لم تُنفذ يدويًا أوامر التثبيت الواردة في README على macOS أو Windows.
 
 ## مثال لسير عمل
 

@@ -2,13 +2,18 @@
 
 **Project:** Survey Studio  
 **Repository:** [azzam-mutlaq-dev/survey-studio][1]
-**Audit date:** 2026-12-03
-**Starting `main` SHA:** `b8b768cdfb7002c44ce73e1f48d5bc42348e4d25`
-**Audited fix commit:** `be7f11878e826a216495174cd75605d36e5afbba`
-**Source-fix PR:** [#25][5] — merged at `5263c85959f89d04be8f91080d1bfc15b84fc0c9`.
-**Final source-fix PR head:** `efd044a4482095757a76a899233379e3d645ace8`.
-**Post-merge report branch:** `docs/post-merge-release-audit`, based on the
-merge SHA; submitted as documentation-only [PR #26][8].
+**Audit date:** 2026-12-04
+**Starting `main` SHA for the source-fix audit:**
+`b8b768cdfb7002c44ce73e1f48d5bc42348e4d25`.
+**Source-fix commit:** `be7f11878e826a216495174cd75605d36e5afbba`.
+**PR #25 merge commit:** `5263c85959f89d04be8f91080d1bfc15b84fc0c9` (merged).
+**PR #26 report head / merge commit:**
+`d4b3807dcb6f84bfdbb6574c4d8cd18a1257f958` /
+`40aa4ca04e2bd4380b637267360ca4dd165b2c6a` (merged).
+**Current `main` at the live GitHub recheck on 2026-12-04:**
+`40aa4ca04e2bd4380b637267360ca4dd165b2c6a` (unchanged since the PR #26 merge).
+**Latest successful checks on that `main` SHA:** [Quality run 47008657266][9]
+and [CodeQL run 47008657293][10].
 **Release/tag:** None created.
 
 ## Decision
@@ -22,30 +27,35 @@ material release gates.
 
 ## Starting state and audit scope
 
-Work began from a clean worktree at current `origin/main` SHA
+The source-fix audit began from a clean worktree at `origin/main` SHA
 `b8b768cdfb7002c44ce73e1f48d5bc42348e4d25`, not the older `faddaea` revision
-mentioned in previous reports. `b8b768c` already contains the fixes merged by
+mentioned in previous reports. This is the historical starting commit, not
+today's `main`. `b8b768c` already contained the fixes merged by
 PR [#23][4] for CSV validation, chart handling, accessibility, and legal files
 in QA archives. Its Quality [2] and CodeQL [3] workflows succeeded. Older CI
 results for `faddaea` and the previous local audit worktree are historical;
 they are not used as current evidence.
 
-The repository was public. At inspection, there were no open Issues, no tags,
-and no GitHub Releases. The latest `main` Quality run completed tests,
-PyInstaller package, and process-survival jobs for Ubuntu, Windows, macOS
-arm64, and macOS Intel. CodeQL succeeded as well. These automated checks do
-not establish native interactive acceptance on every desktop target.
+The repository is public. At the live GitHub recheck on
+2026-12-04, there were no open Issues, no tags, and no GitHub Releases. At that
+point `main` was `40aa4ca04e2bd4380b637267360ca4dd165b2c6a`; Quality [9] and
+CodeQL [10] both completed successfully on that exact SHA. Quality exercised
+automated tests, PyInstaller packaging, and process-survival jobs on Ubuntu,
+Windows, macOS arm64, and macOS Intel. These checks do not establish native
+interactive acceptance on every desktop target.
 
 The fix commit `be7f11878e826a216495174cd75605d36e5afbba` replaces raw CSV
 parser details in the import error dialog with a generic translated message.
 Its regression test checks English and Arabic, verifies that exception text is
 not displayed, and verifies that a failed import preserves the prior DataFrame.
-It also binds the English and Arabic README CI statements to exact workflow
-runs and the tested `main` SHA `b8b768c`. PR [#25][5] ended at head
-`efd044a4482095757a76a899233379e3d645ace8`; all 26 reported checks succeeded
-with none pending or failing before merge. It was merged on 2026-12-03 at
-`5263c85959f89d04be8f91080d1bfc15b84fc0c9`. The Quality and CodeQL push runs
-on that exact merge SHA also succeeded; details are recorded below.
+It also bound the English and Arabic README CI statements to exact workflow
+runs and the then-tested `main` SHA `b8b768c`; those are historical results.
+PR [#25][5] ended at head `efd044a4482095757a76a899233379e3d645ace8` and
+merged at `5263c85959f89d04be8f91080d1bfc15b84fc0c9`. PR #26 later merged the
+post-merge report at `40aa4ca04e2bd4380b637267360ca4dd165b2c6a`, which is the
+current `main` SHA recorded at the start of this consistency audit. The latest
+successful checks on that SHA are linked above; `5263c85…` is the PR #25 merge
+commit, not the current `main` head.
 
 ## Findings register
 
@@ -77,7 +87,7 @@ on that exact merge SHA also succeeded; details are recorded below.
   project and third-party notices. The archive helper now fails closed if
   required files are missing. A new local archive was inspected in this audit.
 
-### Fixed in the current follow-up commit
+### Fixed in source-fix commit merged by PR #25
 
 - **UI-003 — Medium — raw CSV error disclosure.** Reproduce by making
   `file_handler.load_csv` raise an exception containing parser details and a
@@ -89,7 +99,8 @@ on that exact merge SHA also succeeded; details are recorded below.
 - **DOC-004 — Medium — stale or unlinked CI statements.** README statements
   were vague or contradictory. The root English README and both Arabic
   variants now link Quality and CodeQL runs and identify the exact tested
-  `main` SHA. Local link validation passed for all three README files.
+  `main` SHA tested at that time. Local link validation passed for all three
+  README files in that earlier audit; these results are historical.
 
 ### Open release and governance findings
 
@@ -129,17 +140,125 @@ on that exact merge SHA also succeeded; details are recorded below.
   and code-scanning alert API calls returned `403 Resource not accessible by
   integration`. Alert contents remain unverified. The 403 is not evidence of
   an empty alert set.
-- **GH-001 — Medium — open Dependabot PRs.** Twelve remain open: #1, #2, #3,
-  #6, #9, #15, #16, #17, #18, #19, #20, and #21. Six have failed checks
-  (#1, #2, #3, #6, #9, #17); six currently show successful checks (#15, #16,
-  #18, #19, #20, #21). None was merged by this audit. Failed PRs need
-  diagnosis; passing PRs still need compatibility review.
-- **QA-001 — Low — deprecation warnings.** Full GUI tests emit 88 unsuppressed
-  Qt/Matplotlib `AA_UseHighDpiPixmaps` deprecation warnings. They are recorded,
-  not hidden.
+- **GH-001 — Medium — open Dependabot PRs.** At the live GitHub recheck on
+  2026-12-04, twelve remained open: #1, #2, #3, #6, #9, #15, #16, #17, #18,
+  #19, #20, and #21. The latest check rollups on PR heads showed failures for
+  #1, #2, #3, #6, #9, and #17; #15, #16, #18, #19, #20, and #21 showed
+  successful checks. The PR branches have not been refreshed against the
+  recorded current `main` snapshot. No Dependabot PR was merged or closed in
+  this audit. Failed checks and the compatibility review are itemized below;
+  successful old-head checks are not treated as proof of current-main readiness.
 - **DOC-001 — Low — historical reports.** Older reports retain historical
   counts and commit references. They are not current test evidence and must
   remain clearly marked historical when edited.
+- **QA-001 — Low — deprecation warnings.** Full GUI tests emit 88 unsuppressed
+  Qt/Matplotlib `AA_UseHighDpiPixmaps` deprecation warnings. They are recorded,
+  not hidden.
+
+### Dependabot PR review on 2026-12-04
+
+All twelve Dependabot PRs were still open. Each head was one commit ahead of its
+recorded base and behind the live `main`: #1, #2, #3, #6, and #9 were 41 commits
+behind; #15–#21 were 20 commits behind. Checks below ran on those stale heads,
+not on current `main`. Five PRs (#1, #2, #3, #6, #9) change root-level
+`requirements*.txt` files, whereas the active manifests now live under
+`project/`; these updates do not change the active dependency set. No old
+Dependabot PR was merged or closed.
+
+- [PR #1](https://github.com/azzam-mutlaq-dev/survey-studio/pull/1) changes root
+  `requirements-dev.txt` to Ruff `>=0.17.6,<1`. Ruff lint passed; the check
+  rollup had 3 failures and 23 successes. Windows PDF tests showed assertions
+  and repeated `PermissionError [WinError 32]` when a temporary PDF was in
+  use; macOS Intel had a dashboard assertion (`0.0` not greater than `0`). The
+  logs do not establish a Ruff root cause. It remains open because the
+  manifest is obsolete and its test failures need fresh-head
+  reproduction/diagnosis.
+- [PR #2](https://github.com/azzam-mutlaq-dev/survey-studio/pull/2) changes root
+  `requirements.txt` to Matplotlib `>=3.11.2,<4`. That file is no longer
+  active, and Matplotlib 3.11.2 requires Python >=3.11, conflicting with the
+  published Python 3.10 floor. Its latest Windows, macOS-latest, and macOS
+  Intel test jobs failed (5 failing checks, 21 successful); the available logs
+  returned HTTP 403, so exact failure causes remain unknown. It remains open
+  pending compatibility correction and fresh test evidence.
+- [PR #3](https://github.com/azzam-mutlaq-dev/survey-studio/pull/3) changes root
+  `requirements.txt` to PySide6 `>=6.12.0,<7`; the active
+  `project/requirements.txt` still declares `>=6.7,<7`. Two Windows test
+  checks failed and 24 checks succeeded, but logs returned HTTP 403. PySide6
+  package metadata supports Python >=3.10 and published CI-platform wheels;
+  however, this PR is not targeting the active manifest and its Windows
+  failures are unresolved.
+- [PR #6](https://github.com/azzam-mutlaq-dev/survey-studio/pull/6) changes root
+  `requirements-dev.txt` to Coverage `>=7.17.5,<8`, also inactive. Coverage
+  installation and reporting succeeded; the 4 failed checks (22 successful)
+  include Windows PDF text/content assertions and repeated temporary-file
+  `WinError 32`, plus a macOS Intel dashboard assertion (`0.0` not greater
+  than `0`). There is no evidence that Coverage caused these failures. Its old
+  base is 41 commits behind, so it remains open for proper rebase/retest and
+  diagnosis.
+- [PR #9](https://github.com/azzam-mutlaq-dev/survey-studio/pull/9) changes root
+  `requirements-dev.txt` to pypdf `>=7.1.1,<8`, inactive after the manifest
+  move. The existing tests use `PdfReader`, and no direct incompatibility was
+  established. Two Windows test checks failed and 24 succeeded; logs returned
+  HTTP 403, preventing diagnosis. It remains open pending a fresh-head test
+  and active-manifest review.
+- [PR #15](https://github.com/azzam-mutlaq-dev/survey-studio/pull/15) updates
+  the CodeQL analyze action pin to `915412ff23e8b7659517e607487dbeae018f2934`;
+  only `.github/workflows/codeql.yml` is changed. All 26 reported checks
+  succeeded on the stale head. It is left open because its checks do not
+  attest to the current base; the reviewed pin is included in fresh-main PR
+  #27.
+- [PR #16](https://github.com/azzam-mutlaq-dev/survey-studio/pull/16) updates
+  the CodeQL init action pin to the same reviewed SHA in
+  `.github/workflows/codeql.yml`. All 26 reported checks succeeded on its
+  stale head. It remains open for the same stale-base reason; the pin is
+  included in PR #27.
+- [PR #17](https://github.com/azzam-mutlaq-dev/survey-studio/pull/17) raises
+  NumPy in active `project/requirements.txt` to `>=2.5.5,<3`. One Ubuntu test
+  check failed at `pip-audit -r requirements.txt` with exit 1; 25 other checks
+  succeeded, and later test steps were skipped. The logs returned HTTP 403, so
+  the exact audit finding is unknown and must not be attributed to NumPy
+  without evidence. It remains open pending the finding and a fresh audit.
+- [PR #18](https://github.com/azzam-mutlaq-dev/survey-studio/pull/18) raises
+  Ruff in active `project/requirements-dev.txt` to `>=0.17.6,<1`. Lint and all
+  26 reported checks succeeded on its stale head. It remains open rather than
+  merging stale history; the update is included in fresh-main PR #27.
+- [PR #19](https://github.com/azzam-mutlaq-dev/survey-studio/pull/19) raises
+  pandas in active `project/requirements.txt` to `>=3.1.1,<4`. Its 26 reported
+  checks succeeded, but pandas 3 requires Python >=3.11, conflicting with the
+  advertised Python >=3.10 support. It remains open until the supported Python
+  floor or compatible pandas range is resolved and tested.
+- [PR #20](https://github.com/azzam-mutlaq-dev/survey-studio/pull/20) raises
+  Bandit in active `project/requirements-dev.txt` to `>=1.9.4,<2`; its
+  metadata supports Python >=3.10. All 26 reported checks succeeded on the
+  stale head. It remains open for the stale-base reason; the update is
+  included in fresh-main PR #27.
+- [PR #21](https://github.com/azzam-mutlaq-dev/survey-studio/pull/21) raises
+  pip-audit in active `project/requirements-dev.txt` to `>=2.10.1,<3`; its
+  metadata supports Python >=3.10. All 26 workflow checks succeeded on its
+  stale head, although the legacy status endpoint separately showed `pending`
+  with zero status contexts. It remains open for current-base verification;
+  the update is included in PR #27.
+
+PR #27 ([fresh-main dependency
+refresh](https://github.com/azzam-mutlaq-dev/survey-studio/pull/27)) was opened
+from `main` SHA `40aa4ca04e2bd4380b637267360ca4dd165b2c6a` with only the five
+reviewed updates above (#15, #16, #18, #20, #21). No functional application code
+changed. Its head is `566ce049bf00c6cf80b0c5917a8f12647119d100`; the required
+checks were rechecked on that exact SHA on 2026-12-04. All 13 distinct required
+contexts have at least one successful result; the pull-request-triggered
+`Tests (macos-latest)` passed. GitHub also shows one duplicate push-triggered
+`Tests (macos-latest)` run queued after the earlier duplicate was cancelled.
+The latest required-check rollup therefore showed 24 successful entries, zero
+failures, and one queued entry; GitHub reported the PR as `BLOCKED`. The queued
+job is a retry, not a skipped or bypassed check. Quality push [run
+47385383120](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47385383120),
+Quality pull request [run
+47385392296](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47385392296),
+and CodeQL pull request [run
+47385392504](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47385392504)
+are associated with this head. Do not merge PR #27 until the queued check
+completes and the live required-check state is unblocked. This PR is not merged
+by this audit.
 
 ## Files and commits
 
@@ -152,13 +271,14 @@ Commit `be7f11878e826a216495174cd75605d36e5afbba` changes only:
 - `project/README.ar.md`
 - `project/docs/README.ar.md`
 
-PR [#25][5] merged the source fix and the pre-merge report snapshot. This
-post-merge report revision records the merge SHA and re-audit evidence and is
-being submitted separately through documentation-only PR [#26][8]. No
-source files, sample data, secrets, or historical Git objects were removed.
+PR [#25][5] merged the source fix and the pre-merge report snapshot. The
+documentation-only PR [#26][8] subsequently merged the post-merge report; its
+merge commit is `40aa4ca04e2bd4380b637267360ca4dd165b2c6a`. The present
+consistency audit is a separate documentation change based on that main SHA.
+No source files, sample data, secrets, or historical Git objects were removed.
 No Release or tag was created.
 
-## Local tests and security results
+## Historical local tests and security results
 
 From `project/`, the full command
 
@@ -174,7 +294,9 @@ seconds. Branch coverage was **90%** (1,437 statements and 356 branches).
 No tests or warnings were suppressed. The warning class and uncovered lines
 remain visible in the coverage output.
 
-The following checks passed on the follow-up worktree:
+The following checks passed on the earlier source-fix follow-up worktree; they
+are historical evidence and are not represented as checks on the current main
+SHA:
 
 ```bash
 cd project && ruff check --select E4,E9,F .
@@ -215,12 +337,13 @@ build emitted unsuppressed warnings that Windows libraries `user32`, `msvcrt`,
 was removed after inspection. It is not a signed or distribution-cleared
 binary.
 
-The hosted Quality run for `b8b768c` completed test, PyInstaller package, and
-process-survival jobs on Ubuntu, Windows, macOS arm64, and macOS Intel. This
-workstation is Ubuntu x86_64 only. Native interactive acceptance and clean
-installation were not performed on Windows or macOS. Python 3.10 is the
-published compatibility floor; the hosted matrix exercises Python 3.12, and
-Python 3.10 was not run in this audit.
+The hosted Quality run for starting commit `b8b768c` completed test,
+PyInstaller package, and process-survival jobs on Ubuntu, Windows, macOS arm64,
+and macOS Intel. This is historical CI evidence, superseded for current-main
+status by runs [9] and [10]. This workstation is Ubuntu x86_64 only. Native
+interactive acceptance and clean installation were not performed on Windows
+or macOS. Python 3.10 is the published compatibility floor; the hosted matrix
+exercises Python 3.12, and Python 3.10 was not run in this audit.
 
 ## GitHub state
 
@@ -233,24 +356,25 @@ Python 3.10 was not run in this audit.
 - Dependabot security updates, secret scanning, and push protection are
   enabled. Secret-scanning validity checks and non-provider-pattern scanning
   are disabled.
-- There are no open GitHub Issues. Twelve Dependabot PRs remain as listed
-  above. PR #23 and source-fix PR [#25][5] are merged. The post-merge main
-  SHA is `5263c85959f89d04be8f91080d1bfc15b84fc0c9`; its Quality and CodeQL
-  push runs both succeeded. The alert APIs remain inaccessible as noted below.
+- There were no open GitHub Issues at the recheck. PR #23, source-fix PR
+  [#25][5], and report PR [#26][8] are merged. `5263c85…` is the PR #25 merge
+  SHA; PR #26 advanced `main` to `40aa4ca04e2bd4380b637267360ca4dd165b2c6a`.
+  At that current-main snapshot, Quality [9] and CodeQL [10] both succeeded.
+  The alert APIs remain inaccessible as noted below.
 - Dependabot and code-scanning alert API calls both returned HTTP 403. Do not
   infer that there are no alerts.
 - No tag or GitHub Release exists. None was created during this task.
 
-## Post-merge verification
+## Post-merge verification snapshots
 
 Source-fix PR [#25][5] was merged after its final head
-`efd044a4482095757a76a899233379e3d645ace8` had **26 successful checks, zero
-failures, and zero pending checks**. This included CodeQL, tests, PyInstaller
-package jobs, and fresh-runner process-survival checks for Ubuntu, Windows,
-macOS arm64, and macOS Intel. The PR is closed as merged; its head is not the
-merge commit.
+`efd044a4482095757a76a899233379e3d645ace8` completed 26 successful checks.
+This historical pre-merge result included CodeQL, tests, PyInstaller package
+jobs, and fresh-runner process-survival checks for Ubuntu, Windows, macOS
+arm64, and macOS Intel. The PR is closed as merged; its head is not its merge
+commit.
 
-The resulting `main` merge commit is
+PR #25's merge commit was
 `5263c85959f89d04be8f91080d1bfc15b84fc0c9`. Both workflows triggered by the
 push to that exact SHA completed successfully:
 
@@ -259,10 +383,19 @@ push to that exact SHA completed successfully:
   the configured operating systems and architectures.
 - [CodeQL run 47005876841][7] — success.
 
-The main branch protection was rechecked: strict status checks remain enabled,
+PR #26 merged the report update at
+`40aa4ca04e2bd4380b637267360ca4dd165b2c6a`, advancing `main` beyond the PR #25
+merge SHA. At the live GitHub recheck on 2026-12-04, that remained the current
+`main` HEAD. The latest completed successful checks retrieved for that exact
+SHA were:
+
+- [Quality run 47008657266][9] — success.
+- [CodeQL run 47008657293][10] — success.
+
+At the audit recheck, main branch protection had strict status checks enabled,
 13 required contexts are configured, force pushes and branch deletion remain
-disabled, and the required approval count remains zero. There are no open
-Issues; the 12 Dependabot PRs listed above remain open. Dependabot-alert and
+disabled, and the required approval count was zero. There were no open
+Issues; the 12 Dependabot PRs are listed above. Dependabot-alert and
 code-scanning-alert API requests again returned HTTP 403
 `Resource not accessible by integration`; alert contents are still unverified.
 No tag or Release exists. Passing CI does not resolve the legal, asset-rights,
@@ -271,16 +404,16 @@ gates described in this report.
 
 ## Markdown and link checks
 
-Default `markdownlint-cli2` reported 306 findings across the three baseline
-README files and 304 across the updated files. The current counts are MD013:
-164, MD033: 135, MD041: 2, and MD036: 3; all are pre-existing long-line,
-intentional-HTML, missing-heading, or emphasis-style findings. The baseline
-also had one MD022 and one MD032 finding; the updated files fix both. No new
-default README lint finding appeared. The report itself also passes default
-lint after its single long line was wrapped. With existing rules MD013, MD033,
-MD041, MD036, MD022, MD034, and MD060 disabled, all four updated documents
-pass. Local link and asset checks passed for all three README files, and
-`git diff --check` passed.
+Default `markdownlint-cli2` reports 304 existing findings across the three
+README files: MD013=164, MD033=135, MD041=2, and MD036=3. These are baseline
+style issues (long lines, intentional HTML, missing first-level headings, and
+emphasis used as headings); the audit added no new finding under the default
+rules. The closure report passes default lint. With the repository’s existing
+violations exempted using `/tmp/audit.markdownlint-cli2.jsonc` (MD013, MD033,
+MD041, MD036, MD022, MD034, and MD060 disabled), the three READMEs and this
+report pass with zero findings. Local link/image validation covered 180 file
+and directory references; 24 internal Markdown anchors were also checked. No
+target or anchor was missing. `git diff --check` passed.
 
 ## Evidence fingerprints and hosted runs
 
@@ -297,7 +430,8 @@ pass. Local link and asset checks passed for all three README files, and
 - PyInstaller build log SHA-256:
   `2f953247b16f679a40b793a94b72eb4ee9b9cec6fb66ccd465564ce1f978bbf6`.
 
-The successful hosted evidence for starting `main` is [Quality run 46801136895][2]
+The successful hosted evidence for starting `main` is [Quality run
+46801136895][2]
 and [CodeQL run 46801136942][3]. Both are for
 `b8b768cdfb7002c44ce73e1f48d5bc42348e4d25`; they predate `be7f118` and do not
 show that the follow-up commit itself passed hosted checks. Post-merge checks
@@ -316,18 +450,33 @@ on `5263c85` are linked above.
    invalid input, and recovery.
 5. Configure macOS signing/notarization before distributing a macOS binary.
 6. Add reproducible dependency constraints and audit that exact resolution.
-7. Diagnose the six failing Dependabot PRs and review all twelve before any
-   merge; obtain authorized visibility into Dependabot and code-scanning alerts.
+7. Keep the twelve old Dependabot PRs open until their individual compatibility
+   and stale-head risks are resolved and checks are refreshed; see the per-PR
+   register below. The safe subset is in PR #27 and must pass the required
+   checks on its new head. Obtain authorized visibility into Dependabot and
+   code-scanning alerts.
 8. Consider moving large-file work off the GUI thread with progress and
    cancellation while preserving existing data on failure.
 
 ## References
 
-[1]: https://github.com/azzam-mutlaq-dev/survey-studio "Survey Studio repository"
-[2]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136895 "Quality run for main commit b8b768c"
-[3]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136942 "CodeQL run for main commit b8b768c"
-[4]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/23 "Merged source-hardening pull request"
-[5]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/25 "Localized CSV import error follow-up"
-[6]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47005877042 "Quality on merge commit 5263c85"
-[7]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47005876841 "CodeQL on merge commit 5263c85"
-[8]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/26 "Post-merge report update"
+[1]: https://github.com/azzam-mutlaq-dev/survey-studio "Survey Studio
+repository"
+[2]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136895
+"Quality run for main commit b8b768c"
+[3]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136942
+"CodeQL run for main commit b8b768c"
+[4]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/23 "Merged
+source-hardening pull request"
+[5]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/25 "Localized CSV
+import error follow-up"
+[6]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47005877042
+"Quality on merge commit 5263c85"
+[7]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47005876841
+"CodeQL on merge commit 5263c85"
+[8]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/26 "Post-merge
+report update"
+[9]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47008657266
+"Quality on main commit 40aa4ca"
+[10]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47008657293
+"CodeQL on main commit 40aa4ca"

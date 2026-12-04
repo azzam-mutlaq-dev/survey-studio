@@ -28,7 +28,7 @@
 <p align="center"><a href="project/assets/readme/demo.mp4"><img src="project/assets/readme/demo-thumbnail.png" alt="Watch the real Survey Studio walkthrough" width="900"></a></p>
 <p align="center"><a href="project/assets/readme/demo.mp4">Open the recorded product demo</a> · <a href="project/assets/readme/demo-preview.gif">View the short animated preview</a></p>
 
-> **Project status:** Survey Studio is an unreleased source project. GitHub Actions Quality ([run 46801136895](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136895)) and CodeQL ([run 46801136942](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136942)) succeeded for `main` commit `b8b768cdfb7002c44ce73e1f48d5bc42348e4d25`. The hosted Quality matrix includes Linux, Windows, macOS arm64, and macOS Intel test, package, and process-survival jobs. This automated evidence is not a stable release, installer, signing/notarization, or full interactive acceptance on every desktop configuration.
+> **Project status:** Survey Studio is an unreleased source project. At the live GitHub recheck on 2026-12-04, `main` remained at `40aa4ca04e2bd4380b637267360ca4dd165b2c6a`; the latest successful Quality ([run 47008657266](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47008657266)) and CodeQL ([run 47008657293](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47008657293)) runs are both for that exact SHA. Quality includes automated tests, PyInstaller packaging, and process-survival checks on Ubuntu, Windows, macOS arm64, and macOS Intel. These checks do not establish native interactive acceptance on every desktop configuration and do not make this a stable release, installer, or signed/notarized distribution.
 
 ## Project overview
 
