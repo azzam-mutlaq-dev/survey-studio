@@ -245,20 +245,20 @@ from `main` SHA `40aa4ca04e2bd4380b637267360ca4dd165b2c6a` with only the five
 reviewed updates above (#15, #16, #18, #20, #21). No functional application code
 changed. Its head is `566ce049bf00c6cf80b0c5917a8f12647119d100`; the required
 checks were rechecked on that exact SHA on 2026-12-04. All 13 distinct required
-contexts have at least one successful result; the pull-request-triggered
-`Tests (macos-latest)` passed. GitHub also shows one duplicate push-triggered
-`Tests (macos-latest)` run queued after the earlier duplicate was cancelled.
-The latest required-check rollup therefore showed 24 successful entries, zero
-failures, and one queued entry; GitHub reported the PR as `BLOCKED`. The queued
-job is a retry, not a skipped or bypassed check. Quality push [run
+contexts passed. A duplicate push-triggered `Tests (macos-latest)` job was
+initially queued after an earlier duplicate was cancelled; the retry completed
+successfully as job [145237448441][11].
+The final required-check rollup showed 25 successful entries, zero failures,
+zero cancellations, and zero pending entries; GitHub reported the PR as
+`CLEAN`. The cancelled attempt is historical and was rerun rather than
+bypassed. Quality push [run
 47385383120](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47385383120),
 Quality pull request [run
 47385392296](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47385392296),
 and CodeQL pull request [run
 47385392504](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47385392504)
-are associated with this head. Do not merge PR #27 until the queued check
-completes and the live required-check state is unblocked. This PR is not merged
-by this audit.
+are associated with this head. PR #27 remains open and is not merged by this
+audit.
 
 ## Files and commits
 
@@ -480,3 +480,5 @@ report update"
 "Quality on main commit 40aa4ca"
 [10]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47008657293
 "CodeQL on main commit 40aa4ca"
+[11]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47385383120/job/145237448441
+"Successful retry of the duplicate macOS-latest test on PR #27"
