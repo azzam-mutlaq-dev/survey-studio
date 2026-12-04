@@ -6,7 +6,7 @@
 
 تطبيق مكتبي ثنائي اللغة بلغة Python لاستكشاف بيانات الاستبيانات من ملفات CSV، وعرض الملخصات الوصفية، وإنشاء المخططات، وتصدير التحليلات. تدعم الواجهة العربية من اليمين إلى اليسار والإنجليزية من اليسار إلى اليمين، مع مظهر فاتح وآخر داكن.
 
-> **الحالة:** مستودع الشيفرة المصدرية العام: [github.com/azzam-mutlaq-dev/survey-studio](https://github.com/azzam-mutlaq-dev/survey-studio). نجح تشغيل [Quality رقم 46801136895](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136895) و[CodeQL رقم 46801136942](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/46801136942) على `main` عند commit `b8b768cdfb7002c44ce73e1f48d5bc42348e4d25`. لا يمثل ذلك إصدارًا مستقرًا أو التزامًا بدعم أي منصة، ولا يثبت اختبار قبول تفاعليًا أصليًا على macOS/Windows. طُبّق نص MIT وبيانات الاستشهاد التي قدمها المستخدم، لكن لم يُتحقق مستقلًا من الهوية أو الصلاحية لمنح الترخيص. بقيت الأصول والبيانات الأصلية مجهولة الحقوق مستبعدة. راجع [خارطة الطريق](docs/project/ROADMAP.md) و[تقرير الجودة](docs/reports/QUALITY-REPORT.md) و[إشعارات الأطراف الثالثة](docs/compliance/THIRD_PARTY_NOTICES.md).
+> **الحالة:** مستودع الشيفرة المصدرية العام: [github.com/azzam-mutlaq-dev/survey-studio](https://github.com/azzam-mutlaq-dev/survey-studio). عند إعادة التحقق المباشرة من GitHub في 4 ديسمبر 2026، بقي `main` عند commit `40aa4ca04e2bd4380b637267360ca4dd165b2c6a`؛ وأحدث تشغيلين ناجحين مرتبطين بهذا SHA هما [Quality رقم 47008657266](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47008657266) و[CodeQL رقم 47008657293](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47008657293). يتضمن Quality اختبارات آلية وبناء PyInstaller وفحوص بقاء العملية على Ubuntu وWindows وmacOS arm64 وmacOS Intel؛ ولا يثبت قبولًا تفاعليًا أصليًا كاملًا على كل منصة. المشروع ليس إصدارًا مستقرًا أو التزامًا بدعم منصة. طُبّق نص MIT وبيانات الاستشهاد التي قدمها المستخدم، لكن لم يُتحقق مستقلًا من الهوية أو الصلاحية لمنح الترخيص. بقيت الأصول والبيانات الأصلية مجهولة الحقوق مستبعدة. راجع [خارطة الطريق](docs/project/ROADMAP.md) و[تقرير الجودة](docs/reports/QUALITY-REPORT.md) و[إشعارات الأطراف الثالثة](docs/compliance/THIRD_PARTY_NOTICES.md).
 
 ## المحتويات
 
@@ -58,7 +58,7 @@
 ## المتطلبات
 
 - Python 3.10 أو أحدث.
-- بيئة مكتبية تدعم Qt/PySide6. لم يحدد المشروع مصفوفة أنظمة تشغيل مختبرة؛ راجع [حالة الاختبار](#الاختبارات-والتطوير).
+- بيئة مكتبية تدعم Qt/PySide6. يعرّف سير CI اختبارات آلية وبناءً وفحص بقاء على Ubuntu وWindows وmacOS؛ راجع [حالة الاختبار](#الاختبارات-والتطوير) والـSHA المختبر المذكور هناك.
 - اعتماديات التشغيل الواردة في [`requirements.txt`](requirements.txt): pandas وNumPy وMatplotlib وPySide6.
 
 ## التثبيت
@@ -159,7 +159,7 @@ pip-audit -r requirements-build.txt
 Set-Location ..; cffconvert --validate
 ```
 
-اجتاز تشغيل Linux نظيف مع Python 3.12.3 في 2 ديسمبر 2026 عدد 56 اختبار pytest إضافة إلى 9 اختبارات فرعية، ويتضمن ذلك اختبارات الانحدار الخاصة بمدخلات CSV غير الصالحة والرسوم وأسماء الوصول. ظهرت 88 ملاحظة `DeprecationWarning` من واجهة Matplotlib الخاصة بـQt عند استعلامها عن الخاصية المتقادمة `AA_UseHighDpiPixmaps`؛ لم تُخفَ هذه الملاحظات. هذه نتائج Linux محلية فقط. يعرّف مسار GitHub Actions الآن الاختبارات وبناء PyInstaller وفحص بقاء العملية 10 ثوانٍ بعد فك الحزمة على Linux وWindows وmacOS بمعماريتي Apple Silicon (`macos-latest`) وIntel (`macos-15-intel`)؛ تحقّق من [صفحة Actions](https://github.com/azzam-mutlaq-dev/survey-studio/actions) لنتائج النسخة الحالية. لا يثبت فحص البقاء جاهزية الواجهة أو التفاعل أو التصدير أو التثبيت أو غياب اعتماديات النظام. ولا تغني الاختبارات دون شاشة وفحص البدء عن قبول الواجهة الأصلية وإمكانية الوصول والطباعة واختبار نظيف شامل. راجع [docs/guides/DEVELOPMENT.md](docs/guides/DEVELOPMENT.md) و[قائمة اختبار macOS](docs/guides/MACOS-TESTING.ar.md) و[تقرير الإغلاق](docs/reports/PROJECT-CLOSURE-AND-RELEASE-READINESS-REPORT.md).
+اجتاز تشغيل Linux نظيف مع Python 3.12.3 في 2 ديسمبر 2026 عدد 56 اختبار pytest إضافة إلى 9 اختبارات فرعية، ويتضمن ذلك اختبارات الانحدار الخاصة بمدخلات CSV غير الصالحة والرسوم وأسماء الوصول. ظهرت 88 ملاحظة `DeprecationWarning` من واجهة Matplotlib الخاصة بـQt عند استعلامها عن الخاصية المتقادمة `AA_UseHighDpiPixmaps`؛ لم تُخفَ هذه الملاحظات. هذه نتائج Linux محلية فقط. عند إعادة التحقق المباشرة في 4 ديسمبر 2026، كان `main` عند `40aa4ca04e2bd4380b637267360ca4dd165b2c6a`، ونجح [Quality run 47008657266](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47008657266) و[CodeQL run 47008657293](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47008657293) على SHA نفسه. شملت Quality اختبارات آلية وبناء PyInstaller وفحص بقاء العملية 10 ثوانٍ بعد فك الحزمة على Ubuntu وWindows وmacOS Apple Silicon (`macos-latest`) وIntel (`macos-15-intel`). لا يثبت فحص البقاء جاهزية الواجهة أو التفاعل أو التصدير أو التثبيت أو غياب اعتماديات النظام، ولا تثبت هذه النتائج قبولًا تفاعليًا أصليًا كاملًا لكل منصة. لم تُنفذ يدويًا أوامر التثبيت الواردة في README على macOS أو Windows. راجع [docs/guides/DEVELOPMENT.md](docs/guides/DEVELOPMENT.md) و[قائمة اختبار macOS](docs/guides/MACOS-TESTING.ar.md) و[تقرير الإغلاق](docs/reports/PROJECT-CLOSURE-AND-RELEASE-READINESS-REPORT.md).
 
 لبناء محاولة حزمة macOS، يوفر المستودع `build_macos.sh`؛ ثبّت متطلبات البناء ونفّذ الأمر على جهاز Mac المستهدف:
 
