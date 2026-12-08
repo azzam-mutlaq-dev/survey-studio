@@ -2,7 +2,7 @@
 
 **Project:** Survey Studio  
 **Repository:** [azzam-mutlaq-dev/survey-studio][1]
-**Audit date:** 2026-12-06
+**Audit date:** 2026-12-09
 **Starting `main` SHA for the source-fix audit:**
 `b8b768cdfb7002c44ce73e1f48d5bc42348e4d25`.
 **Source-fix commit:** `be7f11878e826a216495174cd75605d36e5afbba`.
@@ -13,10 +13,10 @@
 **PR #27 audited dependency-refresh head / merge commit:**
 `566ce049bf00c6cf80b0c5917a8f12647119d100` /
 `4ea73cfee4ab6ab5a79730d746e1e67a8a2b90db` (merged on 2026-12-06).
-**Current `main` at the live GitHub recheck on 2026-12-06:**
+**Current `main` at the live GitHub recheck on 2026-12-09:**
 `4ea73cfee4ab6ab5a79730d746e1e67a8a2b90db`.
-**Latest successful checks on that exact `main` SHA:** [Quality run 47674224492][12]
-and [CodeQL run 47674224500][13].
+**Latest successful checks on that exact `main` SHA at the 2026-12-09 recheck:**
+[Quality run 47674224492][12] and [CodeQL run 47854765556][15].
 **Release/tag:** None created.
 
 ## Decision
@@ -28,34 +28,36 @@ assets, per-artifact notices/SBOM completeness, native interactive acceptance,
 reproducible dependency resolution, and macOS signing/notarization remain
 material release gates.
 
-## Current GitHub verification — 2026-12-06
+## Current GitHub verification — 2026-12-09
 
-The live GitHub recheck confirms `main` at
+The live GitHub recheck on 2026-12-09 confirms `main` remains at
 `4ea73cfee4ab6ab5a79730d746e1e67a8a2b90db`, created by the PR #27 merge.
 PR [#27][14] is **merged**; its audited source head was
 `566ce049bf00c6cf80b0c5917a8f12647119d100`, and the merge commit is the current
 `main` SHA above. Before merging, GitHub displayed all 26 PR checks as
 successful and no base conflict; no required check was bypassed. After the
 merge, [Quality run 47674224492][12] completed successfully with all 12 jobs
-successful, and [CodeQL run 47674224500][13] completed successfully with its
-single analysis job successful. Both runs test the exact current `main` SHA.
+successful. The latest successful CodeQL run, [47854765556][15], completed its
+single analysis job on the same exact `main` SHA. Earlier CodeQL run 47674224500
+also succeeded on that SHA, but is no longer the latest run.
 
-At this recheck, seven Dependabot PRs remained open: #1, #2, #3, #6, #9, #17,
-and #19. PRs #15, #16, #18, #20, and #21 were **closed, not merged**, after
-PR #27 integrated their reviewed, duplicate dependency/tooling updates; their
-separate PR heads did not land as merge commits. The five open PRs #1, #2, #3,
-\#6, and #9 still target the old root-level manifests and each had completed
-checks with failures (3, 5, 2, 4, and 2 failed entries, respectively) on old
-heads based on `63749dc…`. PR #17 and PR #19 target the active `/project`
-manifest and were based on current `main`, but their latest check runs were
-still in progress/queued (16/22 successful for #17; 18/22 for PR #19).
-PR #19 currently proposes pandas `3.1.2`, which still requires Python 3.11 or
-newer and conflicts with the declared Python 3.10 floor. No remaining
-Dependabot PR was merged. Treat the detailed per-PR compatibility analysis in
-the dated section below as the 2026-12-04 snapshot; the states and check counts
-in this paragraph are the later live recheck.
+Ten Dependabot PRs were open: #1, #2, #3, #6, #9, #17, and #29–#32. PRs #15, #16, #18, #20, and #21 remain closed unmerged; PR #27 included their
+reviewed updates. PR #19 was closed unmerged on 2026-12-07 and superseded by
+the newer pandas PR #32. No remaining Dependabot PR was merged.
 
-The live recheck found zero open Issues, zero GitHub Releases, and zero tags.
+The five open PRs #1, #2, #3, #6, and #9 still edit obsolete root-level
+requirements files. Their latest recorded heads, based on `63749dc…`, have 3,
+5, 2, 4, and 2 failed check entries, respectively. PRs #17 and #29–#32 target
+the active `/project` manifests, are based on current `main`, and each reports
+26 successful checks on its current head. Their Python metadata still blocks
+three updates: NumPy 2.5.5 requires Python >=3.12 [22], Coverage 7.18.0
+requires Python >=3.11 [25], and pandas 3.1.2 requires Python >=3.11 [21].
+Those versions exceed the project's declared Python 3.10 floor. PySide6 6.12.1
+and pypdf 7.2.0 support Python >=3.10 [23] [24]. Keep all ten PRs open pending
+individual review; the successful checks do not resolve compatibility or
+licensing questions.
+
+The 2026-12-09 recheck found zero open Issues, zero GitHub Releases, and zero tags.
 No Release or tag was created.
 
 ## Starting state and audit scope
@@ -181,8 +183,10 @@ current `main` head.
   successful checks. The PR branches have not been refreshed against the
   recorded `main` snapshot. At that dated snapshot, no Dependabot PR had been
   merged or closed. Five updates were later incorporated in PR #27, which closed
-  on 2026-12-06 as described above. Failed checks and compatibility review are itemized below;
-  successful old-head checks are not treated as proof of current-main readiness.
+  on 2026-12-06 as described above. Failed checks and compatibility review are
+  itemized below; successful old-head checks are not treated as proof of
+  current-main readiness. The 2026-12-09 open-PR inventory and current check
+  states are recorded in the live verification section above.
 - **DOC-001 — Low — historical reports.** Older reports retain historical
   counts and commit references. They are not current test evidence and must
   remain clearly marked historical when edited.
@@ -249,12 +253,13 @@ Dependabot PR was merged or closed.
   `.github/workflows/codeql.yml`. All 26 reported checks succeeded on its
   stale head. It remains open for the same stale-base reason; the pin is
   included in PR #27.
-- [PR #17](https://github.com/azzam-mutlaq-dev/survey-studio/pull/17) raises
+- [PR #17][16] raises
   NumPy in active `project/requirements.txt` to `>=2.5.5,<3`. One Ubuntu test
   check failed at `pip-audit -r requirements.txt` with exit 1; 25 other checks
   succeeded, and later test steps were skipped. The logs returned HTTP 403, so
-  the exact audit finding is unknown and must not be attributed to NumPy
-  without evidence. It remains open pending the finding and a fresh audit.
+  the exact audit finding is unknown. On 2026-12-09, its current head reported
+  26 successful checks. PyPI lists Python >=3.12 for NumPy 2.5.5, above the
+  project's Python 3.10 floor; the PR remains open pending a compatible range.
 - [PR #18](https://github.com/azzam-mutlaq-dev/survey-studio/pull/18) raises
   Ruff in active `project/requirements-dev.txt` to `>=0.17.6,<1`. Lint and all
   26 reported checks succeeded on its stale head. It remains open rather than
@@ -262,8 +267,9 @@ Dependabot PR was merged or closed.
 - [PR #19](https://github.com/azzam-mutlaq-dev/survey-studio/pull/19) raises
   pandas in active `project/requirements.txt` to `>=3.1.1,<4`. Its 26 reported
   checks succeeded, but pandas 3 requires Python >=3.11, conflicting with the
-  advertised Python >=3.10 support. It remains open until the supported Python
-  floor or compatible pandas range is resolved and tested.
+  advertised Python >=3.10 support. It was closed unmerged on 2026-12-07 and
+  replaced by PR #32. The current PR #32 proposes pandas 3.1.2 and has the same
+  Python-floor conflict; see the live status above.
 - [PR #20](https://github.com/azzam-mutlaq-dev/survey-studio/pull/20) raises
   Bandit in active `project/requirements-dev.txt` to `>=1.9.4,<2`; its
   metadata supports Python >=3.10. All 26 reported checks succeeded on the
@@ -275,6 +281,24 @@ Dependabot PR was merged or closed.
   stale head, although the legacy status endpoint separately showed `pending`
   with zero status contexts. It remains open for current-base verification;
   the update is included in PR #27.
+
+The following active-manifest PRs were open on 2026-12-09. Each reported 26
+successful checks on its current head, but those checks use Python 3.12 and do
+not override package metadata that conflicts with the declared Python 3.10
+floor.
+
+- [PR #29][17] updates active PySide6 to `>=6.12.1,<7`. PyPI lists Python
+  `>=3.10`; its 26 checks passed. Review the update alongside the outstanding
+  PySide6/Shiboken distribution obligations before any merge.
+- [PR #30][18] updates active pypdf to `>=7.2.0,<8`. PyPI lists Python
+  `>=3.10`, and its 26 checks passed. No direct API incompatibility was
+  established in this recheck; keep the PR open for a separate review.
+- [PR #31][19] updates active Coverage to `>=7.18.0,<8`. PyPI lists Python
+  `>=3.11`, so it conflicts with the project's Python 3.10 floor despite 26
+  successful checks.
+- [PR #32][20] updates active pandas to `>=3.1.2,<4`. PyPI lists Python
+  `>=3.11`, so it conflicts with the project's Python 3.10 floor despite 26
+  successful checks.
 
 PR [#27][14] was opened from `main` SHA
 `40aa4ca04e2bd4380b637267360ca4dd165b2c6a` with reviewed updates from
@@ -390,12 +414,13 @@ exercises Python 3.12, and Python 3.10 was not run in this audit.
 - The 2026-12-04 snapshot had no open GitHub Issues. PR #23, source-fix PR
   [#25][5], and report PR [#26][8] were already merged then. `5263c85…` remains
   the PR #25 merge SHA, not current `main`. PR #27 merged on 2026-12-06 and
-  advanced `main` to `4ea73cfee4ab6ab5a79730d746e1e67a8a2b90db`; current
-  successful runs are [12] and [13].
-- At the 2026-12-06 recheck there were zero open Issues, seven open Dependabot
-  PRs (#1, #2, #3, #6, #9, #17, #19), zero Releases, and zero tags. PRs #15,
-  #16, #18, #20, and #21 were closed unmerged after their reviewed changes were
-  represented in PR #27. The alert APIs remain inaccessible as noted below.
+  advanced `main` to `4ea73cfee4ab6ab5a79730d746e1e67a8a2b90db`. The latest
+  successful checks on that SHA are [12] and [15].
+- At the 2026-12-09 recheck there were zero open Issues, ten open Dependabot
+  PRs (#1, #2, #3, #6, #9, #17, #29, #30, #31, and #32), zero Releases, and
+  zero tags. PR #19 was closed unmerged on 2026-12-07. PRs #15, #16, #18, #20,
+  and #21 were closed unmerged after their reviewed changes were represented in
+  PR #27. The alert APIs remain inaccessible as noted below.
 - Dependabot and code-scanning alert API calls both returned HTTP 403. Do not
   infer that there are no alerts.
 - No tag or GitHub Release exists. None was created during this task.
@@ -433,7 +458,7 @@ deletion were disabled, and the required approval count was zero. That snapshot
 listed 12 open Dependabot PRs; current states are recorded above. Dependabot-alert
 and code-scanning-alert API requests returned HTTP 403
 `Resource not accessible by integration`; alert contents remain unverified.
-At the 2026-12-06 live recheck there were zero open Issues, zero tags, and zero
+At the 2026-12-09 live recheck there were zero open Issues, zero tags, and zero
 Releases. Passing CI does not resolve the legal, asset-rights, SBOM, native
 interactive-acceptance, dependency-reproducibility, or signing gates described
 in this report.
@@ -486,12 +511,13 @@ on `5263c85` are linked above.
    invalid input, and recovery.
 5. Configure macOS signing/notarization before distributing a macOS binary.
 6. Add reproducible dependency constraints and audit that exact resolution.
-7. Continue individual compatibility review of the seven remaining open
-   Dependabot PRs (#1, #2, #3, #6, #9, #17, #19), refresh any stale checks, and
-   do not merge them without resolving their specific risks. PRs #15, #16, #18,
-   #20, and #21 are closed unmerged because their reviewed updates were included
-   in merged PR #27. Obtain authorized visibility into Dependabot and
-   code-scanning alerts.
+7. Resolve the Python-floor conflicts in Dependabot PRs #17, #31, and #32.
+   Review PRs #29 and #30 individually before merging. Keep PRs #1, #2, #3, #6,
+   and #9 open only while their obsolete root-manifest scope and failed checks
+   are being assessed. Do not merge updates without compatibility and test
+   evidence. PRs #15, #16, #18, #20, and #21 are closed unmerged because PR #27
+   includes their reviewed updates. Obtain authorized visibility into
+   Dependabot and code-scanning alerts.
 8. Consider moving large-file work off the GUI thread with progress and
    cancellation while preserving existing data on failure.
 
@@ -522,6 +548,18 @@ report update"
 [12]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47674224492
 "Quality on the PR #27 merge commit / current main SHA 4ea73cfee4ab6ab5a79730d746e1e67a8a2b90db"
 [13]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47674224500
-"CodeQL on the PR #27 merge commit / current main SHA 4ea73cfee4ab6ab5a79730d746e1e67a8a2b90db"
+"Earlier CodeQL success on main SHA 4ea73cfee4ab6ab5a79730d746e1e67a8a2b90db"
 [14]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/27
 "Merged audited dependency-refresh pull request"
+[15]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47854765556
+"Latest CodeQL success on main SHA 4ea73cfee4ab6ab5a79730d746e1e67a8a2b90db"
+[16]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/17 "Dependabot NumPy update"
+[17]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/29 "Dependabot PySide6 update"
+[18]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/30 "Dependabot pypdf update"
+[19]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/31 "Dependabot Coverage update"
+[20]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/32 "Dependabot pandas update"
+[21]: https://pypi.org/project/pandas/3.1.2/ "pandas 3.1.2 Python requirement"
+[22]: https://pypi.org/project/numpy/2.5.5/ "NumPy 2.5.5 Python requirement"
+[23]: https://pypi.org/project/PySide6/6.12.1/ "PySide6 6.12.1 Python requirement"
+[24]: https://pypi.org/project/pypdf/7.2.0/ "pypdf 7.2.0 Python requirement"
+[25]: https://pypi.org/project/coverage/7.18.0/ "Coverage 7.18.0 Python requirement"
