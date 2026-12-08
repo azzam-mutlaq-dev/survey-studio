@@ -2,7 +2,7 @@
 
 **Project:** Survey Studio  
 **Repository:** [azzam-mutlaq-dev/survey-studio][1]
-**Audit date:** 2026-12-04
+**Audit date:** 2026-12-06
 **Starting `main` SHA for the source-fix audit:**
 `b8b768cdfb7002c44ce73e1f48d5bc42348e4d25`.
 **Source-fix commit:** `be7f11878e826a216495174cd75605d36e5afbba`.
@@ -10,10 +10,13 @@
 **PR #26 report head / merge commit:**
 `d4b3807dcb6f84bfdbb6574c4d8cd18a1257f958` /
 `40aa4ca04e2bd4380b637267360ca4dd165b2c6a` (merged).
-**Current `main` at the live GitHub recheck on 2026-12-04:**
-`40aa4ca04e2bd4380b637267360ca4dd165b2c6a` (unchanged since the PR #26 merge).
-**Latest successful checks on that `main` SHA:** [Quality run 47008657266][9]
-and [CodeQL run 47008657293][10].
+**PR #27 audited dependency-refresh head / merge commit:**
+`566ce049bf00c6cf80b0c5917a8f12647119d100` /
+`4ea73cfee4ab6ab5a79730d746e1e67a8a2b90db` (merged on 2026-12-06).
+**Current `main` at the live GitHub recheck on 2026-12-06:**
+`4ea73cfee4ab6ab5a79730d746e1e67a8a2b90db`.
+**Latest successful checks on that exact `main` SHA:** [Quality run 47674224492][12]
+and [CodeQL run 47674224500][13].
 **Release/tag:** None created.
 
 ## Decision
@@ -24,6 +27,36 @@ certification. Qt/PySide6/Shiboken redistribution duties, rights for some
 assets, per-artifact notices/SBOM completeness, native interactive acceptance,
 reproducible dependency resolution, and macOS signing/notarization remain
 material release gates.
+
+## Current GitHub verification — 2026-12-06
+
+The live GitHub recheck confirms `main` at
+`4ea73cfee4ab6ab5a79730d746e1e67a8a2b90db`, created by the PR #27 merge.
+PR [#27][14] is **merged**; its audited source head was
+`566ce049bf00c6cf80b0c5917a8f12647119d100`, and the merge commit is the current
+`main` SHA above. Before merging, GitHub displayed all 26 PR checks as
+successful and no base conflict; no required check was bypassed. After the
+merge, [Quality run 47674224492][12] completed successfully with all 12 jobs
+successful, and [CodeQL run 47674224500][13] completed successfully with its
+single analysis job successful. Both runs test the exact current `main` SHA.
+
+At this recheck, seven Dependabot PRs remained open: #1, #2, #3, #6, #9, #17,
+and #19. PRs #15, #16, #18, #20, and #21 were **closed, not merged**, after
+PR #27 integrated their reviewed, duplicate dependency/tooling updates; their
+separate PR heads did not land as merge commits. The five open PRs #1, #2, #3,
+\#6, and #9 still target the old root-level manifests and each had completed
+checks with failures (3, 5, 2, 4, and 2 failed entries, respectively) on old
+heads based on `63749dc…`. PR #17 and PR #19 target the active `/project`
+manifest and were based on current `main`, but their latest check runs were
+still in progress/queued (16/22 successful for #17; 18/22 for PR #19).
+PR #19 currently proposes pandas `3.1.2`, which still requires Python 3.11 or
+newer and conflicts with the declared Python 3.10 floor. No remaining
+Dependabot PR was merged. Treat the detailed per-PR compatibility analysis in
+the dated section below as the 2026-12-04 snapshot; the states and check counts
+in this paragraph are the later live recheck.
+
+The live recheck found zero open Issues, zero GitHub Releases, and zero tags.
+No Release or tag was created.
 
 ## Starting state and audit scope
 
@@ -36,13 +69,13 @@ in QA archives. Its Quality [2] and CodeQL [3] workflows succeeded. Older CI
 results for `faddaea` and the previous local audit worktree are historical;
 they are not used as current evidence.
 
-The repository is public. At the live GitHub recheck on
-2026-12-04, there were no open Issues, no tags, and no GitHub Releases. At that
-point `main` was `40aa4ca04e2bd4380b637267360ca4dd165b2c6a`; Quality [9] and
-CodeQL [10] both completed successfully on that exact SHA. Quality exercised
-automated tests, PyInstaller packaging, and process-survival jobs on Ubuntu,
-Windows, macOS arm64, and macOS Intel. These checks do not establish native
-interactive acceptance on every desktop target.
+The repository is public. The 2026-12-04 check recorded no open Issues, no
+tags, and no GitHub Releases, with `main` at
+`40aa4ca04e2bd4380b637267360ca4dd165b2c6a`; those checks [9] and [10] are
+historical. The later live state on 2026-12-06 is recorded above. Quality
+exercised automated tests, PyInstaller packaging, and process-survival jobs on
+Ubuntu, Windows, macOS arm64, and macOS Intel. These checks do not establish
+native interactive acceptance on every desktop target.
 
 The fix commit `be7f11878e826a216495174cd75605d36e5afbba` replaces raw CSV
 parser details in the import error dialog with a generic translated message.
@@ -51,11 +84,12 @@ not displayed, and verifies that a failed import preserves the prior DataFrame.
 It also bound the English and Arabic README CI statements to exact workflow
 runs and the then-tested `main` SHA `b8b768c`; those are historical results.
 PR [#25][5] ended at head `efd044a4482095757a76a899233379e3d645ace8` and
-merged at `5263c85959f89d04be8f91080d1bfc15b84fc0c9`. PR #26 later merged the
-post-merge report at `40aa4ca04e2bd4380b637267360ca4dd165b2c6a`, which is the
-current `main` SHA recorded at the start of this consistency audit. The latest
-successful checks on that SHA are linked above; `5263c85…` is the PR #25 merge
-commit, not the current `main` head.
+merged at `5263c85959f89d04be8f91080d1bfc15b84fc0c9`. PR #26 later
+merged the post-merge report at
+`40aa4ca04e2bd4380b637267360ca4dd165b2c6a`. That was the `main` SHA before
+PR #27 merged on 2026-12-06. The current `main` and latest successful checks
+are at the start of this report. `5263c85…` is the PR #25 merge commit, not the
+current `main` head.
 
 ## Findings register
 
@@ -145,8 +179,9 @@ commit, not the current `main` head.
   #19, #20, and #21. The latest check rollups on PR heads showed failures for
   #1, #2, #3, #6, #9, and #17; #15, #16, #18, #19, #20, and #21 showed
   successful checks. The PR branches have not been refreshed against the
-  recorded current `main` snapshot. No Dependabot PR was merged or closed in
-  this audit. Failed checks and the compatibility review are itemized below;
+  recorded `main` snapshot. At that dated snapshot, no Dependabot PR had been
+  merged or closed. Five updates were later incorporated in PR #27, which closed
+  on 2026-12-06 as described above. Failed checks and compatibility review are itemized below;
   successful old-head checks are not treated as proof of current-main readiness.
 - **DOC-001 — Low — historical reports.** Older reports retain historical
   counts and commit references. They are not current test evidence and must
@@ -155,11 +190,13 @@ commit, not the current `main` head.
   Qt/Matplotlib `AA_UseHighDpiPixmaps` deprecation warnings. They are recorded,
   not hidden.
 
-### Dependabot PR review on 2026-12-04
+### Historical Dependabot PR review
 
-All twelve Dependabot PRs were still open. Each head was one commit ahead of its
-recorded base and behind the live `main`: #1, #2, #3, #6, and #9 were 41 commits
-behind; #15–#21 were 20 commits behind. Checks below ran on those stale heads,
+The following is the 2026-12-04 snapshot; it is superseded by the live state
+above. All twelve Dependabot PRs were open then. Each head was one commit ahead
+of its recorded base and behind the live `main`: #1, #2, #3, #6, and #9
+were 41 commits behind; #15–#21 were 20 commits behind. Checks below ran
+on those stale heads,
 not on current `main`. Five PRs (#1, #2, #3, #6, #9) change root-level
 `requirements*.txt` files, whereas the active manifests now live under
 `project/`; these updates do not change the active dependency set. No old
@@ -239,26 +276,18 @@ Dependabot PR was merged or closed.
   with zero status contexts. It remains open for current-base verification;
   the update is included in PR #27.
 
-PR #27 ([fresh-main dependency
-refresh](https://github.com/azzam-mutlaq-dev/survey-studio/pull/27)) was opened
-from `main` SHA `40aa4ca04e2bd4380b637267360ca4dd165b2c6a` with only the five
-reviewed updates above (#15, #16, #18, #20, #21). No functional application code
-changed. Its head is `566ce049bf00c6cf80b0c5917a8f12647119d100`; the required
-checks were rechecked on that exact SHA on 2026-12-04. All 13 distinct required
-contexts passed. A duplicate push-triggered `Tests (macos-latest)` job was
-initially queued after an earlier duplicate was cancelled; the retry completed
-successfully as job [145237448441][11].
-The final required-check rollup showed 25 successful entries, zero failures,
-zero cancellations, and zero pending entries; GitHub reported the PR as
-`CLEAN`. The cancelled attempt is historical and was rerun rather than
-bypassed. Quality push [run
-47385383120](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47385383120),
-Quality pull request [run
-47385392296](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47385392296),
-and CodeQL pull request [run
-47385392504](https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47385392504)
-are associated with this head. PR #27 remains open and is not merged by this
-audit.
+PR [#27][14] was opened from `main` SHA
+`40aa4ca04e2bd4380b637267360ca4dd165b2c6a` with reviewed updates from
+Dependabot PRs #15, #16, #18, #20, and #21. Its head was
+`566ce049bf00c6cf80b0c5917a8f12647119d100`. All 13 distinct required
+contexts passed before merge; the duplicate macOS test rerun succeeded (see
+[11]). GitHub displayed 26 successful checks and no base conflict. The final
+required-check rollup had no failures, cancellations, or pending entries. PR #27
+was merged on 2026-12-06 at `4ea73cfee4ab6ab5a79730d746e1e67a8a2b90db`.
+Post-merge Quality and CodeQL runs [12] and [13] succeeded on that exact SHA.
+The five corresponding Dependabot PRs are now closed without separate merges;
+their reviewed updates were included in PR #27. No functional application code
+changed in PR #27.
 
 ## Files and commits
 
@@ -271,12 +300,14 @@ Commit `be7f11878e826a216495174cd75605d36e5afbba` changes only:
 - `project/README.ar.md`
 - `project/docs/README.ar.md`
 
-PR [#25][5] merged the source fix and the pre-merge report snapshot. The
-documentation-only PR [#26][8] subsequently merged the post-merge report; its
-merge commit is `40aa4ca04e2bd4380b637267360ca4dd165b2c6a`. The present
-consistency audit is a separate documentation change based on that main SHA.
-No source files, sample data, secrets, or historical Git objects were removed.
-No Release or tag was created.
+PR [#25][5] merged the source fix and the pre-merge report snapshot.
+Documentation-only PR [#26][8] later merged the post-merge report at
+`40aa4ca04e2bd4380b637267360ca4dd165b2c6a`. This documentation audit branch
+was updated from the new main `4ea73cfee4ab6ab5a79730d746e1e67a8a2b90db`
+using a normal merge, with no force push. Its report and README edits remain
+confined to the PR branch. No source
+files, sample data, secrets, or historical Git objects were removed. No Release
+or tag was created.
 
 ## Historical local tests and security results
 
@@ -356,11 +387,15 @@ exercises Python 3.12, and Python 3.10 was not run in this audit.
 - Dependabot security updates, secret scanning, and push protection are
   enabled. Secret-scanning validity checks and non-provider-pattern scanning
   are disabled.
-- There were no open GitHub Issues at the recheck. PR #23, source-fix PR
-  [#25][5], and report PR [#26][8] are merged. `5263c85…` is the PR #25 merge
-  SHA; PR #26 advanced `main` to `40aa4ca04e2bd4380b637267360ca4dd165b2c6a`.
-  At that current-main snapshot, Quality [9] and CodeQL [10] both succeeded.
-  The alert APIs remain inaccessible as noted below.
+- The 2026-12-04 snapshot had no open GitHub Issues. PR #23, source-fix PR
+  [#25][5], and report PR [#26][8] were already merged then. `5263c85…` remains
+  the PR #25 merge SHA, not current `main`. PR #27 merged on 2026-12-06 and
+  advanced `main` to `4ea73cfee4ab6ab5a79730d746e1e67a8a2b90db`; current
+  successful runs are [12] and [13].
+- At the 2026-12-06 recheck there were zero open Issues, seven open Dependabot
+  PRs (#1, #2, #3, #6, #9, #17, #19), zero Releases, and zero tags. PRs #15,
+  #16, #18, #20, and #21 were closed unmerged after their reviewed changes were
+  represented in PR #27. The alert APIs remain inaccessible as noted below.
 - Dependabot and code-scanning alert API calls both returned HTTP 403. Do not
   infer that there are no alerts.
 - No tag or GitHub Release exists. None was created during this task.
@@ -392,15 +427,16 @@ SHA were:
 - [Quality run 47008657266][9] — success.
 - [CodeQL run 47008657293][10] — success.
 
-At the audit recheck, main branch protection had strict status checks enabled,
-13 required contexts are configured, force pushes and branch deletion remain
-disabled, and the required approval count was zero. There were no open
-Issues; the 12 Dependabot PRs are listed above. Dependabot-alert and
-code-scanning-alert API requests again returned HTTP 403
-`Resource not accessible by integration`; alert contents are still unverified.
-No tag or Release exists. Passing CI does not resolve the legal, asset-rights,
-SBOM, native interactive-acceptance, dependency-reproducibility, or signing
-gates described in this report.
+At the 2026-12-04 audit recheck, main branch protection had strict status
+checks enabled, 13 required contexts were configured, force pushes and branch
+deletion were disabled, and the required approval count was zero. That snapshot
+listed 12 open Dependabot PRs; current states are recorded above. Dependabot-alert
+and code-scanning-alert API requests returned HTTP 403
+`Resource not accessible by integration`; alert contents remain unverified.
+At the 2026-12-06 live recheck there were zero open Issues, zero tags, and zero
+Releases. Passing CI does not resolve the legal, asset-rights, SBOM, native
+interactive-acceptance, dependency-reproducibility, or signing gates described
+in this report.
 
 ## Markdown and link checks
 
@@ -450,10 +486,11 @@ on `5263c85` are linked above.
    invalid input, and recovery.
 5. Configure macOS signing/notarization before distributing a macOS binary.
 6. Add reproducible dependency constraints and audit that exact resolution.
-7. Keep the twelve old Dependabot PRs open until their individual compatibility
-   and stale-head risks are resolved and checks are refreshed; see the per-PR
-   register below. The safe subset is in PR #27 and must pass the required
-   checks on its new head. Obtain authorized visibility into Dependabot and
+7. Continue individual compatibility review of the seven remaining open
+   Dependabot PRs (#1, #2, #3, #6, #9, #17, #19), refresh any stale checks, and
+   do not merge them without resolving their specific risks. PRs #15, #16, #18,
+   #20, and #21 are closed unmerged because their reviewed updates were included
+   in merged PR #27. Obtain authorized visibility into Dependabot and
    code-scanning alerts.
 8. Consider moving large-file work off the GUI thread with progress and
    cancellation while preserving existing data on failure.
@@ -482,3 +519,9 @@ report update"
 "CodeQL on main commit 40aa4ca"
 [11]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47385383120/job/145237448441
 "Successful retry of the duplicate macOS-latest test on PR #27"
+[12]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47674224492
+"Quality on the PR #27 merge commit / current main SHA 4ea73cfee4ab6ab5a79730d746e1e67a8a2b90db"
+[13]: https://github.com/azzam-mutlaq-dev/survey-studio/actions/runs/47674224500
+"CodeQL on the PR #27 merge commit / current main SHA 4ea73cfee4ab6ab5a79730d746e1e67a8a2b90db"
+[14]: https://github.com/azzam-mutlaq-dev/survey-studio/pull/27
+"Merged audited dependency-refresh pull request"
